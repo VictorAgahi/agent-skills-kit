@@ -1,0 +1,31 @@
+# skills : bibliotheque privee de skills pour agents
+
+Skills generiques reutilisables dans tous les projets (format `SKILL.md`), plus des modeles. Les skills propres a un projet (IP, noms de machines) restent dans le depot du projet.
+
+## Utiliser
+
+```bash
+python3 ~/Developer/skills/skills.py list                 # tout voir
+python3 ~/Developer/skills/skills.py list --tag backend   # filtrer
+# dans un projet (racine git) :
+python3 ~/Developer/skills/skills.py add learn playbook conventions
+python3 ~/Developer/skills/skills.py add --tag security   # tous les skills d'un tag
+python3 ~/Developer/skills/skills.py add adr --link       # lien symbolique au lieu d'une copie
+python3 ~/Developer/skills/skills.py update               # met a jour les copies non modifiees
+```
+
+Copie par defaut dans `<projet>/.claude/skills/`, suivi dans `.skills-lock.json` ; un skill modifie localement n'est jamais ecrase par `update`.
+
+## Ajouter un skill
+
+1. `skills/<nom>/SKILL.md` avec `name`, `description` (quand l'utiliser) et `tags: a, b` (categories : `general`, `infra`, `backend`, `architecture`, `security`, `process`, `knowledge`).
+2. Rien de specifique a un projet, aucun secret.
+3. `python3 test_skills.py`, puis commit.
+
+## Skills externes
+
+Avant d'importer un skill tiers : lire tout son contenu (SKILL.md et scripts), noter la source et la licence dans `skills/<nom>/SOURCE.md`. Pas d'import a l'aveugle.
+
+## Contenu
+
+`learn` (boucle d'auto-amelioration), `playbook`, `okf-bundle`, `secrets-hygiene`, `conventions`, `adr`. Modeles dans `templates/`.
