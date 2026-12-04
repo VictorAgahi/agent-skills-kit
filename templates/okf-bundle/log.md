@@ -1,7 +1,4 @@
----
-type: log
-title: Journal des lecons
-description: Corrections et decouvertes, plus recentes en bas.
----
+# Journal des lecons
 
-# Journal
+## 2026-12-04
+* **Initialization**: Bundle cree.

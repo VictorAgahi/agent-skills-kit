@@ -6,14 +6,13 @@ tags: general, knowledge
 
 # Bundle OKF d'un projet
 
-Un bundle = un dossier de fichiers Markdown a en-tete YAML. Emplacement : `.claude/knowledge/`.
+Un bundle = un dossier de fichiers Markdown a en-tete YAML (OKF v0.3). Emplacement : `.claude/knowledge/`. Source normative : https://github.com/open-knowledge-format/open-knowledge-format (`SPEC.md`, verifie sur le commit `527e81a`, 2026-11-18). Les depots `GoogleCloudPlatform/*` sont obsoletes (v0.2).
 
-- `index.md` racine : en-tete `okf_version: 0.3`, `title`, `description`, `licence` ; corps = liste de liens vers les documents.
-- Chaque document : en-tete avec **`type`** (seul champ obligatoire ; sans lui le fichier est ignore), et si utile `title`, `description`, `tags`, `timestamp` (RFC 3339), `resource`, `superseded_by`. Champs perso : prefixe `x-`.
-- Liens Markdown ordinaires : `/chemin.md` part de la racine du bundle, un autre chemin part du dossier du fichier.
-- `log.md` : journal chronologique des lecons (alimente par le skill `learn`).
-- Un fait = un document court ; la verite longue reste dans la doc du projet, le bundle la resume et y renvoie.
-- Aucun secret, jamais.
+- **`index.md` racine** : en-tete `okf_version: "0.3"` (chaine entre guillemets), `title`, `description` (une phrase : portee et quand l'utiliser), `license` (SPDX, ex. `UNLICENSED`). Corps : sections `# Titre` et entrees `* [Titre](/chemin.md) - description du concept`.
+- **`index.md` d'un sous-dossier** et **`log.md`** : fichiers reserves, **sans frontmatter** (jamais des concepts).
+- **`log.md`** : `# Titre`, puis sections `## AAAA-MM-JJ` (la plus recente en premier), entrees `* **Update**: texte`.
+- **Concept** : un `.md` a en-tete avec **`type`** (seul champ obligatoire ; sinon le fichier est ignore). Facultatifs : `title`, `description` (alimente les index), `tags`, `resource`, `generated: { by: <producteur>/<version>, at: "<RFC 3339>" }` (remplace `timestamp` depuis v0.2), `verified`, `status`, `superseded_by`, `stale_after`. Acteurs : `<producteur>/<version>` pour un outil, `human:<id>` pour une personne. Cles perso : prefixe `x-`.
+- **Liens** Markdown ordinaires : `/chemin.md` part de la racine du bundle, un chemin sans `/` part du dossier du fichier.
+- Un fait = un document court ; la verite longue reste dans la doc du projet. Aucun secret, jamais.
 
-Demarrer : copier `templates/okf-bundle/` de la bibliotheque, adapter, puis `python3 .claude/skills/learn/scripts/evolve.py check`.
-Reserve : cette description vient de documents secondaires sur OKF v0.3, pas de la specification normative ; la confronter a la spec officielle (GoogleCloudPlatform/knowledge-catalog, dossier `okf`) en cas de doute.
+Demarrer : copier `templates/okf-bundle/`, adapter, puis `python3 .claude/skills/learn/scripts/evolve.py check`.
