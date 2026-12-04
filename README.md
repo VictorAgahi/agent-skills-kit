@@ -28,4 +28,10 @@ Avant d'importer un skill tiers : lire tout son contenu (SKILL.md et scripts), n
 
 ## Contenu
 
-`learn` (boucle d'auto-amelioration), `playbook`, `okf-bundle`, `secrets-hygiene`, `conventions`, `adr`. Modeles dans `templates/`.
+Skills ecrits ici : `learn`, `playbook`, `okf-bundle`, `secrets-hygiene`, `conventions`, `adr`.
+
+Skills importes (copie epinglee, licence et source dans `SOURCE.md` de chacun) :
+- Matt Pocock, MIT, commit `58af1d7` : `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`.
+- Cloudflare, Apache-2.0, commit `47dfc2c` : `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`.
+
+Modeles dans `templates/`. Rapport de recherche (outils, formats, reduction de tokens) : `docs/recherche-2026-12-04.md`.
