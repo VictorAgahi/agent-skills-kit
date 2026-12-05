@@ -63,6 +63,8 @@ Refus de conception. La preuve vient d'etudes souvent uniques, menees sur d'autr
 
 ## Mesurer
 
+Premiere mesure du depot (poids des descriptions, essai de selection, cout d'une session reelle) : `docs/mesure-2026-12-05.md`, reproductible par `python3 measure.py`. Resume : `detect` n'ameliore pas la precision de choix a 51 skills et ne reduit le cout d'entree que d'environ 1,4 % ; il se justifie par la lisibilite et le risque.
+
 Protocole avant/apres : `docs/recherche-2026-12-04.md`, fin de section 5 (5 questions types, une variable a la fois). Deux regles le completent :
 
 - Tout pourcentage d'economie cite dans un skill ou une doc indique sa base, le tarif (avec ou sans cache) et si le succes est constant ; sinon le chiffre est retire.

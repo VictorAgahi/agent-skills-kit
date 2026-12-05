@@ -104,6 +104,10 @@ for f in sorted(p for p in skills.LIB.rglob("*") if p.is_file() and "__pycache__
     found = set(evolve.suspect(f.read_text(errors="replace"))) - SUSPECT_OK.get(rel, set())
     assert not found, f"{rel}: motif suspect {sorted(found)} (relire le fichier, puis corriger ou l'ajouter a SUSPECT_OK)"
 
+# measure.py : ses taches ne doivent citer que des skills et des setups qui existent.
+import measure
+assert all(set(t[2]) <= set(lib) and set(t[1]) <= set(conf["setups"]) for t in measure.TASKS.values()), "measure.py cite un skill ou un setup absent"
+
 # Hooks : sommes a jour, pas de reseau ni d'eval, fragments valides, rien n'est ecrit dans settings.json.
 H = ROOT / "hooks"
 sums = dict(reversed(l.split(None, 1)) for l in (H / "SHA256SUMS").read_text().splitlines())

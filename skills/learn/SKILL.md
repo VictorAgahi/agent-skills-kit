@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Corriger la connaissance d'un projet apres une erreur - une ligne au journal du bundle OKF (.claude/knowledge), correction du seul passage fautif, validation. Utiliser des qu'on te corrige ou apres un incident reel ; pour une decouverte faite seul, proposer la ligne et attendre l'accord.
+description: Corriger la connaissance d'un projet apres une erreur - une ligne au journal du bundle OKF (.claude/knowledge), correction du seul passage fautif, validation. Utiliser des qu'on te corrige, qu'on te demande de retenir un fait, ou apres un incident reel ; pour une decouverte faite seul, proposer la ligne et attendre l'accord.
 tags: general, knowledge
 ---
 

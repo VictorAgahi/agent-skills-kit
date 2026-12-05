@@ -6,7 +6,7 @@ tags: general, knowledge
 
 # Bundle OKF d'un projet
 
-Un bundle = un dossier de fichiers Markdown a en-tete YAML (OKF v0.3). Emplacement : `.claude/knowledge/`. Source normative : https://github.com/open-knowledge-format/open-knowledge-format (`SPEC.md`, verifie sur le commit `527e81a`, 2026-11-18). Les depots `GoogleCloudPlatform/*` sont obsoletes (v0.2).
+Un bundle = un dossier de fichiers Markdown a en-tete YAML (OKF v0.3). Emplacement : `.claude/knowledge/`. Source normative : https://github.com/open-knowledge-format/open-knowledge-format (`SPEC.md`, verifie sur le commit `527e81a`, 2026-11-18). L'ancien depot `GoogleCloudPlatform/open-knowledge-format` est deprecie (v0.2) et le dossier `okf/` de `GoogleCloudPlatform/knowledge-catalog` est fige en v0.2 : ne pas s'y fier.
 
 - **`index.md` racine** : en-tete `okf_version: "0.3"` (chaine entre guillemets), `title`, `description` (une phrase : portee et quand l'utiliser), `license` (SPDX, ex. `UNLICENSED`). Corps : sections `# Titre` et entrees `* [Titre](/chemin.md) - description du concept`.
 - **`index.md` d'un sous-dossier** et **`log.md`** : fichiers reserves, **sans frontmatter** (jamais des concepts).
