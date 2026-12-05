@@ -1,4 +1,4 @@
-# Journal des lecons
+# Lessons log
 
 ## 2026-12-04
-* **Initialization**: Bundle cree.
+* **Initialization**: Bundle created.

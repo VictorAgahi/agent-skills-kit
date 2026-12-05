@@ -1,13 +1,13 @@
 ---
 name: conventions
-description: Conventions d'ecriture de l'utilisateur - zero emoji, commits type:description, petits et valides, langue du projet. Utiliser avant de committer ou de rediger du code, des commentaires et de la documentation.
+description: Writing conventions of the user - zero emoji, type:description commits, small and validated, project language. Use before committing or writing code, comments and documentation.
 tags: general, process
 ---
 
 # Conventions
 
-- Zero emoji : reponses, code, commentaires, commits.
-- Commits : `type: description` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`), petits, une idee chacun ; langue du projet (francais par defaut) ; message sans secret.
-- Ne committer que sur demande ; ne pousser que si l'utilisateur le demande ou l'a delegue.
-- Lire un fichier avant de le modifier ; ne pas toucher a ce qui est hors perimetre (autres changements non commites compris).
-- Dire ce qui n'a pas ete verifie ; ne pas affirmer qu'un test a passe sans l'avoir lance.
+- Zero emoji: answers, code, comments, commits.
+- Commits: `type: description` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`), small, one idea each; project language (French by default); message without secrets.
+- Commit only on request; push only if the user asks or has delegated it.
+- Read a file before changing it; do not touch what is out of scope (other uncommitted changes included).
+- Say what was not verified; do not claim a test passed without running it.

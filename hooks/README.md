@@ -1,52 +1,52 @@
-# Hooks de contexte et de tokens
+# Context and token hooks
 
-Sept petits scripts (bibliotheque standard, sans reseau, sans appel a un modele). Source : un rapport de recherche sur les hooks (non versionne ; arXiv cites dedans). Rien ici ne s'installe tout seul.
+Seven small scripts (standard library, no network, no model call). Source: a research report on hooks (not versioned; arXiv papers cited in it). Nothing here installs itself.
 
-## Ce que la preuve soutient, et ce qu'elle ne soutient pas
+## What the evidence supports, and what it does not
 
-- Le nombre de tours explique 84 % de la variance du cout contre 4 % pour la taille des observations (atelier, arXiv 2610.15093). Un hook qui economise des caracteres mais provoque un tour de plus fait perdre de l'argent.
-- Supprimer ou reecrire l'historique casse le cache : 0 configuration sur 42 moins chere en tarif avec cache (preprint, arXiv 2610.35496). Aucun de ces hooks ne le fait.
-- Aucun gain en pourcentage n'est annonce ici : le premier hook (journal) sert a le mesurer. Ne garder un hook que si le cout avec cache baisse a reussite egale.
+- The number of turns explains 84% of cost variance versus 4% for observation size (workshop, arXiv 2610.15093). A hook that saves characters but causes one extra turn loses money.
+- Deleting or rewriting history breaks the cache: 0 of 42 configurations cheaper at cached pricing (preprint, arXiv 2610.35496). None of these hooks does it.
+- No percentage gain is claimed here: the first hook (log) exists to measure it. Keep a hook only if the cached cost drops at equal success.
 
-## Les hooks
+## The hooks
 
-| Fichier | Evenement | Defaut | Role |
+| File | Event | Default | Role |
 |---|---|---|---|
-| `scripts/metrics_log.py` | `Stop` (asynchrone) | actif | ecrit `~/.claude/metrics/<session>.json` : requetes, tokens, cache lu et ecrit. Rien n'est envoye au modele. |
-| `scripts/loop_guard.py` | `PreToolUse` Bash, Read, Grep, Glob, WebFetch | actif | signale un appel identique repete (3e et 6e fois dans les 8 derniers appels). Ne bloque jamais. |
-| `scripts/quiet_env.sh` | `SessionStart` | actif | variables de sortie sobre (`NO_COLOR`, pas de barre de progression). N'ecrit rien dans le contexte. |
-| `scripts/precompact.sh` | `PreCompact` | actif | consigne de compaction : garder objectif, decisions, commandes de test, erreurs, fichiers modifies. |
-| `scripts/edit_check.py` | `PostToolUse` Edit, Write | par pile | controle de syntaxe (py, json, sh, js) apres edition ; muet si tout va bien. Seul hook qui appelle un programme (`bash -n`, `node --check`, qui n'executent rien). |
-| `optional/test_tail.py` | `PreToolUse` Bash | non branche | garde la fin de la sortie des tests, conserve le code de sortie, ecrit la sortie complete dans un fichier. **Jamais avec RTK** (deux reecrivains de commande Bash : combinaison non documentee). |
-| `optional/read_window.py` | `PreToolUse` Read | eteint | borne la lecture d'un long fichier. Actif seulement avec `SKILLS_HOOK_READ_WINDOW=1`. Gain marginal, preuve ancienne. |
+| `scripts/metrics_log.py` | `Stop` (async) | on | writes `~/.claude/metrics/<session>.json`: requests, tokens, cache read and written. Nothing is sent to the model. |
+| `scripts/loop_guard.py` | `PreToolUse` Bash, Read, Grep, Glob, WebFetch | on | flags a repeated identical call (3rd and 6th time in the last 8 calls). Never blocks. |
+| `scripts/quiet_env.sh` | `SessionStart` | on | quiet-output variables (`NO_COLOR`, no progress bar). Writes nothing to the context. |
+| `scripts/precompact.sh` | `PreCompact` | on | compaction instruction: keep goal, decisions, test commands, errors, modified files. |
+| `scripts/edit_check.py` | `PostToolUse` Edit, Write | per stack | syntax check (py, json, sh, js) after an edit; silent when all is well. The only hook that calls a program (`bash -n`, `node --check`, which execute nothing). |
+| `optional/test_tail.py` | `PreToolUse` Bash | not wired | keeps the tail of test output, preserves the exit code, writes the full output to a file. **Never with RTK** (two Bash command rewriters: undocumented combination). |
+| `optional/read_window.py` | `PreToolUse` Read | off | caps the read of a long file. Active only with `SKILLS_HOOK_READ_WINDOW=1`. Marginal gain, old evidence. |
 
-Tous echouent en silence (sortie 0) et ne renvoient jamais `allow`. Interrupteur global : `SKILLS_HOOKS_OFF=1` dans l'environnement du shell qui lance `claude`. Interrupteurs par hook : `SKILLS_HOOK_LOOP=0`, `SKILLS_HOOK_EDIT_CHECK=0`, `SKILLS_HOOK_TEST_TAIL=0`.
+All fail silently (exit 0) and never return `allow`. Global switch: `SKILLS_HOOKS_OFF=1` in the environment of the shell that launches `claude`. Per-hook switches: `SKILLS_HOOK_LOOP=0`, `SKILLS_HOOK_EDIT_CHECK=0`, `SKILLS_HOOK_TEST_TAIL=0`.
 
-## Installer (geste humain)
+## Install (human step)
 
 ```bash
-python3 ~/Developer/skills/skills.py hooks          # copie les scripts dans ~/.claude/hooks/skills/ et imprime le fragment
-python3 ~/Developer/skills/skills.py hooks --stack  # ajoute le fragment par pile (edit_check)
-python3 ~/Developer/skills/skills.py hooks --print  # imprime seulement, ne copie rien
+python3 ~/Developer/skills/skills.py hooks          # copies the scripts to ~/.claude/hooks/skills/ and prints the fragment
+python3 ~/Developer/skills/skills.py hooks --stack  # adds the per-stack fragment (edit_check)
+python3 ~/Developer/skills/skills.py hooks --print  # prints only, copies nothing
 ```
 
-La commande verifie `SHA256SUMS`, copie, puis **imprime** le fragment avec des chemins absolus. Elle n'ecrit jamais dans `settings.json` : fusionner a la main dans `~/.claude/settings.json` (ou dans `.claude/settings.json` d'un projet pour `--stack`), en **ajoutant** aux tableaux `Stop` et `PreToolUse` existants sans les remplacer, puis verifier dans `/hooks`.
+The command checks `SHA256SUMS`, copies, then **prints** the fragment with absolute paths. It never writes to `settings.json`: merge by hand into `~/.claude/settings.json` (or into a project's `.claude/settings.json` for `--stack`), **appending** to the existing `Stop` and `PreToolUse` arrays without replacing them, then check in `/hooks`.
 
-## Mesurer avant de garder
+## Measure before keeping
 
-1. Choisir cinq taches rejouables avec un critere de reussite.
-2. Lancer chacune deux fois par variante (`SKILLS_HOOKS_VARIANT=base`, puis le nom du hook), un hook a la fois.
-3. Lire `~/.claude/metrics/*.json` et calculer le cout avec cache (lecture a 0,1 fois le prix d'entree, ecriture a 1,25 ou 2 fois). Ne jamais conclure sur les tokens bruts.
-4. Dix executions restent bruitees : un ecart de quelques pour cent n'est pas un resultat.
+1. Pick five replayable tasks with a success criterion.
+2. Run each twice per variant (`SKILLS_HOOKS_VARIANT=base`, then the hook name), one hook at a time.
+3. Read `~/.claude/metrics/*.json` and compute the cached cost (reads at 0.1 times the input price, writes at 1.25 or 2 times). Never conclude on raw tokens.
+4. Ten runs remain noisy: a gap of a few percent is not a result.
 
-## Securite
+## Security
 
-- Un hook est du code qui tourne avec tous les droits du compte, a chaque session, sans confirmation. Un hook ajoute ici suit la regle des skills importes : lecture integrale, somme dans `SHA256SUMS`, relecture du diff a chaque modification. `test_skills.py` echoue si une somme differe ou si un script contient `curl`, `wget`, `urllib`, `socket`, `import requests`, `http`, `eval(` ou `base64`.
-- Le fragment ne reference que des chemins absolus sous `~/.claude/hooks/skills/` : un depot clone ne peut pas substituer le script.
-- Ne pas mettre ces hooks dans le `.claude/settings.json` d'un depot partage sans accord : `claude -p` et le SDK les executent comme deja approuves.
-- `skills.py add` n'installe jamais un hook. Ajouter un skill et activer un hook sont deux decisions.
-- Non verifie : les scripts ont ete executes sur des entrees JSON factices, pas branches sur une vraie session. A confirmer a l'installation (fusion des tableaux, affichage dans `/hooks`).
+- A hook is code that runs with the account's full rights, every session, without confirmation. A hook added here follows the rule for imported skills: full read, checksum in `SHA256SUMS`, review of the diff on every change. `test_skills.py` fails if a checksum differs or if a script contains `curl`, `wget`, `urllib`, `socket`, `import requests`, `http`, `eval(` or `base64`.
+- The fragment references only absolute paths under `~/.claude/hooks/skills/`: a cloned repository cannot substitute the script.
+- Do not put these hooks in the `.claude/settings.json` of a shared repository without agreement: `claude -p` and the SDK run them as already approved.
+- `skills.py add` never installs a hook. Adding a skill and enabling a hook are two decisions.
+- Unverified: the scripts were run on dummy JSON inputs, not wired into a real session. To be confirmed at installation (array merge, display in `/hooks`).
 
-## A ne pas ajouter
+## Do not add
 
-Reecriture ou suppression de l'historique, second reecrivain Bash a cote de RTK, injection de texte a chaque prompt, gros bloc de contexte au demarrage, refus de relecture, porte `Stop` generique du type "lance les tests", hooks de type `prompt` ou `agent` sur les evenements frequents, hooks `http` ou telemetrie. Raisons et sources : rapport sur les hooks, section "Hooks a ne pas utiliser".
+History rewriting or deletion, a second Bash rewriter next to RTK, text injection on every prompt, a large context block at startup, refusal to re-read, a generic `Stop` gate of the "run the tests" kind, `prompt` or `agent` hooks on frequent events, `http` hooks or telemetry. Reasons and sources: hooks report, section "Hooks a ne pas utiliser" (hooks not to use).

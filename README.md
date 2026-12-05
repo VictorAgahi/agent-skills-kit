@@ -1,111 +1,111 @@
 # agent-skills-kit
 
-Bibliotheque de skills pour agents de code (format `SKILL.md`, Claude Code et harnais compatibles), avec un selecteur par pile technique, des hooks de mesure et un catalogue de plugins evalues. Chaque choix est argumente et chaque chiffre porte son niveau de preuve.
+A skills library for coding agents (`SKILL.md` format, Claude Code and compatible harnesses), with a per-stack selector, measurement hooks and a catalogue of evaluated plugins. Every choice is argued and every figure carries its level of evidence.
 
-[![CI](https://github.com/VictorAgahi/agent-skills-kit/actions/workflows/test.yml/badge.svg)](https://github.com/VictorAgahi/agent-skills-kit/actions) Licence : MIT pour le code ecrit ici, licence d'origine pour chaque import.
+[![CI](https://github.com/VictorAgahi/agent-skills-kit/actions/workflows/test.yml/badge.svg)](https://github.com/VictorAgahi/agent-skills-kit/actions) License: MIT for the code written here, original license for each import.
 
-## Pourquoi ce depot
+## Why this repository
 
-Installer beaucoup de skills coute du contexte, ajoute du texte tiers a chaque session et, selon plusieurs preprints, degrade le choix du bon skill au-dela de 20 a 30. Ce depot prend le parti inverse :
+Installing many skills costs context, adds third-party text to every session and, according to several preprints, degrades the choice of the right skill beyond 20 to 30. This repository takes the opposite approach:
 
-- **Un catalogue, pas un paquet.** La bibliotheque contient plus de 50 skills, mais un projet n'en recoit que le socle et ce que sa pile justifie (12 au plus, par convention).
-- **Imports epingles et lus.** Tout skill tiers est copie a un commit precis (SHA de 40 caracteres), lu en entier, avec sa source, sa licence et ses modifications dans `SOURCE.md`.
-- **Mesure plutot qu'annonce.** Les gains se mesurent (`measure.py`, journal des hooks) ; ceux qui ne le sont pas sont marques comme tels.
-- **Rien d'implicite.** Aucune commande n'installe de hook ni de plugin comme effet de bord.
+- **A catalogue, not a bundle.** The library holds more than 50 skills, but a project only receives the base set and what its stack justifies (12 at most, by convention).
+- **Pinned and read imports.** Every third-party skill is copied at a specific commit (40-character SHA), read in full, with its source, license and modifications in `SOURCE.md`.
+- **Measurement over claims.** Gains are measured (`measure.py`, hook log); those that are not are labelled as such.
+- **Nothing implicit.** No command installs a hook or a plugin as a side effect.
 
-## Demarrage rapide
+## Quick start
 
-Le chemin `~/Developer/skills` est celui qu'attendent le skill `stack-setup` et `AGENTS.md`.
+`~/Developer/skills` is the path expected by the `stack-setup` skill and by `AGENTS.md`.
 
 ```bash
 git clone https://github.com/VictorAgahi/agent-skills-kit.git ~/Developer/skills
-cd mon-projet
-python3 ~/Developer/skills/skills.py detect        # lecture seule : piles reconnues, preuves, skills proposes
-python3 ~/Developer/skills/skills.py setup         # installe la proposition apres confirmation
+cd my-project
+python3 ~/Developer/skills/skills.py detect        # read-only: stacks found, evidence, proposed skills
+python3 ~/Developer/skills/skills.py setup         # install the proposal after confirmation
 ```
 
-Aucune dependance : Python 3 standard. Les skills sont copies dans `<projet>/.claude/skills/` et suivis dans `.skills-lock.json`.
+No dependencies: standard Python 3. Skills are copied into `<project>/.claude/skills/` and tracked in `.skills-lock.json`.
 
-## Contenu
+## Contents
 
-| Dossier | Role |
+| Path | Role |
 |---|---|
-| `skills/` | 7 skills ecrits ici et plus de 40 imports epingles |
-| `skills.py` | selecteur : `list`, `add`, `update`, `detect`, `setup`, `hooks` |
-| `setups.json` | detection par pile (fichiers, dependances npm, manifestes) et skills associes |
-| `hooks/` | scripts de mesure du contexte et des tokens, jamais installes automatiquement |
-| `plugins/` | catalogue de plugins Claude Code evalues sur criteres ecrits, et procedure d'evaluation |
-| `templates/` | modeles (bundle de connaissance OKF, playbook) |
-| `docs/` | recherche, mesures, notes de travail |
-| `AGENTS.md` | mode d'emploi court pour un agent |
-| `test_skills.py`, `measure.py` | controles (CI) et mesures reproductibles |
+| `skills/` | 7 skills written here and more than 40 pinned imports |
+| `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
+| `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
+| `hooks/` | context and token measurement scripts, never installed automatically |
+| `plugins/` | catalogue of Claude Code plugins evaluated against written criteria, and the evaluation procedure |
+| `templates/` | templates (OKF knowledge bundle, playbook) |
+| `docs/` | research and measurements |
+| `AGENTS.md` | short instructions for an agent |
+| `test_skills.py`, `measure.py` | checks (CI) and reproducible measurements |
 
-## Selecteur
+## Selector
 
 ```bash
-python3 ~/Developer/skills/skills.py list                        # le catalogue
-python3 ~/Developer/skills/skills.py detect --with architecture  # ajouter un setup sans detection
+python3 ~/Developer/skills/skills.py list                        # the catalogue
+python3 ~/Developer/skills/skills.py detect --with architecture  # add a setup that has no detection
 python3 ~/Developer/skills/skills.py setup --skip infra-docker --only base frontend
-python3 ~/Developer/skills/skills.py add adr grilling            # un skill hors proposition, par son nom
-python3 ~/Developer/skills/skills.py add adr --link              # lien symbolique au lieu d'une copie
-python3 ~/Developer/skills/skills.py update                      # met a jour les copies non modifiees
+python3 ~/Developer/skills/skills.py add adr grilling            # a skill outside the proposal, by name
+python3 ~/Developer/skills/skills.py add adr --link              # symlink instead of a copy
+python3 ~/Developer/skills/skills.py update                      # refresh unmodified copies
 ```
 
-- Socle (`base`) : `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`.
-- Setups detectes : `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`.
-- Setups a demander par `--with` : `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`.
-- Chaque setup de `setups.json` declare `detect` (`files` : motifs de fichiers, `supabase/` pour un dossier ; `npm` : noms exacts de dependances de `package.json` ; `deps` : mots entiers cherches dans les autres manifestes), `skills` et `plugins` (notes affichees, jamais installees).
-- `detect` lit la racine et deux niveaux de dossiers (hors dossiers caches sauf `.github`, `node_modules` et builds) et affiche la preuve de chaque detection, pour ecarter un faux positif par `--skip`.
-- `setup` installe comme `add` sans `--force` : un skill deja present, ou modifie localement, n'est jamais ecrase. `--only` et `--skip` ne font que filtrer la proposition.
-- Eviter `add --tag` : un tag installe tout, y compris hors pile (`add` avertit au-dela de 12 skills).
-- A installer par leur nom, a la demande : `handoff`, `grilling`, `grill-me`, `writing-for-agents`, `icm-architect`, `stack-setup`. Imports lourds, jamais dans un lot : `cloudflare-one` (26 139 caracteres a chaque declenchement), `icm-architect` (13 358), `writing-for-agents` (10 905).
+- Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`.
+- Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`.
+- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`.
+- Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
+- `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
+- `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
+- Avoid `add --tag`: a tag installs everything, including outside the stack (`add` warns beyond 12 skills).
+- Installed by name, on demand: `handoff`, `grilling`, `grill-me`, `writing-for-agents`, `icm-architect`, `stack-setup`. Heavy imports, never in a batch: `cloudflare-one` (26 139 characters on every trigger), `icm-architect` (13 358), `writing-for-agents` (10 905).
 
 ## Plugins
 
-`plugins/` classe des plugins Claude Code et des serveurs MCP par cas d'usage (front, back, infra, securite, memoire et contexte, couts, qualite, workflow), avec un dossier `a-eviter/` argumente. Chaque fiche donne le depot, la licence, le commit lu, ce que le plugin installe (skills, hooks, MCP, commandes), ses risques, son niveau de preuve et un verdict. Criteres et procedure d'evaluation : `plugins/README.md`. Rien ne s'y installe automatiquement.
+`plugins/` sorts Claude Code plugins and MCP servers by use case (front, back, infra, security, memory and context, costs, quality, workflow), with an argued `avoid/` folder. Each entry gives the repository, license, commit read, what the plugin installs (skills, hooks, MCP, commands), its risks, its level of evidence and a verdict. Criteria and evaluation procedure: `plugins/README.md`. Nothing there installs automatically.
 
 ## Hooks
 
-`hooks/` contient sept scripts de contexte et de tokens (journal de mesure, detecteur d'appels repetes, sorties sobres, consigne de compaction, controle de syntaxe, deux optionnels). `skills.py hooks --print` imprime le fragment de reglages sans rien copier ; sans `--print`, la commande copie les scripts dans `~/.claude/hooks/skills/`. Elle n'ecrit jamais dans `settings.json`. Les scripts sont verifies par `SHA256SUMS` et par les tests (ni reseau, ni `eval`). Aucun gain n'est annonce : le journal sert a le mesurer. Voir `hooks/README.md`.
+`hooks/` holds seven context and token scripts (measurement log, repeated-call detector, quiet outputs, compaction instruction, syntax check, two optional ones). `skills.py hooks --print` prints the settings fragment without copying anything; without `--print`, the command copies the scripts into `~/.claude/hooks/skills/`. It never writes `settings.json`. The scripts are checked by `SHA256SUMS` and by the tests (no network, no `eval`). No gain is claimed: the log is there to measure it. See `hooks/README.md`.
 
-## Ce que disent les mesures
+## What the measurements say
 
-Premiere mesure (`docs/mesure-2026-12-05.md`, reproductible par `python3 measure.py`) :
+First measurement (`docs/measurement-2026-12-05.md`, reproducible with `python3 measure.py`; run on the French descriptions, before the translation of the repository):
 
-- A 51 skills aux descriptions distinctes, le choix du bon skill n'est pas moins bon qu'avec la liste de `detect` (31/32 dans les deux cas, 16 taches, un modele : mesure locale, petite).
-- Retirer le catalogue de la session ne reduit le cout d'entree que d'environ 1,4 % : le cout vient de la longueur du contexte et du nombre de requetes. `detect` se justifie par la lisibilite et le risque, pas par une economie de tokens.
+- At 51 skills with distinct descriptions, choosing the right skill is no worse than with the `detect` list (31/32 in both cases, 16 tasks, one model: local measurement, small).
+- Removing the catalogue from the session cuts input cost by only about 1.4 %: cost comes from context length and the number of requests. `detect` is justified by readability and risk, not by token savings.
 
-Regles pour tout chiffre cite ici : un pourcentage d'economie indique sa base, le tarif (avec ou sans cache) et si le succes est constant ; une comparaison releve le nombre de tours et les tokens lus depuis le cache. Protocole avant/apres : `docs/recherche-2026-12-04.md`, section 5. A appliquer d'abord a RTK : son "60 a 90 %" de tokens en moins est une estimation de l'auteur de l'outil, sans banc tiers, et ne se cite pas comme un gain tant qu'il n'est pas mesure selon ces regles.
+Rules for any figure quoted here: a savings percentage states its baseline, the pricing (with or without cache) and whether success is constant; a comparison records the number of turns and the tokens read from cache. Before/after protocol: `docs/research-2026-12-04.md`, section 5. Apply it first to RTK: its "60 to 90 %" fewer tokens is the tool author's estimate, without a third-party benchmark, and is not quoted as a gain until measured under these rules.
 
-## Principes de conception
+## Design principles
 
-Refus argumentes. La preuve vient d'etudes souvent uniques, sur d'autres depots : ces regles evitent des regressions, elles ne promettent pas de gain.
+Argued refusals. The evidence comes from studies that are often single, on other repositories: these rules avoid regressions, they do not promise gains.
 
-- Pas de skill genere par un modele sans relecture ligne a ligne (skills auto-generes : -8,1 a -11,5 points, arXiv 2602.12670v4, pairs : poster NeurIPS 2026, protocole confondu).
-- Pas d'`AGENTS.md` ni de `CLAUDE.md` genere, ni de visite guidee de l'architecture (cout +20 a 23 % sans gain significatif, arXiv 2602.11988v3, atelier : poster d'atelier ICLR 2026).
-- Pas de skill ni de hook qui supprime ou reecrit l'historique en cours de session (moins cher dans 0 evaluation sur 42 avec cache, arXiv 2610.35496, preprint lu en resume, une seule etude).
-- Skills, `AGENTS.md` et `CLAUDE.md` se modifient en fin de session : ils sont dans le prefixe mis en cache (documentation d'Anthropic).
-- Pas de couche de memoire externe a la place du markdown et de grep (arXiv 2507.05257, pairs : poster ICLR 2026).
-- Pas d'orchestration multi-agents par defaut pour du code (-0,3 % en moyenne, arXiv 2512.08296v3, preprint).
+- No model-generated skill without line-by-line human review (self-generated skills: -8.1 to -11.5 points, arXiv 2602.12670v4, peer-reviewed: NeurIPS 2026 poster, confounded protocol).
+- No generated `AGENTS.md` or `CLAUDE.md`, and no architecture tour in them (cost +20 to 23 % with no significant gain, arXiv 2602.11988v3, workshop: ICLR 2026 workshop poster).
+- No skill or hook that deletes or rewrites history mid-session (cheaper in 0 of 42 evaluations with caching, arXiv 2610.35496, preprint read as abstract only, single study).
+- Skills, `AGENTS.md` and `CLAUDE.md` change at the end of a session: they sit in the cached prefix (Anthropic documentation).
+- No external memory layer in place of markdown and grep (arXiv 2507.05257, peer-reviewed: ICLR 2026 poster).
+- No multi-agent orchestration by default for code (-0.3 % on average, arXiv 2512.08296v3, preprint).
 
-## Contribuer
+## Contributing
 
-Ajouter un skill :
+Add a skill:
 
-1. `skills/<nom>/SKILL.md` avec `name`, `description` et `tags: a, b` (categories : `general`, `infra`, `backend`, `frontend`, `architecture`, `security`, `process`, `knowledge`, `docker`, `terraform`, `postgres`, `mobile`, `data`). Pour qu'il soit propose par `detect`, l'ajouter a un setup de `setups.json`.
-2. La description dit quoi et quand ("Utiliser quand ..."), commence par des mots distinctifs, vise 300 caracteres et ne depasse jamais 1 024.
-3. Rien de specifique a un projet, aucun secret.
-4. `python3 test_skills.py` doit finir sur `ok`.
+1. `skills/<name>/SKILL.md` with `name`, `description` and `tags: a, b` (categories: `general`, `infra`, `backend`, `frontend`, `architecture`, `security`, `process`, `knowledge`, `docker`, `terraform`, `postgres`, `mobile`, `data`). For `detect` to propose it, add it to a setup in `setups.json`.
+2. The description says what and when ("Use when ..."), starts with distinctive words, aims for 300 characters and never exceeds 1 024.
+3. Nothing project-specific, no secrets.
+4. `python3 test_skills.py` must end with `ok`.
 
-Importer un skill tiers : lire tout son contenu (SKILL.md, references, scripts), le copier a un commit precis et ecrire `skills/<nom>/SOURCE.md` (depot, SHA de 40 caracteres, licence, mention "Lu en entier", modifications). Garder son fichier de licence.
+Import a third-party skill: read all of its content (SKILL.md, references, scripts), copy it at a specific commit and write `skills/<name>/SOURCE.md` (repository, 40-character SHA, license, the words "Read in full", modifications). Keep its license file.
 
-Les tests avertissent au-dela de 8 000 caracteres de `SKILL.md` et de 20 skills routables (conventions contre la derive, pas des optimums mesures ; seul 1 024 est une limite du format). Ils echouent si un import n'a pas de `SOURCE.md` complet, si une description depasse 1 024 caracteres ou n'a pas de clause d'usage, si un `SKILL.md` depasse 20 000 caracteres hors exception, si une fiche de plugin est incomplete, ou si un fichier contient un motif suspect (faux positif relu : a declarer par fichier dans `SUSPECT_OK`) (Unicode invisible, phrase d'annulation d'instructions, telechargement envoye a un shell, base64 long, chemin d'identifiants). Ce detecteur est un fil d'alarme sur les mises a jour d'imports, pas une defense : la lecture integrale reste le vrai controle.
+The tests warn beyond 8 000 characters of `SKILL.md` and beyond 20 routable skills (conventions against drift, not measured optima; only 1 024 is a format limit). They fail if an import has no complete `SOURCE.md`, if a description exceeds 1 024 characters or has no usage clause, if a `SKILL.md` exceeds 20 000 characters outside the exception list, if a plugin entry is incomplete or missing from the index, or if a file contains a suspicious pattern (invisible Unicode, instruction-override phrase, download piped to a shell, long base64, credentials path; a reviewed false positive is declared per file in `SUSPECT_OK`). This detector is a tripwire on import updates, not a defense: reading in full remains the real control.
 
 ## Credits
 
-Imports epingles (commit abrege ici, SHA complet dans chaque `SOURCE.md`, avec la source, les modifications et les points non verifies) :
+Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source, modifications and unverified points):
 
-| Auteur | Depot | Commit | Licence | Skills |
+| Author | Repository | Commit | License | Skills |
 |---|---|---|---|---|
 | Matt Pocock | `mattpocock/skills` | `58af1d7`, `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr` |
 | Cloudflare | `cloudflare/skills` | `47dfc2c` | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
@@ -132,8 +132,8 @@ Imports epingles (commit abrege ici, SHA complet dans chaque `SOURCE.md`, avec l
 | Angular | `angular/angular` | `6d706a2` | MIT | `angular-developer` |
 | Vue | `vuejs-ai/skills` | `198f0cd` | MIT | `vue-best-practices` |
 
-Points d'attention notes dans les `SOURCE.md` : `terraform-style-guide` est sous MPL-2.0 (copyleft par fichier, son `LICENSE` accompagne chaque copie) ; `web-design-guidelines` declare MIT dans le README de son depot seulement (texte cite dans `NOTICE`) ; `docker-compose-patterns` conseille un `.env` en clair, `secrets-hygiene` l'emporte ; plusieurs skills frontend se contredisent sur des points mineurs, le plus detaille l'emporte.
+Points of attention recorded in the `SOURCE.md` files: `terraform-style-guide` is MPL-2.0 (file-level copyleft, its `LICENSE` travels with every copy); `web-design-guidelines` declares MIT in its repository README only (text quoted in `NOTICE`); `docker-compose-patterns` recommends a plaintext `.env`, `secrets-hygiene` takes precedence; several frontend skills contradict each other on minor points, the most detailed one takes precedence.
 
-## Licence
+## License
 
-MIT pour le code et les textes ecrits ici (`LICENSE`). Chaque skill importe reste sous sa licence d'origine.
+MIT for the code and text written here (`LICENSE`). Each imported skill stays under its original license.

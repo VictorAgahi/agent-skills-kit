@@ -1,14 +1,14 @@
 # Source
 
-- Depot : https://github.com/sveltejs/ai-tools (licence MIT, voir LICENSE ; copyright 2026 Svelte Contributors ; skill officiel de l'equipe Svelte)
-- Commit epingle : 5c3ad9bac30f332e3e539d0a36a2c7822c44def2
-- Chemin d'origine : tools/skills/svelte-core-bestpractices (copie identique publiee dans plugins/claude/)
-- Lu en entier le 2026-12-05 avant import : SKILL.md et les 9 fichiers de references/ (attach, await-expressions, bind, each, hydratable, inspect, render, snippet, svelte-reactivity), qui sont des extraits de la documentation Svelte. Verifie : aucun script, aucun hook, aucune telemetrie, aucun telechargement envoye a un shell, aucun texte d'annulation d'instructions, aucun pilotage vers un produit ou un service. Reseau : seulement des liens vers svelte.dev (fichiers llms.txt de la doc) et MDN, a lire au besoin ; les exemples importent tippy.js et `my-database-library` a titre d'illustration.
-- Modifications : ligne `tags: frontend` ajoutee au frontmatter ; dans la description, "Load this skill whenever in a Svelte project" devient "Use when in a Svelte project" (clause d'usage exigee par test_skills.py) ; LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
-- Avertissements :
-  - references/snippet.md contient un emoji (fusee) dans un exemple de code de la doc Svelte, garde tel quel pour rester fidele a la source.
-  - Svelte 5 uniquement (runes). `await` dans les composants et `hydratable` exigent l'option `experimental.async` ; references/attach.md contient des phrases tronquees ("(demo:") heritees de la doc, sans effet.
-  - Le depot propose aussi `svelte-code-writer`, qui pilote le MCP Svelte : non importe.
-- Poids : SKILL.md 7 628 caracteres ; references/ 30 593 caracteres (9 fichiers), charges a la demande.
+- Repository: https://github.com/sveltejs/ai-tools (MIT license, see LICENSE; copyright 2026 Svelte Contributors; official skill of the Svelte team)
+- Pinned commit: 5c3ad9bac30f332e3e539d0a36a2c7822c44def2
+- Original path: tools/skills/svelte-core-bestpractices (identical copy published in plugins/claude/)
+- Read in full on 2026-12-05 before import: SKILL.md and the 9 files of references/ (attach, await-expressions, bind, each, hydratable, inspect, render, snippet, svelte-reactivity), which are excerpts from the Svelte documentation. Checked: no script, no hook, no telemetry, no download piped to a shell, no instruction-override text, no steering toward a product or a service. Network: only links to svelte.dev (llms.txt files of the docs) and MDN, to read as needed; the examples import tippy.js and `my-database-library` for illustration.
+- Modifications: line `tags: frontend` added to the frontmatter; in the description, "Load this skill whenever in a Svelte project" becomes "Use when in a Svelte project" (usage clause required by test_skills.py); LICENSE from the repository root added. Everything else is identical to the source (checked with diff -r).
+- Warnings:
+  - references/snippet.md contains an emoji (rocket) in a code example of the Svelte docs, kept as is to stay faithful to the source.
+  - Svelte 5 only (runes). `await` in components and `hydratable` require the `experimental.async` option; references/attach.md contains truncated sentences ("(demo:") inherited from the docs, harmless.
+  - The repository also offers `svelte-code-writer`, which drives the Svelte MCP: not imported.
+- Size: SKILL.md 7,628 characters; references/ 30,593 characters (9 files), loaded on demand.
 
-Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/snippet.md.
+Additional modification (2026-12-05, zero emoji rule): green check mark replaced by GOOD, red cross by BAD, rocket by Go, plain check mark by OK in: references/snippet.md.

@@ -1,10 +1,10 @@
 # Source
 
-- Depot : https://github.com/chrisbanes/skills (licence Apache-2.0, voir LICENSE copie de la racine du depot ; pas de fichier NOTICE dans le depot)
-- Commit epingle : 179a4a5f89c7f67d1bf065d92e5773847d155cc8
-- Chemin d'origine : skills/compose-state-and-effects
-- Lu en entier le 2026-12-05 avant import : SKILL.md, references/local-state.md, references/state-hoisting.md, references/side-effects.md. Verifie : aucun script, aucun appel reseau, aucune telemetrie, aucun hook, aucun chargement distant, aucun texte proche d'une injection, aucun pilotage vers un editeur ou un service ; tout le texte est ASCII. Importe parce que compose-performance, compose-ui-testing-patterns et kotlin-concurrency-and-flow y renvoient.
-- Modifications : ligne `tags: mobile` ajoutee au frontmatter ; LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
-- Avertissements :
-  - Lien mort : le tableau "Topic router" de SKILL.md, references/local-state.md et references/side-effects.md renvoient a compose-focus-navigation, absent de la bibliotheque. compose-performance et compose-ui-testing-patterns sont importes.
-- Poids : SKILL.md 4 562 caracteres ; references/ 7 900 caracteres, chargees a la demande.
+- Repository: https://github.com/chrisbanes/skills (Apache-2.0 license, see LICENSE copied from the repository root; no NOTICE file in the repository)
+- Pinned commit: 179a4a5f89c7f67d1bf065d92e5773847d155cc8
+- Original path: skills/compose-state-and-effects
+- Read in full on 2026-12-05 before import: SKILL.md, references/local-state.md, references/state-hoisting.md, references/side-effects.md. Checked: no script, no network call, no telemetry, no hook, no remote loading, no text resembling an injection, no steering toward a vendor or a service; all text is ASCII. Imported because compose-performance, compose-ui-testing-patterns and kotlin-concurrency-and-flow point to it.
+- Modifications: line `tags: mobile` added to the frontmatter; LICENSE from the repository root added. Everything else is identical to the source (checked with diff -r).
+- Warnings:
+  - Dead link: the "Topic router" table of SKILL.md, references/local-state.md and references/side-effects.md point to compose-focus-navigation, absent from the library. compose-performance and compose-ui-testing-patterns are imported.
+- Size: SKILL.md 4,562 characters; references/ 7,900 characters, loaded on demand.

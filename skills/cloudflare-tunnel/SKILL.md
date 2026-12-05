@@ -1,6 +1,6 @@
 ---
 name: cloudflare-tunnel
-description: Cloudflare Tunnel (cloudflared) - creer, configurer, relier au reseau et depanner un tunnel, remote-managed ou local, ou le gerer en IaC. Utiliser pour un tunnel qui ne se connecte pas, une route ou un hostname public, la rotation d'un token.
+description: Cloudflare Tunnel (cloudflared) - create, configure, connect to the network and troubleshoot a tunnel, remote-managed or local, or manage it as IaC. Use for a tunnel that does not connect, a route or a public hostname, the rotation of a token.
 tags: infra, cloudflare
 ---
 

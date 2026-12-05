@@ -1,8 +1,8 @@
 # Source
 
-- Depot : https://github.com/addyosmani/agent-skills (licence MIT, voir LICENSE)
-- Commit epingle : 57d90c8b288b6d87787e6451f24af6e095ef4488
-- Chemin d'origine : skills/performance-optimization
-- Lu en entier le 2026-12-05 avant import (SKILL.md, references/optimization-patterns.md, references/shared/performance-checklist.md, lignes longues comprises) : aucun script, aucun hook, aucune telemetrie, aucun texte d'injection, aucun emoji ni Unicode invisible. A noter : le skill propose a l'agent des commandes `npx` qui telechargent et executent un paquet npm (`npx bundlesize`, `npx --package=@lhci/cli lhci autorun` dans SKILL.md ; `npx lighthouse`, `npx webpack-bundle-analyzer`, `npx vite-bundle-visualizer`, `npx bundlesize` dans la checklist) : gardees, a ne lancer que dans un projet qui les utilise deja ou apres accord. Audit Snyk W013 "modify system services" (risque 0,10) juge faux positif : creation d'index et gate CI decrits, rien d'irreversible lance par le skill. Un lien documentaire vers developer.chrome.com (CrUX Vis), aucun appel reseau a l'execution.
-- Modifications : ligne tags ajoutee au frontmatter ; LICENSE copie depuis la racine du depot. Rien d'autre : moitie frontend (Core Web Vitals, images, bundle, React) gardee, d'ou le tag frontend ; aucun renvoi vers un skill absent. Description d'origine gardee (414 caracteres, au-dessus de la cible de 300, sous 1 024).
-- Poids : SKILL.md de 16 747 caracteres ; dossier de 40 737 caracteres (LICENSE compris, SOURCE.md exclu).
+- Repository: https://github.com/addyosmani/agent-skills (MIT license, see LICENSE)
+- Pinned commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
+- Original path: skills/performance-optimization
+- Read in full on 2026-12-05 before import (SKILL.md, references/optimization-patterns.md, references/shared/performance-checklist.md, long lines included): no script, no hook, no telemetry, no injection text, no emoji or invisible Unicode. Note: the skill suggests to the agent `npx` commands that download and run an npm package (`npx bundlesize`, `npx --package=@lhci/cli lhci autorun` in SKILL.md; `npx lighthouse`, `npx webpack-bundle-analyzer`, `npx vite-bundle-visualizer`, `npx bundlesize` in the checklist): kept, to run only in a project that already uses them or after approval. Snyk audit W013 "modify system services" (risk 0.10) judged a false positive: index creation and CI gate described, nothing irreversible launched by the skill. One documentation link to developer.chrome.com (CrUX Vis), no network call at run time.
+- Modifications: tags line added to the frontmatter; LICENSE copied from the repository root. Nothing else: frontend half (Core Web Vitals, images, bundle, React) kept, hence the frontend tag; no reference to an absent skill. Original description kept (414 characters, above the 300 target, under 1,024).
+- Size: SKILL.md of 16,747 characters; folder of 40,737 characters (LICENSE included, SOURCE.md excluded).

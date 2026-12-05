@@ -1,5 +1,5 @@
 #!/bin/sh
-# SessionStart : variables pour les commandes Bash de la session. N'ecrit rien dans le contexte.
+# SessionStart: variables for the session's Bash commands. Writes nothing to the context.
 [ "$SKILLS_HOOKS_OFF" = "1" ] && exit 0
 [ -n "$CLAUDE_ENV_FILE" ] || exit 0
 cat >> "$CLAUDE_ENV_FILE" <<'VARS'

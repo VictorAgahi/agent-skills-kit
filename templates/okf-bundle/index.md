@@ -1,10 +1,10 @@
 ---
 okf_version: "0.3"
-title: <Nom du projet>
-description: <Une phrase : portee du bundle et quand l'utiliser>
+title: <Project name>
+description: <One sentence: scope of the bundle and when to use it>
 license: UNLICENSED
 ---
 
-# <Nom du projet>
+# <Project name>
 
-* [Journal des lecons](/log.md) - corrections et decouvertes, plus recentes en premier
+* [Lessons log](/log.md) - corrections and discoveries, most recent first

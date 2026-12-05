@@ -1,24 +1,24 @@
 ---
-nom: ralph-loop
-depot: https://github.com/anthropics/claude-plugins-official (chemin: plugins/ralph-loop)
-licence: Apache-2.0
+name: ralph-loop
+repo: https://github.com/anthropics/claude-plugins-official (path: plugins/ralph-loop)
+license: Apache-2.0
 commit: 30202c767cfaf325212b3921ab484f83adaec850
-installe: hooks (Stop : bash hooks/stop-hook.sh), commandes 3 (/ralph-loop, /cancel-ralph, /help), skills 0, MCP 0, agents 0
-risques: Stop hook inerte sans .claude/ralph-loop.local.md ; en boucle, renvoie le meme prompt a chaque arret (decision block), boucle infinie si aucune promesse ni max-iterations ; depend de jq et perl
-verifie: 2026-12-05
-preuve: non verifie
-verdict: optionnel
-pourquoi: Boucle autonome deliberee, cout nul hors usage, mais par defaut illimitee (MAX_ITERATIONS=0 dans setup-ralph-loop.sh) : toujours passer --max-iterations.
+installs: hooks (Stop: bash hooks/stop-hook.sh), commands 3 (/ralph-loop, /cancel-ralph, /help), skills 0, MCP 0, agents 0
+risks: Stop hook inert without .claude/ralph-loop.local.md; in a loop, sends back the same prompt at every stop (decision block), infinite loop if neither a promise nor max-iterations; depends on jq and perl
+verified: 2026-12-05
+evidence: unverified
+verdict: optional
+why: Deliberate autonomous loop, zero cost outside use, but unlimited by default (MAX_ITERATIONS=0 in setup-ralph-loop.sh): always pass --max-iterations.
 ---
-## Detail
-ralph-wiggum n existe pas dans la marketplace : ralph-loop est le plugin correspondant.
-stop-hook.sh (lu en entier) : sort 0 si le fichier d etat .claude/ralph-loop.local.md (dans le projet) est absent ou si session_id differe ; sinon lit les 100 dernieres lignes assistant du transcript avec jq, cherche <promise>...</promise>, sinon incremente iteration et emet {"decision":"block","reason":<prompt>,"systemMessage":...}. Si max_iterations vaut 0 et aucune promesse : boucle infinie (message explicite du script).
-Cout en tokens : 0 hors boucle ; par iteration, le prompt d origine reinjecte (taille du prompt utilisateur) plus un tour complet (non mesure).
-Pas de reseau, pas de LLM, ecriture limitee a .claude/ralph-loop.local.md.
-Maintenance : dernier commit 2026-10-26.
-Recouvrement : skill integre loop (intervalle) ; pas d equivalent exact.
+## Details
+ralph-wiggum does not exist in the marketplace: ralph-loop is the corresponding plugin.
+stop-hook.sh (read in full): exits 0 if the state file .claude/ralph-loop.local.md (in the project) is missing or if session_id differs; otherwise reads the last 100 assistant lines of the transcript with jq, looks for <promise>...</promise>, otherwise increments the iteration and emits {"decision":"block","reason":<prompt>,"systemMessage":...}. If max_iterations is 0 and there is no promise: infinite loop (explicit message from the script).
+Token cost: 0 outside a loop; per iteration, the original prompt reinjected (size of the user prompt) plus a full turn (not measured).
+No network, no LLM, writes limited to .claude/ralph-loop.local.md.
+Maintenance: latest commit 2026-10-26.
+Overlap: built-in loop skill (interval); no exact equivalent.
 
-Source lue : clone superficiel de anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
+Source read: shallow clone of anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
 
-## Non verifie
-- scripts/setup-ralph-loop.sh lu par grep seulement (defauts MAX_ITERATIONS=0, COMPLETION_PROMISE=null, aide : default unlimited).
+## Unverified
+- scripts/setup-ralph-loop.sh read by grep only (defaults MAX_ITERATIONS=0, COMPLETION_PROMISE=null, help: default unlimited).

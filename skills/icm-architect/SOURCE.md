@@ -1,8 +1,8 @@
 # Source
 
-- Depot : https://github.com/RinDig/icm-architect (licence MIT, voir LICENSE)
-- Commit epingle : 8bc2f5610d3843b3ffa31a142effe6b6337fef3c (2026-10-23)
-- Chemin d'origine : racine du depot
-- Lu en entier le 2026-12-05 avant import : SKILL.md, references/ (4 fichiers), assets/templates/ (14 fichiers), scripts/ (index.py, links.py, quotes.py, viz.py). Les scripts n'utilisent que la bibliotheque standard, sans reseau ni sous-processus ; viz.py genere un HTML qui charge cytoscape et marked depuis jsDelivr (affichage seulement). links.py, lance en lecture seule sur ce depot et sur un workspace de test, fonctionne.
-- Modifications : ligne `tags:` ajoutee au frontmatter de SKILL.md ; README.md du depot source conserve tel quel.
-- Limites connues : `links.py` ignore les dossiers caches (donc `.claude/knowledge/`) et signale comme casses les liens OKF `/chemin.md` (racine du bundle) car il impose des liens relatifs. Poids : SKILL.md ~3,3k tokens, avec core.md et forms.md ~7k, tout le skill ~26k ; ne charger que ce que l'etape demande.
+- Repository: https://github.com/RinDig/icm-architect (MIT license, see LICENSE)
+- Pinned commit: 8bc2f5610d3843b3ffa31a142effe6b6337fef3c (2026-10-23)
+- Original path: repository root
+- Read in full on 2026-12-05 before import: SKILL.md, references/ (4 files), assets/templates/ (14 files), scripts/ (index.py, links.py, quotes.py, viz.py). The scripts only use the standard library, with no network or subprocess; viz.py generates an HTML page that loads cytoscape and marked from jsDelivr (display only). links.py, run read-only on this repository and on a test workspace, works.
+- Modifications: line `tags:` added to the frontmatter of SKILL.md; README.md of the source repository kept as is.
+- Known limits: `links.py` ignores hidden folders (so `.claude/knowledge/`) and reports OKF links `/path.md` (bundle root) as broken because it requires relative links. Size: SKILL.md ~3.3k tokens, with core.md and forms.md ~7k, the whole skill ~26k; load only what the step asks for.

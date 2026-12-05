@@ -1,10 +1,10 @@
 # Source
 
-- Depot : https://github.com/vercel-labs/agent-skills (licence MIT declaree dans le README seulement, aucun fichier LICENSE dans le depot ; texte cite dans NOTICE)
-- Commit epingle : 5a37a6329fbad3666c3207392a6a7c0110e92efb
-- Chemin d'origine : skills/web-design-guidelines
-- Lu en entier le 2026-12-05 avant import (SKILL.md et references/command.md). Aucun script, aucune execution. Les regles sont embarquees dans references/command.md, instantane de vercel-labs/web-interface-guidelines au commit 434b7f91364665f2f733b310ec54809bf8f37937 ; SHA-256 verifie egal a celui annonce (d246b026...0234). Le skill interdit de recuperer les regles sur le reseau a l'execution. Seule la section "Updating the Guidelines" decrit un `gh api` + `curl -o` pour une mise a jour manuelle (fichier telecharge par SHA puis relu, rien n'est envoye a un shell). Aucune injection de prompt ni Unicode invisible.
-- Modifications : ligne tags ajoutee au frontmatter ; fichier NOTICE ajoute (licence citee depuis le README) ; archive skills/web-design-guidelines.zip du depot non copiee (la section "Updating the Guidelines" y renvoie encore).
-- Poids : SKILL.md 2 092 caracteres ; references/command.md 8 015 caracteres, lu a chaque revue.
+- Repository: https://github.com/vercel-labs/agent-skills (MIT license declared in the README only, no LICENSE file in the repository; text quoted in NOTICE)
+- Pinned commit: 5a37a6329fbad3666c3207392a6a7c0110e92efb
+- Original path: skills/web-design-guidelines
+- Read in full on 2026-12-05 before import (SKILL.md and references/command.md). No script, no execution. The rules are embedded in references/command.md, a snapshot of vercel-labs/web-interface-guidelines at commit 434b7f91364665f2f733b310ec54809bf8f37937; SHA-256 checked equal to the announced one (d246b026...0234). The skill forbids fetching the rules over the network at run time. Only the section "Updating the Guidelines" describes a `gh api` + `curl -o` for a manual update (file downloaded by SHA then reread, nothing is piped to a shell). No prompt injection or invisible Unicode.
+- Modifications: tags line added to the frontmatter; NOTICE file added (license quoted from the README); archive skills/web-design-guidelines.zip of the repository not copied (the section "Updating the Guidelines" still points to it).
+- Size: SKILL.md 2,092 characters; references/command.md 8,015 characters, read at each review.
 
-Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/command.md.
+Additional modification (2026-12-05, zero emoji rule): green check mark replaced by GOOD, red cross by BAD, rocket by Go, plain check mark by OK in: references/command.md.

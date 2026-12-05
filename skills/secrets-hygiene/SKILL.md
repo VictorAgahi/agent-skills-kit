@@ -1,15 +1,15 @@
 ---
 name: secrets-hygiene
-description: Regles zero secret pour tout projet - ne jamais afficher, committer ni passer en argument visible un token, mot de passe ou cle ; utiliser sops + age ou le gestionnaire du projet. Utiliser avant de manipuler une credential, un .env ou un state.
+description: Zero-secret rules for any project - never print, commit or pass as a visible argument a token, password or key; use sops + age or the project's secret manager. Use before handling a credential, a .env or a state.
 tags: general, security
 ---
 
-# Zero secret
+# Zero secrets
 
-- Jamais dans le depot, la sortie, un commit, un log, une URL ni un argument de commande visible (`ps`).
-- Stockage : fichiers `*.sops.*` (sops + age) ou le gestionnaire du projet ; `.gitignore` couvre `.env`, `*.tfstate*`, cles, `*.dec.*`.
-- Lire sans afficher : `sops -d --extract '["CLE"]' fichier | commande` ; `--extract` n'ecrit pas de retour a la ligne.
-- Creer sans afficher : generer la valeur, la chiffrer par un tube (`sops -e --filename-override <chemin> /dev/stdin`), verifier uniquement les noms de cles et la longueur.
-- C'est l'utilisateur qui saisit les secrets qu'il possede ; l'agent n'en invente pas pour un service tiers.
-- Une valeur affichee par erreur est consideree comme compromise : la renouveler.
-- Rotation : l'ancienne valeur doit etre refusee et la nouvelle acceptee avant de conclure.
+- Never in the repo, the output, a commit, a log, a URL or a visible command argument (`ps`).
+- Storage: `*.sops.*` files (sops + age) or the project's secret manager; `.gitignore` covers `.env`, `*.tfstate*`, keys, `*.dec.*`.
+- Read without printing: `sops -d --extract '["KEY"]' file | command`; `--extract` writes no trailing newline.
+- Create without printing: generate the value, encrypt it through a pipe (`sops -e --filename-override <path> /dev/stdin`), check only the key names and the length.
+- The user enters the secrets they own; the agent does not invent any for a third-party service.
+- A value printed by mistake is considered compromised: rotate it.
+- Rotation: the old value must be rejected and the new one accepted before concluding.

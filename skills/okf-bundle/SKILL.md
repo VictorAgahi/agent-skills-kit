@@ -1,18 +1,18 @@
 ---
 name: okf-bundle
-description: Creer ou etendre la base de connaissance d'un projet au format Open Knowledge Format (OKF v0.3, Google Cloud) dans .claude/knowledge - index racine, documents a en-tete type, liens, journal. Utiliser pour documenter un projet pour des agents.
+description: Create or extend a project's knowledge base in Open Knowledge Format (OKF v0.3, Google Cloud) in .claude/knowledge - root index, documents with a typed header, links, log. Use when documenting a project for agents.
 tags: general, knowledge
 ---
 
-# Bundle OKF d'un projet
+# A project's OKF bundle
 
-Un bundle = un dossier de fichiers Markdown a en-tete YAML (OKF v0.3). Emplacement : `.claude/knowledge/`. Source normative : https://github.com/open-knowledge-format/open-knowledge-format (`SPEC.md`, verifie sur le commit `527e81a`, 2026-11-18). L'ancien depot `GoogleCloudPlatform/open-knowledge-format` est deprecie (v0.2) et le dossier `okf/` de `GoogleCloudPlatform/knowledge-catalog` est fige en v0.2 : ne pas s'y fier.
+A bundle = a folder of Markdown files with a YAML header (OKF v0.3). Location: `.claude/knowledge/`. Normative source: https://github.com/open-knowledge-format/open-knowledge-format (`SPEC.md`, checked at commit `527e81a`, 2026-11-18). The old repo `GoogleCloudPlatform/open-knowledge-format` is deprecated (v0.2) and the `okf/` folder of `GoogleCloudPlatform/knowledge-catalog` is frozen at v0.2: do not rely on them.
 
-- **`index.md` racine** : en-tete `okf_version: "0.3"` (chaine entre guillemets), `title`, `description` (une phrase : portee et quand l'utiliser), `license` (SPDX, ex. `UNLICENSED`). Corps : sections `# Titre` et entrees `* [Titre](/chemin.md) - description du concept`.
-- **`index.md` d'un sous-dossier** et **`log.md`** : fichiers reserves, **sans frontmatter** (jamais des concepts).
-- **`log.md`** : `# Titre`, puis sections `## AAAA-MM-JJ` (la plus recente en premier), entrees `* **Update**: texte`.
-- **Concept** : un `.md` a en-tete avec **`type`** (seul champ obligatoire ; sinon le fichier est ignore). Facultatifs : `title`, `description` (alimente les index), `tags`, `resource`, `generated: { by: <producteur>/<version>, at: "<RFC 3339>" }` (remplace `timestamp` depuis v0.2), `verified`, `status`, `superseded_by`, `stale_after`. Acteurs : `<producteur>/<version>` pour un outil, `human:<id>` pour une personne. Cles perso : prefixe `x-`.
-- **Liens** Markdown ordinaires : `/chemin.md` part de la racine du bundle, un chemin sans `/` part du dossier du fichier.
-- Un fait = un document court ; la verite longue reste dans la doc du projet. Aucun secret, jamais.
+- **Root `index.md`**: header `okf_version: "0.3"` (quoted string), `title`, `description` (one sentence: scope and when to use it), `license` (SPDX, e.g. `UNLICENSED`). Body: `# Title` sections and entries `* [Title](/path.md) - concept description`.
+- **Subfolder `index.md`** and **`log.md`**: reserved files, **without frontmatter** (never concepts).
+- **`log.md`**: `# Title`, then `## YYYY-MM-DD` sections (most recent first), entries `* **Update**: text`.
+- **Concept**: a `.md` with a header containing **`type`** (the only required field; otherwise the file is ignored). Optional: `title`, `description` (feeds the indexes), `tags`, `resource`, `generated: { by: <producer>/<version>, at: "<RFC 3339>" }` (replaces `timestamp` since v0.2), `verified`, `status`, `superseded_by`, `stale_after`. Actors: `<producer>/<version>` for a tool, `human:<id>` for a person. Custom keys: `x-` prefix.
+- **Links**: plain Markdown; `/path.md` starts at the bundle root, a path without `/` starts at the file's folder.
+- One fact = one short document; the long truth stays in the project's docs. No secrets, ever.
 
-Demarrer : copier `templates/okf-bundle/`, adapter, puis `python3 .claude/skills/learn/scripts/evolve.py check`.
+Start: copy `templates/okf-bundle/`, adapt, then `python3 .claude/skills/learn/scripts/evolve.py check`.

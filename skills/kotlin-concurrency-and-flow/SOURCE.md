@@ -1,11 +1,11 @@
 # Source
 
-- Depot : https://github.com/chrisbanes/skills (licence Apache-2.0, voir LICENSE copie de la racine du depot ; pas de fichier NOTICE dans le depot)
-- Commit epingle : 179a4a5f89c7f67d1bf065d92e5773847d155cc8
-- Chemin d'origine : skills/kotlin-concurrency-and-flow
-- Lu en entier le 2026-12-05 avant import : SKILL.md, references/structured-concurrency.md, references/flow-state-events.md. Verifie : aucun script, aucun appel reseau, aucune telemetrie, aucun hook, aucun chargement distant, aucun texte proche d'une injection, aucun pilotage vers un editeur ou un service ; seuls caracteres non ASCII : tirets longs.
-- Modifications : ligne `tags: mobile` ajoutee au frontmatter ; ligne "Running Gradle to validate a change" du tableau "Topic router" retiree (renvoyait au skill gradle-run, script Python de 45 Ko non importe, avec la consigne "never raw ./gradlew") ; LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
-- Avertissements :
-  - Lien mort : references/flow-state-events.md renvoie a kotlin-control-flow, absent de la bibliotheque. compose-state-and-effects est importe.
-  - Oriente Android (ViewModel, viewModelScope, ContentProvider), mais les regles de portee et d'annulation valent pour tout code Kotlin.
-- Poids : SKILL.md 3 072 caracteres ; references/ 10 705 caracteres, chargees a la demande.
+- Repository: https://github.com/chrisbanes/skills (Apache-2.0 license, see LICENSE copied from the repository root; no NOTICE file in the repository)
+- Pinned commit: 179a4a5f89c7f67d1bf065d92e5773847d155cc8
+- Original path: skills/kotlin-concurrency-and-flow
+- Read in full on 2026-12-05 before import: SKILL.md, references/structured-concurrency.md, references/flow-state-events.md. Checked: no script, no network call, no telemetry, no hook, no remote loading, no text resembling an injection, no steering toward a vendor or a service; only non-ASCII characters: em dashes.
+- Modifications: line `tags: mobile` added to the frontmatter; row "Running Gradle to validate a change" of the "Topic router" table removed (it pointed to the gradle-run skill, a 45 KB Python script not imported, with the instruction "never raw ./gradlew"); LICENSE from the repository root added. Everything else is identical to the source (checked with diff -r).
+- Warnings:
+  - Dead link: references/flow-state-events.md points to kotlin-control-flow, absent from the library. compose-state-and-effects is imported.
+  - Android-oriented (ViewModel, viewModelScope, ContentProvider), but the scope and cancellation rules apply to any Kotlin code.
+- Size: SKILL.md 3,072 characters; references/ 10,705 characters, loaded on demand.

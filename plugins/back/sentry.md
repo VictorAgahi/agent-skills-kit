@@ -1,22 +1,22 @@
 ---
-nom: sentry
-depot: https://github.com/getsentry/plugin-claude
-licence: MIT (plugin) ; serveur getsentry/sentry-mcp sous FSL-1.1 (Apache 2.0 future)
+name: sentry
+repo: https://github.com/getsentry/plugin-claude
+license: MIT (plugin); server getsentry/sentry-mcp under FSL-1.1 (future Apache 2.0)
 commit: d2388177a1d6b2726d55befcb829908bda149ed8
-installe: skills 8, hooks aucun, MCP sentry (distant https://mcp.sentry.dev/mcp, OAuth), commandes 0, agents 0
-risques: MCP distant avec outils d'ecriture (creer projets, alertes, moniteurs, DSN), certains outils de recherche appellent un LLM cote Sentry, nombre d'outils eleve
-verifie: 2026-12-05
-preuve: annonce d'editeur
-verdict: optionnel
-pourquoi: Pertinent seulement pour un projet qui utilise Sentry ; pas de hook, mais un MCP large et 8 skills a ajouter au budget de 12.
+installs: skills 8, hooks none, MCP sentry (remote https://mcp.sentry.dev/mcp, OAuth), commands 0, agents 0
+risks: remote MCP with write tools (create projects, alerts, monitors, DSNs), some search tools call an LLM on the Sentry side, high number of tools
+verified: 2026-12-05
+evidence: vendor claim
+verdict: optional
+why: Relevant only for a project that uses Sentry; no hook, but a large MCP and 8 skills to add to the budget of 12.
 ---
-## Detail
-Le marketplace officiel Anthropic epingle 73e53541d7af21672e27428c7067f4264b8a3d65 (non lu) ; fiche faite sur HEAD (2026-12-01). 4 etoiles, mais depot de l'editeur.
-plugin.json : mcpServers.sentry type http, url https://mcp.sentry.dev/mcp?utm_source=plugin (parametre de suivi de source).
-Skills : 8 (get-started, instrument, debug-issue, fix-stack-traces, create-alert, setup-releases, otel-exporter-setup, snapshots-cocoa), SKILL.md 77 282 caracteres, frontmatter 3 513 caracteres (majorant, mesure locale), environ 900 tokens fixes (estimation chars/4).
-Outils MCP : au moins ~69 fichiers d'outils dans packages/mcp-core/src/tools/catalog de sentry-mcp (commit 7bb907d6f3c5027798f55b5b87694daab04f414f), liste tronquee ; le nombre expose par defaut depend de exposure.ts/surfaces.ts, non verifie. search-issues importe un `searchIssuesAgent` : traduction en langage naturel par un LLM cote serveur ; analyze-issue-with-seer appelle l'IA Seer.
-Recouvrement : gha-security-review (getsentry) n'est pas un doublon. Le depot getsentry/sentry-for-claude n'a pas de forme plugin (.claude-plugin absent).
-Usage sur : organisation Sentry de dev, OAuth avec le role le plus faible possible.
-Source lue : .claude-plugin/plugin.json, LICENSE, git ls-files (aucun hooks.json ni .mcp.json), SKILL.md (taille), arbre de sentry-mcp et search-issues/index.ts (grep), LICENSE.md de sentry-mcp.
-## Non verifie
-Nombre exact d'outils exposes, portee OAuth, fournisseur du LLM cote serveur.
+## Details
+The official Anthropic marketplace pins 73e53541d7af21672e27428c7067f4264b8a3d65 (not read); entry written against HEAD (2026-12-01). 4 stars, but the vendor's own repo.
+plugin.json: mcpServers.sentry type http, url https://mcp.sentry.dev/mcp?utm_source=plugin (source tracking parameter).
+Skills: 8 (get-started, instrument, debug-issue, fix-stack-traces, create-alert, setup-releases, otel-exporter-setup, snapshots-cocoa), SKILL.md 77 282 characters, frontmatter 3 513 characters (upper bound, local measurement), about 900 fixed tokens (estimate chars/4).
+MCP tools: at least ~69 tool files in packages/mcp-core/src/tools/catalog of sentry-mcp (commit 7bb907d6f3c5027798f55b5b87694daab04f414f), truncated listing; the number exposed by default depends on exposure.ts/surfaces.ts, not verified. search-issues imports a `searchIssuesAgent`: natural-language translation by a server-side LLM; analyze-issue-with-seer calls the Seer AI.
+Overlap: gha-security-review (getsentry) is not a duplicate. The getsentry/sentry-for-claude repo has no plugin form (.claude-plugin missing).
+Safe use: dev Sentry organization, OAuth with the lowest possible role.
+Source read: .claude-plugin/plugin.json, LICENSE, git ls-files (no hooks.json or .mcp.json), SKILL.md (size), sentry-mcp tree and search-issues/index.ts (grep), LICENSE.md of sentry-mcp.
+## Unverified
+Exact number of tools exposed, OAuth scope, provider of the server-side LLM.

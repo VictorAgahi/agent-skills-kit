@@ -1,23 +1,23 @@
 ---
-nom: explanatory-output-style
-depot: https://github.com/anthropics/claude-plugins-official (chemin: plugins/explanatory-output-style)
-licence: Apache-2.0
+name: explanatory-output-style
+repo: https://github.com/anthropics/claude-plugins-official (path: plugins/explanatory-output-style)
+license: Apache-2.0
 commit: 30202c767cfaf325212b3921ab484f83adaec850
-installe: hooks (SessionStart : bash hooks-handlers/session-start.sh), skills 0, MCP 0, commandes 0, agents 0
-risques: injecte 1018 caracteres d additionalContext a chaque demarrage de session ; pas de reseau, pas de LLM, pas d ecriture
-verifie: 2026-12-05
-preuve: non verifie
-verdict: optionnel
-pourquoi: Remplace un output style deprecie (insights pedagogiques avant et apres le code) ; cout fixe 1018 caracteres par session mesure, mais allonge les reponses : a activer seulement pour apprendre.
+installs: hooks (SessionStart: bash hooks-handlers/session-start.sh), skills 0, MCP 0, commands 0, agents 0
+risks: injects 1018 characters of additionalContext at every session start; no network, no LLM, no writes
+verified: 2026-12-05
+evidence: unverified
+verdict: optional
+why: Replaces a deprecated output style (educational insights before and after the code); fixed cost of 1018 characters per session, measured, but lengthens answers: enable only for learning.
 ---
-## Detail
-Le script est un heredoc statique (cat << EOF) : aucun calcul, aucun fichier lu. additionalContext mesure a 1018 caracteres (~254 tokens, estimation tokens = caracteres / 4 (approximation, non mesuree avec un tokenizer)) ; mesure locale par json.load du heredoc.
-Le texte contient des caracteres Unicode decoratifs (etoile, traits) que le modele reproduit dans ses reponses : conflit avec une politique zero emoji / ASCII.
-Maintenance : dernier commit 2026-10-26.
-Recouvrement : output styles natifs de Claude Code (/output-style) ; aucun skill de la bibliotheque.
+## Details
+The script is a static heredoc (cat << EOF): no computation, no file read. additionalContext measured at 1018 characters (~254 tokens, estimate tokens = characters / 4 (approximation, not measured with a tokenizer)); local measurement by json.load of the heredoc.
+The text contains decorative Unicode characters (star, rules) that the model reproduces in its answers: conflict with a zero emoji / ASCII policy.
+Maintenance: latest commit 2026-10-26.
+Overlap: native Claude Code output styles (/output-style); no library skill.
 
-Source lue : clone superficiel de anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
+Source read: shallow clone of anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
 
-## Non verifie
-- Re-declenchement sur resume, clear ou compact (SessionStart a plusieurs sources) : non verifie.
-- Hausse des tokens de sortie induite : non mesuree.
+## Unverified
+- Re-triggering on resume, clear or compact (SessionStart has several sources): not verified.
+- Resulting increase in output tokens: not measured.

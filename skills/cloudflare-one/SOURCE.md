@@ -1,8 +1,8 @@
 # Source
 
-- Depot : https://github.com/cloudflare/skills (licence Apache-2.0, voir LICENSE)
-- Commit epingle : 47dfc2ce969bf62acf8bc231198ade4bb02712e0
-- Chemin d'origine : skills/cloudflare-one
-- Lu en entier le 2026-12-04 avant import (documentation et pointeurs vers developers.cloudflare.com, aucun script, aucun MCP, aucun plugin).
-- Modifications : ligne tags ajoutee au frontmatter; renvoi vers le skill gateway-workers (non importe) et section Skill feedback retires (flux vers des issues publiques), fichier references/skill-feedback.md non copie ; phrase de la description renvoyant au skill cloudflare-one-migrations (non importe) retiree le 2026-12-05.
-- Poids : SKILL.md de 26 139 caracteres, charges en entier a chaque declenchement (exception `BIG_OK` de test_skills.py) ; a installer par son nom, a la demande. Non decoupe pour rester une copie epinglee.
+- Repository: https://github.com/cloudflare/skills (Apache-2.0 license, see LICENSE)
+- Pinned commit: 47dfc2ce969bf62acf8bc231198ade4bb02712e0
+- Original path: skills/cloudflare-one
+- Read in full on 2026-12-04 before import (documentation and pointers to developers.cloudflare.com, no script, no MCP, no plugin).
+- Modifications: tags line added to the frontmatter; reference to the gateway-workers skill (not imported) and Skill feedback section removed (flow to public issues), file references/skill-feedback.md not copied; sentence of the description pointing to the cloudflare-one-migrations skill (not imported) removed on 2026-12-05.
+- Size: SKILL.md of 26,139 characters, loaded in full at each trigger (exception `BIG_OK` of test_skills.py); install by name, on demand. Not split, to remain a pinned copy.

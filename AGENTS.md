@@ -1,13 +1,15 @@
-# Bibliotheque de skills : mode d'emploi pour un agent
+# Skills library: instructions for an agent
 
-Ce depot est un catalogue generique, pas une liste a installer. Ne jamais installer toute la bibliotheque dans un projet.
+This repository is a generic catalogue, not a list to install. Never install the whole library into a project.
 
-Pourquoi : la precision du choix d'un skill par le modele se degrade quand il y en a trop (au-dessus de 90 % jusqu'a 20 skills, en baisse au-dela de 30 ; un quasi-doublon retire 7 a 30 %), et un skill hors sujet charge du texte a chaque declenchement pour un cout sans gain (arXiv 2608.23067 et 2610.08875, preprints, a prendre comme des ordres de grandeur).
+Why: model accuracy in choosing a skill degrades when there are too many (above 90 % up to 20 skills, falling beyond 30; a near-duplicate removes 7 to 30 %), and an off-topic skill loads text on every trigger at a cost with no gain (arXiv 2608.23067 and 2610.08875, preprints, take them as orders of magnitude). A local measurement at 51 distinct skills found no loss (`docs/measurement-2026-12-05.md`).
 
-Procedure :
-1. `python3 ~/Developer/skills/skills.py detect` dans le projet (lecture seule) : setups reconnus, skills proposes.
-2. Presenter la proposition a l'utilisateur ; avec son accord seulement, `skills.py setup --yes`.
-3. Plafond : 12 skills routables par projet. Un skill hors proposition s'ajoute par son nom (`skills.py add NOM`) quand la tache le demande.
-4. Eviter `add --tag` : un tag installe tout, y compris hors pile.
+Procedure:
+1. `python3 ~/Developer/skills/skills.py detect` in the project (read-only): setups found, skills proposed.
+2. Show the proposal to the user; only with their approval, `skills.py setup --yes`.
+3. Cap: 12 routable skills per project. A skill outside the proposal is added by name (`skills.py add NAME`) when the task needs it.
+4. Avoid `add --tag`: a tag installs everything, including outside the stack.
 
-Hooks (`hooks/`) : jamais installes par `add` ni `setup`, activation par l'utilisateur seulement. Voir `hooks/README.md`. Details : `README.md`, skill `stack-setup`.
+Hooks (`hooks/`) and plugins (`plugins/`): never installed by `add` or `setup`; the user enables them. See `hooks/README.md` and `plugins/README.md`. Details: `README.md`, skill `stack-setup`.
+
+Writing rules for this repository: English, plain ASCII, no emoji; every figure carries its evidence label (peer-reviewed, workshop, preprint, vendor claim, local measurement, unverified).

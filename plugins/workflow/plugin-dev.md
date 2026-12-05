@@ -1,23 +1,23 @@
 ---
-nom: plugin-dev
-depot: https://github.com/anthropics/claude-plugins-official (chemin: plugins/plugin-dev)
-licence: Apache-2.0
+name: plugin-dev
+repo: https://github.com/anthropics/claude-plugins-official (path: plugins/plugin-dev)
+license: Apache-2.0
 commit: 43fd1f9db0941b2b83cb62268e35970d4a67c202
-installe: skills 7, agents 3, commandes 1 (/create-plugin), hooks 0, MCP 0
-risques: aucun hook, aucun reseau ; scripts d exemple et de validation dans les skills (non executes ici)
-verifie: 2026-12-05
-preuve: non verifie
-verdict: optionnel
-pourquoi: Documentation de reference pour ecrire des plugins, utile seulement quand on en ecrit ; 6898 caracteres de descriptions charges en permanence.
+installs: skills 7, agents 3, commands 1 (/create-plugin), hooks 0, MCP 0
+risks: no hook, no network; example and validation scripts in the skills (not run here)
+verified: 2026-12-05
+evidence: unverified
+verdict: optional
+why: Reference documentation for writing plugins, useful only when writing one; 6898 characters of descriptions loaded permanently.
 ---
-## Detail
-SKILL.md : command-development 19061, skill-development 22535, plugin-settings 12073, plugin-structure 13444, hook-development 16220, mcp-integration 12486, agent-development 11108 caracteres. create-plugin.md 15835. Agents 6132 a 7488.
-Descriptions totales 6898 caracteres (~1700 tokens, estimation tokens = caracteres / 4 (approximation, non mesuree avec un tokenizer)) ; mesure locale par regex.
-Maintenance : dernier commit 2026-11-10.
-Recouvrement : skill integre plugin-authoring et skill-creator ; skill writing-for-agents de la bibliotheque.
+## Details
+SKILL.md: command-development 19061, skill-development 22535, plugin-settings 12073, plugin-structure 13444, hook-development 16220, mcp-integration 12486, agent-development 11108 characters. create-plugin.md 15835. Agents 6132 to 7488.
+Total descriptions 6898 characters (~1700 tokens, estimate tokens = characters / 4 (approximation, not measured with a tokenizer)); local measurement by regex.
+Maintenance: latest commit 2026-11-10.
+Overlap: built-in plugin-authoring and skill-creator skills; writing-for-agents skill in the library.
 
-Source lue : clone superficiel de anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
+Source read: shallow clone of anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
 
-## Non verifie
-- Exactitude de la doc par rapport a la version courante de Claude Code : non verifiee.
-- Scripts des skills (validation, exemples) : non lus en detail.
+## Unverified
+- Accuracy of the docs against the current Claude Code version: not verified.
+- Skill scripts (validation, examples): not read in detail.

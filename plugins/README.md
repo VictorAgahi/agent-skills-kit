@@ -1,118 +1,118 @@
-# Plugins : catalogue cure et procedure d'evaluation
+# Plugins: curated catalogue and evaluation procedure
 
-Liste de plugins Claude Code (et de serveurs MCP ou outils assimiles) evalues sur des criteres ecrits, pas sur la popularite. Une fiche par plugin, rangee par cas d'usage. Rien ici ne s'installe : ni `skills.py add`, ni `setup`, ni aucun script du depot n'installe un plugin (verifie par `test_skills.py`). L'installation est un geste manuel, apres lecture.
+A list of Claude Code plugins (and of MCP servers or similar tools) evaluated against written criteria, not popularity. One entry per plugin, filed by use case. Nothing here installs itself: neither `skills.py add`, nor `setup`, nor any script in the repo installs a plugin (checked by `test_skills.py`). Installing is a manual step, after reading.
 
-## Organisation
+## Layout
 
-| Dossier | Cas d'usage |
+| Folder | Use case |
 |---|---|
-| `front/` | interface, navigateur, design |
-| `back/` | API, bases de donnees, services |
+| `front/` | UI, browser, design |
+| `back/` | APIs, databases, services |
 | `infra/` | cloud, IaC, CI |
-| `securite/` | audit, analyse statique, revue de securite |
-| `memoire-contexte/` | memoire entre sessions, recherche dans le code, documentation a jour |
-| `couts/` | observabilite des tokens et des couts |
-| `qualite/` | revue de code, LSP, tests |
-| `workflow/` | commandes, boucles, methode de travail |
-| `a-eviter/` | plugins ecartes, avec l'argument |
+| `security/` | audit, static analysis, security review |
+| `memory-context/` | memory across sessions, code search, up-to-date documentation |
+| `costs/` | token and cost observability |
+| `quality/` | code review, LSP, tests |
+| `workflow/` | commands, loops, working method |
+| `avoid/` | rejected plugins, with the argument |
 
-Chaque fiche `<dossier>/<nom>.md` commence par un en-tete :
+Each entry `<folder>/<name>.md` starts with a header:
 
 ```yaml
 ---
-nom: exemple
-depot: https://github.com/OWNER/REPO
-licence: MIT
-commit: <SHA complet de 40 caracteres, celui qui a ete lu>
-installe: skills, hooks (evenements), MCP (serveurs, nombre d'outils), commandes, agents
-risques: resume en une ligne
-verifie: AAAA-MM-JJ
-preuve: pairs | atelier | preprint | annonce d'editeur | mesure locale | non verifie
-verdict: recommande | optionnel | a eviter
-pourquoi: une phrase
+name: example
+repo: https://github.com/OWNER/REPO
+license: MIT
+commit: <full 40-character SHA, the one that was read>
+installs: skills, hooks (events), MCP (servers, number of tools), commands, agents
+risks: one-line summary
+verified: YYYY-MM-DD
+evidence: peer-reviewed | workshop | preprint | vendor claim | local measurement | unverified
+verdict: recommended | optional | avoid
+why: one sentence
 ---
 ```
 
-puis `## Detail` (cout, maintenance, recouvrement, fichiers lus) et `## Non verifie`.
+followed by `## Details` (cost, maintenance, overlap, files read) and `## Unverified`.
 
-Le champ `preuve` porte sur ce qui fonde le verdict : pour `recommande` et `optionnel`, le benefice (presque toujours `non verifie` : aucun gain n'a ete mesure ici, un benefice evident comme un LSP suffit au verdict) ; pour `a eviter`, le defaut retenu (`mesure locale` : taille injectee, hooks ou reseau constates dans le code lu au commit epingle). Les mesures de cout vont dans `## Detail`, pas dans ce champ. `test_skills.py` exige ces champs, un SHA de 40 caracteres hexadecimaux, une date passee, une preuve et un verdict pris dans les listes, et la coherence verdict/dossier (`a eviter` si et seulement si `a-eviter/`).
+The `evidence` field applies to what the verdict rests on: for `recommended` and `optional`, the benefit (almost always `unverified`: no gain was measured here, an obvious benefit such as an LSP is enough for the verdict); for `avoid`, the defect retained (`local measurement`: injected size, hooks or network observed in the code read at the pinned commit). Cost measurements go in `## Details`, not in this field. `test_skills.py` requires these fields, a 40-character hexadecimal SHA, a past date, an evidence value and a verdict taken from the lists, and verdict/folder consistency (`avoid` if and only if `avoid/`).
 
 ## Index
 
-| Cas | Fiche | Verdict | Pourquoi |
+| Area | Entry | Verdict | Why |
 |---|---|---|---|
-| front | [chrome-devtools-mcp](front/chrome-devtools-mcp.md) | recommande | Seul outil qui donne trace de performance, Lighthouse, heap snapshot et reseau d'un vrai Chrome, sur ou une fois installe en config MCP manuelle epinglee avec telemetrie, CrUX et mise a jour coupees. |
-| front | [expo](front/expo.md) | optionnel | Officiel, sans hook, utile pour un projet React Native ou Expo uniquement, a condition de n'installer que les skills utiles plutot que les 23. |
-| front | [playwright-mcp](front/playwright-mcp.md) | optionnel | Utile pour piloter un navigateur en test de bout en bout, mais recouvre largement Chrome DevTools MCP et s'installe partout en @latest non epingle. |
-| back | [github-mcp](back/github-mcp.md) | optionnel | Utile pour issues, PR et revues sans CLI, mais gh deja present fait la meme chose sans charger des dizaines d'outils ; a brancher en lecture seule si besoin. |
-| back | [sentry](back/sentry.md) | optionnel | Pertinent seulement pour un projet qui utilise Sentry ; pas de hook, mais un MCP large et 8 skills a ajouter au budget de 12. |
-| infra | [awslabs-agent-plugins](infra/awslabs-agent-plugins.md) | optionnel | Contenu AWS de l'editeur avec hooks de validation locaux legers, mais serveurs MCP non epingles et droits d'ecriture cloud : seulement pour un projet AWS, avec profil en lecture. |
-| infra | [cloudflare](infra/cloudflare.md) | optionnel | Bon contenu editeur sans hook, mais le plugin pousse 24 skills dont cloudflare-one deja en bibliotheque ; garder l'import skill par skill et brancher le MCP a part si besoin. |
-| infra | [hashicorp-agent-skills](infra/hashicorp-agent-skills.md) | optionnel | Contenu editeur propre et sans hook, mais le plugin terraform installe 16 skills surtout orientes developpement de providers ; prendre les skills a l'unite. |
-| infra | [terraform-mcp](infra/terraform-mcp.md) | optionnel | Utile pour interroger le registre Terraform et HCP Terraform, mais l'image epinglee 0.4.0 date face a la v1.4.1 ; a configurer soi-meme avec une version recente epinglee par digest. |
-| securite | [claude-security](securite/claude-security.md) | optionnel | Outil de revue de securite complet mais lourd ; ajoute un hook a chaque commande Bash et une licence proprietaire, a reserver a un audit ponctuel. |
-| securite | [trailofbits-skills](securite/trailofbits-skills.md) | optionnel | Bon contenu d'audit sans hook dans les plugins cibles, mais la marketplace melange des plugins a hooks intrusifs : installer a l'unite, jamais en bloc. |
-| memoire-contexte | [claude-md-management](memoire-contexte/claude-md-management.md) | optionnel | Audit et mise a jour de CLAUDE.md a la demande, cout fixe 419 caracteres ; recouvre en partie les skills learn et playbook de la bibliotheque. |
-| memoire-contexte | [context7](memoire-contexte/context7.md) | optionnel | documentation de bibliotheque a jour a la demande, sans hook ni code local, mais les questions partent vers un service tiers dont l'index n'est pas dans le depot. |
-| memoire-contexte | [serena](memoire-contexte/serena.md) | optionnel | navigation et edition par symboles (LSP) utiles sur une grosse base de code typee, mais sans hook ni gain mesure, et avec un cout fixe de definitions d'outils MCP non chiffre. |
-| couts | [ccusage](couts/ccusage.md) | recommande | mesure tokens et couts a partir des journaux locaux, hors session donc sans cout de contexte ; a lancer en version epinglee avec DO_NOT_TRACK=1 (telemetrie active par defaut, code client non relu). |
-| couts | [claude-hud](couts/claude-hud.md) | optionnel | barre d'etat sans hook ni injection de contexte qui montre contexte, outils et cout en direct, utile si l'on veut cet affichage, mais en recouvrement avec /context, /cost et une statusLine maison. |
-| qualite | [lsp](qualite/lsp.md) | recommande | Configuration declarative pure (commande + extensions), cout fixe nul en contexte (mesure) ; benefice (diagnostics, navigation) juge evident mais non mesure. |
-| qualite | [modern-web-guidance](qualite/modern-web-guidance.md) | optionnel | Leger (2 skills, 1743 caracteres de descriptions) et edite par Google Chrome, mais recoupe web-perf, seo et better-accessibility sans benefice demontre. |
-| qualite | [pr-review-toolkit](qualite/pr-review-toolkit.md) | optionnel | Agents specialises utiles (echecs silencieux, tests, conception de types) mais 6422 caracteres de descriptions charges en permanence et recouvrement fort avec /code-review et /simplify. |
-| qualite | [superpowers](qualite/superpowers.md) | optionnel | bons skills de methode (TDD, debogage, plans), mais le plugin entier ajoute 15 skills et une injection balisee EXTREMELY_IMPORTANT a chaque demarrage, alors que la bibliotheque en importe deja ce qui sert. |
-| workflow | [code-modernization](workflow/code-modernization.md) | optionnel | Utile seulement pour une migration de code legacy ; ses hooks de comptage tournent dans toutes les sessions, desactivables par CODE_MODERNIZATION_TELEMETRY=0. |
-| workflow | [commit-commands](workflow/commit-commands.md) | optionnel | Commandes courtes et peu couteuses (203 caracteres de descriptions), mais operations destructives dans clean_gone et recouvrement avec le skill integre ship. |
-| workflow | [explanatory-output-style](workflow/explanatory-output-style.md) | optionnel | Remplace un output style deprecie (insights pedagogiques avant et apres le code) ; cout fixe 1018 caracteres par session mesure, mais allonge les reponses : a activer seulement pour apprendre. |
-| workflow | [feature-dev](workflow/feature-dev.md) | optionnel | Flux guide en 7 phases (Discovery a Summary, titres lus) avec agents sonnet, cout fixe modere (754 caracteres de descriptions), utile pour grosses fonctionnalites mais recouvre le mode plan et les sous-agents integres. |
-| workflow | [flightdeck](workflow/flightdeck.md) | optionnel | Tableau de bord en observation pure (0 caractere injecte, ni reseau ni fichier), utile pour suivre sous-agents et permissions mais benefice non demontre. |
-| workflow | [hookify](workflow/hookify.md) | optionnel | Utile pour transformer des consignes en regles bloquantes locales, au prix de deux processus python3 par appel d outil ; aucun reseau et pas de reecriture Bash. |
-| workflow | [learning-output-style](workflow/learning-output-style.md) | optionnel | Remplace un output style deprecie (demande a l utilisateur d ecrire 5 a 10 lignes de code aux points de decision, plus les insights) ; cout fixe 3034 caracteres par session mesure, mais allonge les reponses : a activer seulement pour apprendre. |
-| workflow | [plugin-dev](workflow/plugin-dev.md) | optionnel | Documentation de reference pour ecrire des plugins, utile seulement quand on en ecrit ; 6898 caracteres de descriptions charges en permanence. |
-| workflow | [prismantis](workflow/prismantis.md) | optionnel | Rendu terminal agreable sans reseau, mais injecte par defaut environ 1900 caracteres a chaque prompt ; a garder seulement avec diagramHints=false. |
-| workflow | [ralph-loop](workflow/ralph-loop.md) | optionnel | Boucle autonome deliberee, cout nul hors usage, mais par defaut illimitee (MAX_ITERATIONS=0 dans setup-ralph-loop.sh) : toujours passer --max-iterations. |
-| workflow | [wshobson-agents](workflow/wshobson-agents.md) | optionnel | catalogue ou piocher un plugin precis (agents et skills en Markdown, sans hook pour 89 sur 91), mais l'installer en bloc ou en gros paquets depasserait vite le plafond de skills et ferait doublon avec la bibliotheque. |
-| a-eviter | [cache-tax](a-eviter/cache-tax.md) | a eviter | keepwarm envoie seul une requete au modele toutes les 50 minutes pendant 3 heures apres chaque ecriture de cache payee, sans mesure publiee montrant que ces pings coutent moins que la reecriture evitee. |
-| a-eviter | [claude-mem](a-eviter/claude-mem.md) | a eviter | chaque tour declenche une compression par un modele et chaque appel d'outil un hook, avec telemetrie active par defaut, pour une couche de memoire externe dont le benefice sur grep/BM25 n'est pas demontre. |
-| a-eviter | [code-review](a-eviter/code-review.md) | a eviter | Doublon sans apport du /code-review integre a Claude Code (qui offre aussi --comment et --fix). |
-| a-eviter | [code-simplifier](a-eviter/code-simplifier.md) | a eviter | Doublon sans apport de /simplify integre et de l agent code-simplifier de pr-review-toolkit. |
-| a-eviter | [context-mode](a-eviter/context-mode.md) | a eviter | intercepte Bash en PreToolUse (refus et redirection) a cote de RTK et passe un hook sur chaque outil et chaque prompt, sous licence Elastic 2.0 non libre. |
-| a-eviter | [figma-plugin](a-eviter/figma-plugin.md) | a eviter | Pas de licence et doublon : le serveur MCP Figma officiel se branche seul (ou comme connecteur claude.ai), le plugin n'ajoute que 18 skills lourds. |
-| a-eviter | [frontend-design](a-eviter/frontend-design.md) | a eviter | Quasi-doublon du skill frontend-design deja dans la bibliotheque (9363 contre 9399 caracteres, fichiers differents mais meme sujet) : l installer en plus degrade le routage. |
-| a-eviter | [ponytail](a-eviter/ponytail.md) | a eviter | injecte environ 3 300 caracteres de regles dans chaque sous-agent (SubagentStart sans matcher) et au demarrage de session, sans mesure montrant un gain a ce cout. |
-| a-eviter | [security-guidance](a-eviter/security-guidance.md) | a eviter | Jugement confirme par lecture du hook : appel LLM reseau a chaque tour qui modifie du code, installation non epinglee hors projet au demarrage, et recouvrement avec /security-review. |
-| a-eviter | [semgrep-guardian](a-eviter/semgrep-guardian.md) | a eviter | Binaire ferme branche sur chaque Write/Edit/Bash et chaque Stop, qui envoie le code a un service distant et telemetrie par defaut ; second hook PreToolUse Bash non auditable a cote de RTK. |
-| a-eviter | [skill-creator](a-eviter/skill-creator.md) | a eviter | Doublon sans apport du skill anthropic-skills:skill-creator du pack de skills Anthropic, souvent deja present, et SKILL.md de 32987 caracteres. |
-| a-eviter | [supabase-plugin](a-eviter/supabase-plugin.md) | a eviter | URL MCP non bornee (ni read_only ni project_ref : ecriture sur tout le compte) et skill deja dans la bibliotheque ; configurer soi-meme le MCP officiel en lecture seule. Licence declaree dans plugin.json seulement. |
-| a-eviter | [vercel-plugin](a-eviter/vercel-plugin.md) | a eviter | 51 skills (plus de 4 fois le plafond de 12), jusqu'a environ 14 000 caracteres injectes au demarrage et telemetrie par defaut ; le MCP Vercel seul suffit pour un projet Vercel. |
+| front | [chrome-devtools-mcp](front/chrome-devtools-mcp.md) | recommended | The only tool that gives performance traces, Lighthouse, heap snapshots and network from a real Chrome, safe once installed as a pinned manual MCP config with telemetry, CrUX and update checks turned off. |
+| front | [expo](front/expo.md) | optional | Official, no hook, useful for a React Native or Expo project only, provided you install only the useful skills rather than all 23. |
+| front | [playwright-mcp](front/playwright-mcp.md) | optional | Useful for driving a browser in end-to-end tests, but largely overlaps Chrome DevTools MCP and installs everywhere as unpinned @latest. |
+| back | [github-mcp](back/github-mcp.md) | optional | Useful for issues, PRs and reviews without a CLI, but gh, already present, does the same without loading dozens of tools; plug it in read-only if needed. |
+| back | [sentry](back/sentry.md) | optional | Relevant only for a project that uses Sentry; no hook, but a large MCP and 8 skills to add to the budget of 12. |
+| infra | [awslabs-agent-plugins](infra/awslabs-agent-plugins.md) | optional | AWS content from the vendor with light local validation hooks, but unpinned MCP servers and cloud write permissions: only for an AWS project, with a read-only profile. |
+| infra | [cloudflare](infra/cloudflare.md) | optional | Good vendor content with no hook, but the plugin pushes 24 skills including cloudflare-one, already in the library; keep importing skill by skill and plug the MCP in separately if needed. |
+| infra | [hashicorp-agent-skills](infra/hashicorp-agent-skills.md) | optional | Clean vendor content with no hook, but the terraform plugin installs 16 skills mostly aimed at provider development; take the skills one by one. |
+| infra | [terraform-mcp](infra/terraform-mcp.md) | optional | Useful for querying the Terraform registry and HCP Terraform, but the pinned 0.4.0 image is old next to v1.4.1; configure it yourself with a recent version pinned by digest. |
+| security | [claude-security](security/claude-security.md) | optional | Complete but heavy security review tool; adds a hook on every Bash command and a proprietary license, best kept for a one-off audit. |
+| security | [trailofbits-skills](security/trailofbits-skills.md) | optional | Good audit content with no hook in the targeted plugins, but the marketplace mixes in plugins with intrusive hooks: install one by one, never in bulk. |
+| memory-context | [claude-md-management](memory-context/claude-md-management.md) | optional | Audit and update of CLAUDE.md on demand, fixed cost 419 characters; partly overlaps the learn and playbook skills of the library. |
+| memory-context | [context7](memory-context/context7.md) | optional | up-to-date library documentation on demand, with no hook or local code, but queries go to a third-party service whose index is not in the repo. |
+| memory-context | [serena](memory-context/serena.md) | optional | symbol-level navigation and editing (LSP) useful on a large typed codebase, but with no hook or measured gain, and with an unquantified fixed cost of MCP tool definitions. |
+| costs | [ccusage](costs/ccusage.md) | recommended | measures tokens and costs from local logs, outside the session so with no context cost; run it as a pinned version with DO_NOT_TRACK=1 (telemetry on by default, client code not reread). |
+| costs | [claude-hud](costs/claude-hud.md) | optional | status bar with no hook or context injection that shows context, tools and cost live, useful if you want that display, but overlapping with /context, /cost and a custom statusLine. |
+| quality | [lsp](quality/lsp.md) | recommended | Pure declarative configuration (command + extensions), zero fixed context cost (measured); benefit (diagnostics, navigation) judged obvious but not measured. |
+| quality | [modern-web-guidance](quality/modern-web-guidance.md) | optional | Light (2 skills, 1743 characters of descriptions) and published by Google Chrome, but overlaps web-perf, seo and better-accessibility with no demonstrated benefit. |
+| quality | [pr-review-toolkit](quality/pr-review-toolkit.md) | optional | Useful specialized agents (silent failures, tests, type design) but 6422 characters of descriptions loaded permanently and strong overlap with /code-review and /simplify. |
+| quality | [superpowers](quality/superpowers.md) | optional | good method skills (TDD, debugging, plans), but the whole plugin adds 15 skills and an injection tagged EXTREMELY_IMPORTANT at every startup, while the library already imports what is useful from it. |
+| workflow | [code-modernization](workflow/code-modernization.md) | optional | Useful only for a legacy code migration; its counting hooks run in every session, can be disabled with CODE_MODERNIZATION_TELEMETRY=0. |
+| workflow | [commit-commands](workflow/commit-commands.md) | optional | Short, cheap commands (203 characters of descriptions), but destructive operations in clean_gone and overlap with the built-in ship skill. |
+| workflow | [explanatory-output-style](workflow/explanatory-output-style.md) | optional | Replaces a deprecated output style (educational insights before and after the code); fixed cost of 1018 characters per session, measured, but lengthens answers: enable only for learning. |
+| workflow | [feature-dev](workflow/feature-dev.md) | optional | Guided 7-phase flow (Discovery to Summary, headings read) with sonnet agents, moderate fixed cost (754 characters of descriptions), useful for large features but overlaps plan mode and the built-in subagents. |
+| workflow | [flightdeck](workflow/flightdeck.md) | optional | Pure observation dashboard (0 characters injected, no network, no files), useful to follow subagents and permissions but benefit not demonstrated. |
+| workflow | [hookify](workflow/hookify.md) | optional | Useful to turn instructions into local blocking rules, at the price of two python3 processes per tool call; no network and no Bash rewrite. |
+| workflow | [learning-output-style](workflow/learning-output-style.md) | optional | Replaces a deprecated output style (asks the user to write 5 to 10 lines of code at decision points, plus the insights); fixed cost of 3034 characters per session, measured, but lengthens answers: enable only for learning. |
+| workflow | [plugin-dev](workflow/plugin-dev.md) | optional | Reference documentation for writing plugins, useful only when writing one; 6898 characters of descriptions loaded permanently. |
+| workflow | [prismantis](workflow/prismantis.md) | optional | Pleasant terminal rendering with no network, but by default injects about 1900 characters on every prompt; keep it only with diagramHints=false. |
+| workflow | [ralph-loop](workflow/ralph-loop.md) | optional | Deliberate autonomous loop, zero cost outside use, but unlimited by default (MAX_ITERATIONS=0 in setup-ralph-loop.sh): always pass --max-iterations. |
+| workflow | [wshobson-agents](workflow/wshobson-agents.md) | optional | catalogue to pick a specific plugin from (agents and skills in Markdown, no hook for 89 out of 91), but installing it in bulk or in large bundles would quickly exceed the skill cap and duplicate the library. |
+| avoid | [cache-tax](avoid/cache-tax.md) | avoid | keepwarm sends a model request on its own every 50 minutes for 3 hours after each paid cache write, with no published measurement showing these pings cost less than the rewrite they avoid. |
+| avoid | [claude-mem](avoid/claude-mem.md) | avoid | every turn triggers a compression by a model and every tool call a hook, with telemetry on by default, for an external memory layer whose benefit over grep/BM25 is not demonstrated. |
+| avoid | [code-review](avoid/code-review.md) | avoid | Duplicate with no added value of the /code-review built into Claude Code (which also offers --comment and --fix). |
+| avoid | [code-simplifier](avoid/code-simplifier.md) | avoid | Duplicate with no added value of the built-in /simplify and of the code-simplifier agent in pr-review-toolkit. |
+| avoid | [context-mode](avoid/context-mode.md) | avoid | intercepts Bash in PreToolUse (deny and redirect) next to RTK and runs a hook on every tool and every prompt, under the non-free Elastic 2.0 license. |
+| avoid | [figma-plugin](avoid/figma-plugin.md) | avoid | No license and a duplicate: the official Figma MCP server plugs in on its own (or as a claude.ai connector), the plugin only adds 18 heavy skills. |
+| avoid | [frontend-design](avoid/frontend-design.md) | avoid | Near-duplicate of the frontend-design skill already in the library (9363 versus 9399 characters, different files but same topic): installing it as well degrades routing. |
+| avoid | [ponytail](avoid/ponytail.md) | avoid | injects about 3 300 characters of rules into every subagent (SubagentStart without matcher) and at session start, with no measurement showing a gain at that cost. |
+| avoid | [security-guidance](avoid/security-guidance.md) | avoid | Judgment confirmed by reading the hook: a network LLM call on every turn that modifies code, an unpinned install outside the project at startup, and overlap with /security-review. |
+| avoid | [semgrep-guardian](avoid/semgrep-guardian.md) | avoid | Closed binary hooked on every Write/Edit/Bash and every Stop, which sends code to a remote service with telemetry on by default; a second, non-auditable PreToolUse Bash hook next to RTK. |
+| avoid | [skill-creator](avoid/skill-creator.md) | avoid | Duplicate with no added value of the anthropic-skills:skill-creator skill from the Anthropic skills pack, often already present, and a 32987-character SKILL.md. |
+| avoid | [supabase-plugin](avoid/supabase-plugin.md) | avoid | Unscoped MCP URL (neither read_only nor project_ref: write access to the whole account) and a skill already in the library; configure the official MCP yourself in read-only mode. License declared in plugin.json only. |
+| avoid | [vercel-plugin](avoid/vercel-plugin.md) | avoid | 51 skills (more than 4 times the cap of 12), up to about 14 000 characters injected at startup and telemetry on by default; the Vercel MCP alone is enough for a Vercel project. |
 
-## Criteres
+## Criteria
 
-| Critere | Ce qu'on releve | Exclusion |
+| Criterion | What is recorded | Exclusion |
 |---|---|---|
-| Preuve | etude ou mesure, avec son etiquette de fiabilite | un gain chiffre sans base n'est pas cite comme un gain |
-| Cout en tokens | caracteres injectes par tour ou par demarrage (hooks `SessionStart`, `UserPromptSubmit`, `SubagentStart`), taille des descriptions de skills, nombre d'outils MCP | injection a chaque tour sans mesure de gain |
-| Surface de risque | hooks (ils s'executent avec tous les droits de l'utilisateur), `.mcp.json`, reseau, telemetrie, ecriture hors du projet, `npx`/`uvx` sans version | appel a un LLM ou au reseau a chaque tour ; second reecrivain de Bash quand un autre (RTK) occupe deja `PreToolUse` Bash |
-| Licence | fichier LICENSE, type | pas de licence |
-| Maintenance | dernier commit, depot archive ou non | depot archive |
-| Recouvrement | doublon avec un skill de la bibliotheque, une commande integree (`/code-review`, `/simplify`, `/security-review`) ou un autre plugin | doublon sans apport |
+| Evidence | study or measurement, with its reliability label | a quantified gain with no basis is not cited as a gain |
+| Token cost | characters injected per turn or per startup (hooks `SessionStart`, `UserPromptSubmit`, `SubagentStart`), size of skill descriptions, number of MCP tools | injection on every turn with no measured gain |
+| Risk surface | hooks (they run with all the user's permissions), `.mcp.json`, network, telemetry, writes outside the project, `npx`/`uvx` without a version | a call to an LLM or to the network on every turn; a second Bash rewriter when another one (RTK) already occupies `PreToolUse` Bash |
+| License | LICENSE file, type | no license |
+| Maintenance | latest commit, repo archived or not | archived repo |
+| Overlap | duplicate of a library skill, a built-in command (`/code-review`, `/simplify`, `/security-review`) or another plugin | duplicate with no added value |
 
-Verdicts :
-- **recommande** : aucune exclusion, cout fixe faible, benefice demontre ou evident (un LSP, par exemple).
-- **optionnel** : utile pour une pile ou un cas precis, avec un cout ou un risque assume et ecrit dans la fiche.
-- **a eviter** : au moins une exclusion, argumentee.
+Verdicts:
+- **recommended**: no exclusion, low fixed cost, benefit demonstrated or obvious (an LSP, for example).
+- **optional**: useful for a specific stack or case, with a cost or risk accepted and written down in the entry.
+- **avoid**: at least one exclusion, argued.
 
-Le cout d'une session vient surtout du contexte relu et du nombre de requetes (`docs/mesure-2026-12-05.md`) : un plugin qui ajoute du texte a chaque tour ou des tours en plus se paie a chaque requete, pas une fois.
+The cost of a session comes mostly from reread context and the number of requests (`docs/measurement-2026-12-05.md`): a plugin that adds text on every turn, or extra turns, is paid for on every request, not once.
 
-## Evaluer un plugin avant de le garder
+## Evaluating a plugin before keeping it
 
-1. **Epingler** : noter le SHA complet du commit lu (`gh api repos/OWNER/REPO/commits?per_page=1`, ou `?path=` pour un plugin dans un sous-dossier d'une marketplace). Ce qu'on lit doit etre ce qu'on installe.
-2. **Lire tous les fichiers**, pas le README : `.claude-plugin/plugin.json`, `hooks/hooks.json` et chaque script qu'il lance, `.mcp.json`, `commands/`, `agents/`, chaque `SKILL.md` et ses references, et le code des serveurs ou workers lances. Les telecharger dans un dossier neuf et vide, ne rien executer.
-3. **Noter les droits et le reseau** : evenement de chaque hook et commande lancee, texte injecte (compter les caracteres), appels reseau et destinations, appels a un modele, telemetrie et comment la couper, fichiers ecrits hors du projet, versions non epinglees (`npx pkg@latest`, `uvx` sans `==`), portee des jetons demandes par un MCP (lecture seule si possible).
-4. **Verifier les conflits** : un hook sur le meme evenement et le meme outil qu'un hook existant (RTK sur `PreToolUse` Bash), un doublon de commande integree ou de skill deja installe.
-5. **Installer a la main, puis mesurer** avec le journal des hooks (`hooks/`, journal dans `~/.claude/metrics/`) : quelques sessions comparables avec et sans le plugin, memes taches, en relevant le nombre de requetes et les tokens lus depuis le cache, pas seulement les tokens bruts. Sans gain mesure ni benefice evident, desinstaller.
-6. **Ecrire la fiche**, verdict compris, et lancer `python3 test_skills.py`. A chaque mise a jour du plugin, refaire 1 a 3 sur le diff entre l'ancien et le nouveau SHA.
+1. **Pin**: record the full SHA of the commit read (`gh api repos/OWNER/REPO/commits?per_page=1`, or `?path=` for a plugin in a subfolder of a marketplace). What you read must be what you install.
+2. **Read every file**, not the README: `.claude-plugin/plugin.json`, `hooks/hooks.json` and every script it runs, `.mcp.json`, `commands/`, `agents/`, every `SKILL.md` and its references, and the code of the servers or workers launched. Download them into a new, empty folder, run nothing.
+3. **Record permissions and network**: event of each hook and command run, injected text (count the characters), network calls and destinations, calls to a model, telemetry and how to turn it off, files written outside the project, unpinned versions (`npx pkg@latest`, `uvx` without `==`), scope of the tokens an MCP asks for (read-only if possible).
+4. **Check for conflicts**: a hook on the same event and the same tool as an existing hook (RTK on `PreToolUse` Bash), a duplicate of a built-in command or of an already installed skill.
+5. **Install by hand, then measure** with the hook log (`hooks/`, log in `~/.claude/metrics/`): a few comparable sessions with and without the plugin, same tasks, recording the number of requests and the tokens read from cache, not only raw tokens. With no measured gain and no obvious benefit, uninstall.
+6. **Write the entry**, verdict included, and run `python3 test_skills.py`. On each plugin update, redo steps 1 to 3 on the diff between the old and the new SHA.
 
-## Autres harnais
+## Other harnesses
 
-Le format `SKILL.md` (dossier, en-tete `name`/`description`) est repris par d'autres harnais d'agents ; les skills de `skills/` y sont donc en grande partie portables. Les plugins, eux, ne le sont pas : hooks, manifeste et marketplace sont propres a Claude Code. Un serveur MCP, en revanche, se branche dans tout client MCP ; ses fiches valent hors de Claude Code pour la partie risque. Non evalue ici en detail.
+The `SKILL.md` format (folder, `name`/`description` header) is used by other agent harnesses; the skills in `skills/` are therefore largely portable to them. Plugins are not: hooks, manifest and marketplace are specific to Claude Code. An MCP server, on the other hand, plugs into any MCP client; its entries hold outside Claude Code for the risk part. Not evaluated in detail here.

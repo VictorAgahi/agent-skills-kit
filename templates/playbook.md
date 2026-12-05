@@ -1,24 +1,24 @@
 ---
 type: playbook
-title: <Titre de la tache>
-description: <Une phrase : quoi, pour qui, dans quel etat on termine>
+title: <Task title>
+description: <One sentence: what, for whom, in what state it ends>
 tags: []
-generated: { by: "human:<id>", at: "<AAAA-MM-JJTHH:MM:SSZ>" }
+generated: { by: "human:<id>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 ---
 
-## Entrees
-- A lire (cette fois) : `<chemin exact>`
-- Reference (a chaque fois) : `<chemin exact>`
+## Inputs
+- To read (this time): `<exact path>`
+- Reference (every time): `<exact path>`
 
-Ne PAS charger : <ce qu'un agent trop zele irait lire a tort : autres playbooks, tout le dossier de reference>.
+Do NOT load: <what an overzealous agent would wrongly read: other playbooks, the whole reference folder>.
 
-## Avant
-- [ ] Une entree manquante ou vide : s'arreter et dire laquelle.
-- [ ] <Condition ou accord a obtenir avant d'agir>
+## Before
+- [ ] A missing or empty input: stop and say which one.
+- [ ] <Condition or approval to obtain before acting>
 
-## Faire
-- [ ] <Etape, avec la commande exacte, lancee depuis la racine du projet>
+## Do
+- [ ] <Step, with the exact command, run from the project root>
 
-## Done quand
-- [ ] **Check unique** : <un acte concret : une personne lit X / `<script>` confirme Y>. Si ce n'est pas une personne, ecrire `check.md` a cote de la sortie : premiere ligne `pass` ou `fail: <raison>` ; sur `fail`, s'arreter.
-- [ ] Documentation et journal a jour ; commit valide (avec l'accord de l'utilisateur).
+## Done when
+- [ ] **Single check**: <a concrete act: a person reads X / `<script>` confirms Y>. If it is not a person, write `check.md` next to the output: first line `pass` or `fail: <reason>`; on `fail`, stop.
+- [ ] Documentation and log up to date; commit validated (with the user's approval).

@@ -1,7 +1,7 @@
 # Source
 
-- Depot : https://github.com/mattpocock/skills (licence MIT, voir LICENSE)
-- Commit epingle : 58af1d77d729302e277e034758973e42561a63f8
-- Chemin d'origine : skills/productivity/grilling
-- Lu en entier le 2026-12-04 avant import (SKILL.md et fichiers associes ; le script hitl-loop.template.sh ne fait que des invites interactives locales, aucun reseau).
-- Modifications : ligne tags ajoutee au frontmatter ; dossier agents/ (config d'un autre outil) non copie; emojis du format de question remplaces par du texte (regle zero emoji).
+- Repository: https://github.com/mattpocock/skills (MIT license, see LICENSE)
+- Pinned commit: 58af1d77d729302e277e034758973e42561a63f8
+- Original path: skills/productivity/grilling
+- Read in full on 2026-12-04 before import (SKILL.md and associated files; the script hitl-loop.template.sh only does local interactive prompts, no network).
+- Modifications: tags line added to the frontmatter; agents/ folder (config of another tool) not copied; emojis of the question format replaced by text (zero emoji rule).

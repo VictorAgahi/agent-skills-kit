@@ -1,21 +1,21 @@
 # Source
 
-- Depot : https://github.com/angular/angular (licence MIT, voir LICENSE ; copyright 2010-2026 Google LLC ; skill officiel de l'equipe Angular). Le meme skill est publie dans angular/skills, depot sans fichier de licence : copie prise dans angular/angular.
-- Commit epingle : 6d706a2c4c62f88bb7b65e4106c1103cc39205e3 (commit du 2026-12-04)
-- Chemin d'origine : skills/dev-skills/angular-developer
-- Lu en entier le 2026-12-05 avant import : SKILL.md et les 44 fichiers de references/ (composants, inputs, outputs, host, nommage, queries, defer, error boundary, signals, linkedSignal, resource, effects, HTTP, trois sortes de formulaires, DI (5 fichiers), pipes, Angular Aria, routage (10 fichiers), styles, animations, Tailwind, tests (4 fichiers), CLI, migrations, MCP, configuration d'environnement). Verifie : aucun script, aucun hook, aucune telemetrie, aucun telechargement envoye a un shell, aucun texte d'annulation d'instructions, aucun Unicode invisible.
-- Execution et reseau (consignes du skill, rien ne s'execute seul) :
-  - SKILL.md fait lancer `ng build` apres chaque generation de code, `ng version`, et pour un nouveau projet `npx @angular/cli@<version> new` ou `npx @angular/cli@latest new` (telecharge et execute la CLI depuis npm).
-  - references/cli.md impose `ng add` plutot que `npm install` pour les bibliotheques Angular (installe le paquet et execute ses schematics) ; references/e2e-testing.md propose `ng add` de schematics tiers (Playwright, Cypress, Nightwatch, WebdriverIO, Puppeteer) ; references/migrations.md lance les schematics de migration ; references/tailwind-css.md `ng add tailwindcss` ou `npm install`.
-  - references/mcp.md decrit la configuration du serveur MCP de la CLI (`npx -y @angular/cli mcp`) pour Antigravity, Gemini CLI, Cursor et VS Code : a n'ajouter que sur decision du projet (execute un paquet npm a chaque lancement).
-- Modifications : dans la description, "Trigger when creating" devient "Use when creating" (clause d'usage exigee par test_skills.py) ; ligne `tags: frontend` ajoutee au frontmatter ; LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
-- Avertissements :
-  - Pilotage editeur leger, garde tel quel : exemple de deploiement Firebase (`ng add @angular/fire`) dans cli.md, outils Google (Antigravity, Gemini CLI) en tete de mcp.md.
-  - Consignes contradictoires : SKILL.md choisit le type de formulaire selon la version et le projet, references/signal-forms.md exige Signal Forms "for all form-related functionality". SKILL.md l'emporte : garder la strategie de formulaires du projet existant.
-  - references/testing-fundamentals.md parle de "this repository, which uses Vitest" et d'un mode zoneless : verifier le lanceur de tests et le mode du projet avant d'appliquer.
-  - Cible Angular tres recent (`@Service`, Signal Forms stables en v22, `@boundary` en v22.2) : SKILL.md demande de verifier la version du projet d'abord.
-  - Des symboles coche et croix (emoji) apparaissent dans des commentaires de code (di-fundamentals, injection-context, pipes, signals-overview), gardes tels quels.
-  - Description de 468 caracteres (au-dela de la cible de 300, sous la limite de 1 024), gardee hors clause d'usage.
-- Poids : SKILL.md 12 124 caracteres (au-dela du seuil d'avertissement de 8 000) ; references/ 172 975 caracteres (44 fichiers), charges a la demande ; signal-forms.md seul pese 27 836 octets.
+- Repository: https://github.com/angular/angular (MIT license, see LICENSE; copyright 2010-2026 Google LLC; official skill of the Angular team). The same skill is published in angular/skills, a repository with no license file: copy taken from angular/angular.
+- Pinned commit: 6d706a2c4c62f88bb7b65e4106c1103cc39205e3 (commit of 2026-12-04)
+- Original path: skills/dev-skills/angular-developer
+- Read in full on 2026-12-05 before import: SKILL.md and the 44 files of references/ (components, inputs, outputs, host, naming, queries, defer, error boundary, signals, linkedSignal, resource, effects, HTTP, three kinds of forms, DI (5 files), pipes, Angular Aria, routing (10 files), styles, animations, Tailwind, tests (4 files), CLI, migrations, MCP, environment configuration). Checked: no script, no hook, no telemetry, no download piped to a shell, no instruction-override text, no invisible Unicode.
+- Execution and network (instructions of the skill, nothing runs on its own):
+  - SKILL.md has the agent run `ng build` after each code generation, `ng version`, and for a new project `npx @angular/cli@<version> new` or `npx @angular/cli@latest new` (downloads and runs the CLI from npm).
+  - references/cli.md requires `ng add` rather than `npm install` for Angular libraries (installs the package and runs its schematics); references/e2e-testing.md suggests `ng add` of third-party schematics (Playwright, Cypress, Nightwatch, WebdriverIO, Puppeteer); references/migrations.md runs the migration schematics; references/tailwind-css.md `ng add tailwindcss` or `npm install`.
+  - references/mcp.md describes the configuration of the CLI's MCP server (`npx -y @angular/cli mcp`) for Antigravity, Gemini CLI, Cursor and VS Code: add only on a project decision (runs an npm package at each launch).
+- Modifications: in the description, "Trigger when creating" becomes "Use when creating" (usage clause required by test_skills.py); line `tags: frontend` added to the frontmatter; LICENSE from the repository root added. Everything else is identical to the source (checked with diff -r).
+- Warnings:
+  - Light vendor steering, kept as is: Firebase deployment example (`ng add @angular/fire`) in cli.md, Google tools (Antigravity, Gemini CLI) at the top of mcp.md.
+  - Contradictory instructions: SKILL.md chooses the form type according to the version and the project, references/signal-forms.md requires Signal Forms "for all form-related functionality". SKILL.md wins: keep the existing project's form strategy.
+  - references/testing-fundamentals.md mentions "this repository, which uses Vitest" and a zoneless mode: check the project's test runner and mode before applying.
+  - Targets very recent Angular (`@Service`, Signal Forms stable in v22, `@boundary` in v22.2): SKILL.md asks to check the project's version first.
+  - Check mark and cross symbols (emoji) appear in code comments (di-fundamentals, injection-context, pipes, signals-overview), kept as is.
+  - Description of 468 characters (above the 300 target, under the 1,024 limit), kept apart from the usage clause.
+- Size: SKILL.md 12,124 characters (above the 8,000 warning threshold); references/ 172,975 characters (44 files), loaded on demand; signal-forms.md alone weighs 27,836 bytes.
 
-Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/di-fundamentals.md, references/injection-context.md, references/pipes.md, references/signals-overview.md.
+Additional modification (2026-12-05, zero emoji rule): green check mark replaced by GOOD, red cross by BAD, rocket by Go, plain check mark by OK in: references/di-fundamentals.md, references/injection-context.md, references/pipes.md, references/signals-overview.md.

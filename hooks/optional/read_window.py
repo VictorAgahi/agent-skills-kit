@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PreToolUse Read (optionnel, inactif sans SKILLS_HOOK_READ_WINDOW=1) : borne la lecture d'un fichier long, et le dit.
+# PreToolUse Read (optional, inactive without SKILLS_HOOK_READ_WINDOW=1): caps the read of a long file, and says so.
 import json, os, sys
 if os.environ.get("SKILLS_HOOKS_OFF") == "1" or os.environ.get("SKILLS_HOOK_READ_WINDOW") != "1": sys.exit(0)
-MAX_LINES, WINDOW = 1200, 400  # conventions a tester, pas des optimums
+MAX_LINES, WINDOW = 1200, 400  # conventions to test, not optimums
 try:
     ti = json.load(sys.stdin).get("tool_input", {})
     p = ti.get("file_path", "")
@@ -12,7 +12,7 @@ try:
     if n > MAX_LINES:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
             "updatedInput": dict(ti, limit=WINDOW),
-            "additionalContext": f"{p} fait {n} lignes ; seules les lignes 1 a {WINDOW} sont affichees. Utiliser offset et limit, ou Grep, pour le reste."}}))
+            "additionalContext": f"{p} has {n} lines; only lines 1 to {WINDOW} are shown. Use offset and limit, or Grep, for the rest."}}))
 except Exception:
     pass
 sys.exit(0)

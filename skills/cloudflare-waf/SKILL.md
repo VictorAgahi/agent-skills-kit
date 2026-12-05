@@ -1,6 +1,6 @@
 ---
 name: cloudflare-waf
-description: Cloudflare WAF - regles managees, regles personnalisees, rate limiting, diagnostic de faux positifs, gestion en Terraform. Utiliser pour proteger une application ou comprendre pourquoi une requete est bloquee.
+description: Cloudflare WAF - managed rules, custom rules, rate limiting, diagnosis of false positives, management with Terraform. Use for protecting an application or understanding why a request is blocked.
 tags: infra, security, cloudflare
 ---
 

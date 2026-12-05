@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PostToolUse Edit|Write : controle de syntaxe local. Muet si tout va bien.
+# PostToolUse Edit|Write: local syntax check. Silent when all is well.
 import ast, json, os, shutil, subprocess, sys
 if os.environ.get("SKILLS_HOOKS_OFF") == "1" or os.environ.get("SKILLS_HOOK_EDIT_CHECK") == "0": sys.exit(0)
 try:
@@ -19,7 +19,7 @@ try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
             if r.returncode: err = (r.stderr or r.stdout).strip()[:600]
     if err:
-        print(json.dumps({"decision": "block", "reason": "Erreur de syntaxe apres edition : " + err}))
+        print(json.dumps({"decision": "block", "reason": "Syntax error after edit: " + err}))
 except Exception:
     pass
 sys.exit(0)

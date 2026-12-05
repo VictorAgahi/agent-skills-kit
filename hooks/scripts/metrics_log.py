@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Stop (async) : un fichier JSON par session, reecrit a chaque fin de tour. Aucune sortie vers le modele.
+# Stop (async): one JSON file per session, rewritten at the end of each turn. No output to the model.
 import json, os, sys
 if os.environ.get("SKILLS_HOOKS_OFF") == "1": sys.exit(0)
 try:
@@ -12,7 +12,7 @@ try:
             m = e.get("message") or {}
             u = m.get("usage")
             if e.get("type") != "assistant" or not u or m.get("id") in seen: continue
-            seen.add(m.get("id"))  # une requete API = plusieurs lignes, dedoublonner
+            seen.add(m.get("id"))  # one API request = several lines, deduplicate
             t["requests"] += 1
             t["input"] += u.get("input_tokens", 0); t["output"] += u.get("output_tokens", 0)
             t["cache_read"] += u.get("cache_read_input_tokens", 0)
@@ -23,5 +23,5 @@ try:
     with open(os.path.join(d, os.path.basename(str(ev.get("session_id"))) + ".json"), "w") as f:
         json.dump(t, f)
 except Exception:
-    pass  # ne jamais gener la session
+    pass  # never disrupt the session
 sys.exit(0)

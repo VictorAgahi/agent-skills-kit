@@ -1,18 +1,18 @@
 ---
 name: playbook
-description: Executer une tache repetitive du projet en suivant un playbook a contrat explicite (entrees exactes, a ne pas charger, un seul check pass/fail) dans .claude/knowledge/playbooks/. Utiliser quand la tache correspond a un playbook, ou pour en ecrire un a partir du modele.
+description: Run a repetitive project task by following a playbook with an explicit contract (exact inputs, what not to load, a single pass/fail check) in .claude/knowledge/playbooks/. Use when the task matches a playbook, or to write one from the template.
 tags: general, process
 ---
 
-# Suivre (ou ecrire) un playbook
+# Follow (or write) a playbook
 
-Un playbook est un contrat d'etape (methode ICM, skill `icm-architect`) : il dit quoi lire, quoi ne pas lire, quoi faire, et un seul check.
+A playbook is a step contract (ICM method, skill `icm-architect`): it says what to read, what not to read, what to do, and a single check.
 
-1. Chercher le playbook dans `.claude/knowledge/playbooks/index.md`. Aucun : proposer d'en ecrire un a partir de `templates/playbook.md` de la bibliotheque de skills (ne pas en creer pour une tache faite une seule fois).
-2. Lire uniquement les chemins listes sous "Entrees". Ne pas charger ce que "Ne PAS charger" exclut. Une entree manquante ou vide : s'arreter et dire laquelle.
-3. Recopier la checklist dans la reponse ; cocher `[x]` seulement ce qui est verifie, avec la preuve (sortie de commande, code HTTP, diff). "Avant" : tout cocher avant d'ecrire ou de modifier quoi que ce soit.
-4. Le check de "Done quand" est unique et concret (une personne, un script ou un petit modele, jamais un vague "relire"). S'il n'est pas fait par une personne, ecrire `check.md` a cote de la sortie, premiere ligne `pass` ou `fail: <raison>`. Sur `fail`, s'arreter : ne pas enchainer sur l'etape suivante.
-5. Statut d'une tache = ce qui existe sur disque + les `check.md`, pas la memoire de la conversation.
-6. Ne pas dire "termine" tant que chaque ligne de "Done quand" n'est pas verifiee ; une ligne impossible a verifier est annoncee telle quelle.
-7. Une etape manquait : corriger le playbook (skill `learn`).
-8. Un processus qui se repete avec plusieurs etapes a checks et dossiers de sortie : voir le skill `icm-architect`.
+1. Look for the playbook in `.claude/knowledge/playbooks/index.md`. None: offer to write one from `templates/playbook.md` in the skills library (do not create one for a task done only once).
+2. Read only the paths listed under "Inputs". Do not load what "Do NOT load" excludes. A missing or empty input: stop and say which one.
+3. Copy the checklist into the answer; tick `[x]` only what is verified, with the proof (command output, HTTP code, diff). "Before": tick everything before writing or changing anything.
+4. The "Done when" check is single and concrete (a person, a script or a small model, never a vague "review"). If it is not done by a person, write `check.md` next to the output, first line `pass` or `fail: <reason>`. On `fail`, stop: do not chain into the next step.
+5. Task status = what exists on disk + the `check.md` files, not the conversation's memory.
+6. Do not say "done" until every "Done when" line is verified; a line that cannot be verified is reported as such.
+7. A step was missing: fix the playbook (skill `learn`).
+8. A recurring process with several steps that have checks and output folders: see the skill `icm-architect`.

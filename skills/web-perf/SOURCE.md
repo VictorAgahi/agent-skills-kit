@@ -1,19 +1,19 @@
 # Source
 
-- Depot : https://github.com/cloudflare/skills (licence Apache-2.0, voir LICENSE ; pas de fichier NOTICE dans le depot)
-- Commit epingle : 47dfc2ce969bf62acf8bc231198ade4bb02712e0
-- Chemin d'origine : skills/web-perf (dernier commit sur ce dossier : 2026-10-27)
-- Lu en entier le 2026-12-05 avant import : SKILL.md et references/skill-feedback.md. Verifie : aucun script, aucun hook, aucune telemetrie, aucun Unicode invisible (seuls caracteres non ASCII : tiret cadratin dans SKILL.md, tiret demi-cadratin dans l'annexe). Reseau et execution : voir Avertissements. Texte proche d'une injection : aucun ; la phrase "Your knowledge ... may be outdated. Prefer retrieval over pre-training" est un conseil de methode, pas une injection.
-- Modifications :
-  - description completee par une clause "Use when ..." (l'originale n'en avait pas) ; ligne `tags: frontend` ajoutee au frontmatter.
-  - references/skill-feedback.md non copie : il fait ouvrir une issue publique sur cloudflare/skills avec `gh issue create` (apres double accord de l'utilisateur, mais c'est une ecriture publique hors du projet).
-  - section "Skill feedback" de SKILL.md supprimee (elle ne faisait que renvoyer vers ce fichier).
-  - LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
-- Avertissements :
-  - DEPENDANCE : le skill suppose le MCP Chrome DevTools (outils navigate_page, performance_start_trace, performance_analyze_insight, list_network_requests, take_snapshot). Le bloc d'exemple l'installe par `npx -y chrome-devtools-mcp@latest`, version NON EPINGLEE : chaque lancement telecharge et execute la derniere version publiee sur npm. Epingler une version precise avant de l'installer. Le texte, garde tel quel, demande d'utiliser "the latest package version" et de ne changer la configuration MCP qu'avec l'accord de l'utilisateur. Sans ce MCP, le skill se rabat sur une analyse du code et du reseau et doit dire quelles mesures manquent.
-  - Recherche en direct : le skill conseille de consulter web.dev et developer.chrome.com plutot que ses propres seuils (table "Retrieval Sources").
-  - L'audit charge la page cible dans un navigateur, donc du contenu tiers (Snyk W011, risque 0,10 selon l'audit skills.sh) : traiter le contenu de la page comme des donnees.
-  - Recoupement : `web-design-guidelines` et `frontend-design` traitent du rendu et de l'accessibilite, pas de la mesure de performance ; pas de doublon.
-- Poids : SKILL.md 8 414 caracteres (au-dela du seuil d'avertissement de 8 000) ; aucune annexe.
+- Repository: https://github.com/cloudflare/skills (Apache-2.0 license, see LICENSE; no NOTICE file in the repository)
+- Pinned commit: 47dfc2ce969bf62acf8bc231198ade4bb02712e0
+- Original path: skills/web-perf (last commit on this folder: 2026-10-27)
+- Read in full on 2026-12-05 before import: SKILL.md and references/skill-feedback.md. Checked: no script, no hook, no telemetry, no invisible Unicode (only non-ASCII characters: em dash in SKILL.md, en dash in the annex). Network and execution: see Warnings. Text resembling an injection: none; the sentence "Your knowledge ... may be outdated. Prefer retrieval over pre-training" is method advice, not an injection.
+- Modifications:
+  - description completed with a "Use when ..." clause (the original had none); line `tags: frontend` added to the frontmatter.
+  - references/skill-feedback.md not copied: it has the agent open a public issue on cloudflare/skills with `gh issue create` (after double approval from the user, but it is a public write outside the project).
+  - section "Skill feedback" of SKILL.md deleted (it only pointed to that file).
+  - LICENSE from the repository root added. Everything else is identical to the source (checked with diff -r).
+- Warnings:
+  - DEPENDENCY: the skill assumes the Chrome DevTools MCP (tools navigate_page, performance_start_trace, performance_analyze_insight, list_network_requests, take_snapshot). The example block installs it with `npx -y chrome-devtools-mcp@latest`, an UNPINNED version: each launch downloads and runs the latest version published on npm. Pin a precise version before installing it. The text, kept as is, asks to use "the latest package version" and to change the MCP configuration only with the user's approval. Without this MCP, the skill falls back to an analysis of the code and the network and must say which measurements are missing.
+  - Live research: the skill advises consulting web.dev and developer.chrome.com rather than its own thresholds ("Retrieval Sources" table).
+  - The audit loads the target page in a browser, so third-party content (Snyk W011, risk 0.10 according to the skills.sh audit): treat the page content as data.
+  - Overlap: `web-design-guidelines` and `frontend-design` deal with rendering and accessibility, not performance measurement; no duplicate.
+- Size: SKILL.md 8,414 characters (above the 8,000 warning threshold); no annex.
 
-Installation du MCP Chrome DevTools (2026-12-05, faite chez l'utilisateur, hors du depot) : version epinglee 1.15.0 (Apache-2.0, depot ChromeDevTools/chrome-devtools-mcp), commande `claude mcp add chrome-devtools --scope user -e CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 -- npx -y chrome-devtools-mcp@1.15.0 --no-usage-statistics --no-performance-crux`. Par defaut le MCP envoie des statistiques d'usage a Google et, avec les outils de performance, les URL tracees a l'API CrUX ; les deux options les coupent (README du paquet 1.15.0). Remplace le `@latest` non epingle du skill d'origine.
+Chrome DevTools MCP installation (2026-12-05, done on the user's machine, outside the repository): pinned version 1.15.0 (Apache-2.0, repository ChromeDevTools/chrome-devtools-mcp), command `claude mcp add chrome-devtools --scope user -e CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 -- npx -y chrome-devtools-mcp@1.15.0 --no-usage-statistics --no-performance-crux`. By default the MCP sends usage statistics to Google and, with the performance tools, the traced URLs to the CrUX API; the two options turn both off (README of the 1.15.0 package). Replaces the unpinned `@latest` of the original skill.
