@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 {HOOKS_DIR}/metrics_log.py", "async": true}]}],
+    "SessionStart": [{"matcher": "startup|resume|clear|compact", "hooks": [{"type": "command", "command": "sh {HOOKS_DIR}/quiet_env.sh", "timeout": 5}]}],
+    "PreToolUse": [{"matcher": "Bash|Read|Grep|Glob|WebFetch", "hooks": [{"type": "command", "command": "python3 {HOOKS_DIR}/loop_guard.py", "timeout": 5}]}],
+    "PreCompact": [{"hooks": [{"type": "command", "command": "sh {HOOKS_DIR}/precompact.sh", "timeout": 5}]}]
+  }
+}

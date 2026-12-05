@@ -4,18 +4,27 @@
   skills.py list [--tag T]                lister (nom, tags, description)
   skills.py add NOM... [--tag T] [--link] [--to DIR] [--force]
   skills.py update [--to DIR]             remet a jour les skills copies et non modifies localement
+  skills.py detect [--dir DIR] [--with SETUP...]   lecture seule : setups de setups.json reconnus dans DIR, skills proposes
+  skills.py setup [--dir DIR] [--with SETUP...] [--only NOM...] [--skip NOM...] [--yes] [--to DIR]
+                                          meme proposition, puis installation (comme add) apres confirmation
+  skills.py hooks [--stack] [--print] [--to DIR]   verifie hooks/SHA256SUMS, copie les scripts (defaut ~/.claude/hooks/skills),
+                                          imprime le fragment de reglages ; n'ecrit jamais dans settings.json
 Par defaut : copie dans <racine git>/.claude/skills, suivi dans .skills-lock.json (hash de chaque skill)."""
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 LIB = Path(__file__).resolve().parent / "skills"
+SETUPS = LIB.parent / "setups.json"
 LOCK = ".skills-lock.json"
+PRUNE = {"node_modules", "vendor", "dist", "build", "target", "venv", "__pycache__"}
+MAX_SKILLS = 12  # convention par projet, pas un optimum mesure : au-dela, le choix du modele se degrade
 
 
 def meta(d):
@@ -23,7 +32,8 @@ def meta(d):
     fm = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
     get = lambda k: (re.search(rf"^{k}:\s*(.*)$", fm.group(1), re.M) or [None, ""])[1].strip() if fm else ""
     return {"name": get("name") or d.name, "description": get("description"),
-            "tags": [t.strip() for t in get("tags").split(",") if t.strip()]}
+            "tags": [t.strip() for t in get("tags").split(",") if t.strip()],
+            "routable": get("disable-model-invocation") != "true"}
 
 
 def library():
@@ -38,11 +48,11 @@ def digest(d):
     return h.hexdigest()
 
 
-def target_dir(arg):
+def target_dir(arg, cwd=None):
     if arg:
         return Path(arg)
-    out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
-    return (Path(out.stdout.strip()) if out.returncode == 0 else Path.cwd()) / ".claude" / "skills"
+    out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, cwd=cwd)
+    return (Path(out.stdout.strip()) if out.returncode == 0 else Path(cwd or ".").resolve()) / ".claude" / "skills"
 
 
 def load_lock(dest):
@@ -70,20 +80,135 @@ def install(name, dest, link, force):
     return None if link else digest(out)
 
 
+def _deps(path):  # package.json : ensemble des noms de dependances (cle npm) ; autres manifestes : texte brut (cle deps)
+    try:
+        text = path.read_text(errors="replace")
+        if path.name != "package.json":
+            return text
+        pkg = json.loads(text)
+        return {k for sec in ("dependencies", "devDependencies", "peerDependencies") for k in pkg.get(sec) or {}}
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def detect(root, extra=()):
+    """Setups de setups.json reconnus dans root (nom -> preuves) et skills proposes (socle d'abord, sans doublon)."""
+    conf, root, paths = json.loads(SETUPS.read_text()), Path(root), []
+    # shortcut: racine et deux niveaux de dossiers (apps/x/), a creuser si un monorepo plus profond passe au travers
+    for dp, dns, fns in os.walk(root):
+        rel = Path(dp).relative_to(root)
+        dns[:] = sorted(d for d in dns if d not in PRUNE and (d == ".github" or not d.startswith(".")))
+        paths += [(rel / d).as_posix() + "/" for d in dns] + [(rel / f).as_posix() for f in sorted(fns)]
+        if len(rel.parts) >= 2:
+            dns.clear()
+    hits = lambda pat: [p for p in paths if p.endswith("/") == pat.endswith("/") and PurePosixPath(p).match(pat)]
+    manifests = {p: _deps(root / p) for pat in conf["manifests"] for p in hits(pat)}
+    found = {}
+    for name, s in conf["setups"].items():
+        ev = ["demande par --with"] if name in extra else []
+        ev += [p for pat in s["detect"].get("files", []) for p in hits(pat)]
+        ev += [f"{dep} dans {p}" for dep in s["detect"].get("npm", []) for p, m in manifests.items() if isinstance(m, set) and dep in m]
+        # shortcut: mot entier dans le texte (commentaires compris), a remplacer par une lecture du format si un faux positif gene
+        ev += [f"{dep} dans {p}" for dep in s["detect"].get("deps", []) for p, m in manifests.items()
+               if isinstance(m, str) and re.search(rf"(?i)(?<![\w-]){re.escape(dep)}(?![\w-])", m)]
+        if ev:
+            found[name] = list(dict.fromkeys(ev))
+    return found, list(dict.fromkeys(conf["base"] + [n for s in found for n in conf["setups"][s]["skills"]]))
+
+
+def propose(lib, root, extra=(), only=(), skip=()):
+    """Affiche la proposition pour root ; rend les skills retenus, ou None si un nom est inconnu ou hors proposition."""
+    conf = json.loads(SETUPS.read_text())
+    found, names = detect(root, extra)
+    why = {n: [s for s in ["base", *found] if n in (conf["base"] if s == "base" else conf["setups"][s]["skills"])] for n in names}
+    unknown = [n for n in extra if n not in conf["setups"]] + [n for n in (*only, *skip) if n not in why and n not in ("base", *found)]
+    if unknown:
+        print("inconnu ou hors proposition : " + ", ".join(unknown), file=sys.stderr)
+        return None
+    only, skip = set(only), set(skip)  # un nom de skill ou de setup ; un skill ne tombe que si toutes ses origines sont ecartees
+    keep = [n for n in names if (not only or n in only or only & set(why[n])) and n not in skip and not set(why[n]) <= skip]
+    found = {s: ev for s, ev in found.items() if s not in skip and any(s in why[n] for n in keep)}
+    print(f"Projet : {Path(root).resolve()}")
+    print("Setups retenus :" if found else "Aucun setup reconnu : socle seul.")
+    for s, ev in found.items():
+        print(f"  {s:22} {', '.join(ev[:2])}" + (f" (+{len(ev) - 2})" if len(ev) > 2 else ""))
+    print(f"Skills proposes ({len(keep)}, socle d'abord) :")
+    for n in keep:
+        print(f"  {n:34} {', '.join(why[n])}")
+    notes = [f"  {s} : {note}" for s in found for note in conf["setups"][s]["plugins"]]
+    if notes:
+        print("Hors bibliotheque (information, jamais installe par ce script) :\n" + "\n".join(notes))
+    rest = [s for s in conf["setups"] if s not in found]
+    if rest:
+        print("Setups non retenus (a ajouter selon la tache : --with NOM) : " + ", ".join(rest))
+    routable = sum(lib[n]["routable"] for n in keep)
+    if routable > MAX_SKILLS:
+        print(f"avertissement: {routable} skills routables proposes (plus de {MAX_SKILLS}) : en retirer avec --skip NOM")
+    return keep
+
+
+HOOKS = LIB.parent / "hooks"
+
+
+def hooks_cmd(dest, copy, stack):
+    """Copie les scripts de hooks et imprime le fragment de reglages. Ne touche jamais a settings.json."""
+    for line in (HOOKS / "SHA256SUMS").read_text().splitlines():
+        want, rel = line.split(None, 1)
+        if hashlib.sha256((HOOKS / rel).read_bytes()).hexdigest() != want:
+            print(f"somme differente : hooks/{rel} (relire le fichier, puis regenerer SHA256SUMS)", file=sys.stderr)
+            return 1
+    dest = Path(dest).expanduser().resolve()
+    if copy:
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in [*(HOOKS / "scripts").iterdir(), *(HOOKS / "optional").iterdir()]:
+            shutil.copy2(f, dest / f.name)
+        print(f"{len(list(dest.iterdir()))} fichiers dans {dest} (scripts actifs et optional/, ces derniers non branches)", file=sys.stderr)
+    for name in ["settings.fragment.json"] + (["settings.fragment.stack.json"] if stack else []):
+        frag = (HOOKS / name).read_text().replace("{HOOKS_DIR}", str(dest))
+        json.loads(frag)
+        print(f"// {name} : a fusionner a la main dans settings.json (ajouter aux tableaux existants, ne pas les remplacer)")
+        print(frag)
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
+    for cmd in ("detect", "setup"):
+        st = sub.add_parser(cmd); st.add_argument("--dir", default="."); st.add_argument("--with", dest="extra", nargs="+", default=[])
+        st.add_argument("--only", nargs="+", default=[]); st.add_argument("--skip", nargs="+", default=[])
+    st.add_argument("--yes", action="store_true"); st.add_argument("--to")
     ls = sub.add_parser("list"); ls.add_argument("--tag")
     ad = sub.add_parser("add"); ad.add_argument("names", nargs="*"); ad.add_argument("--tag")
     ad.add_argument("--link", action="store_true"); ad.add_argument("--to"); ad.add_argument("--force", action="store_true")
     up = sub.add_parser("update"); up.add_argument("--to")
+    hk = sub.add_parser("hooks"); hk.add_argument("--stack", action="store_true"); hk.add_argument("--print", dest="only_print", action="store_true")
+    hk.add_argument("--to", default="~/.claude/hooks/skills")
     a = p.parse_args(argv)
+    if a.cmd == "hooks":
+        return hooks_cmd(a.to, not a.only_print, a.stack)
     lib = library()
     if a.cmd == "list":
         for n, m in lib.items():
             if not a.tag or a.tag in m["tags"]:
                 print(f"{n:18} [{', '.join(m['tags'])}] {m['description'][:90]}")
         return 0
+    if a.cmd in ("detect", "setup"):
+        if not Path(a.dir).is_dir():
+            print(f"dossier introuvable : {a.dir}", file=sys.stderr)
+            return 1
+        names = propose(lib, a.dir, a.extra, a.only, a.skip)
+        if names is None or a.cmd == "detect":
+            return 1 if names is None else 0
+        dest = target_dir(a.to, a.dir)
+        try:
+            ok = a.yes or input(f"Installer ces {len(names)} skills dans {dest} ? [o/N] ").strip().lower() in ("o", "oui", "y", "yes")
+        except EOFError:  # pas de terminal : un agent doit obtenir l'accord puis passer --yes
+            ok = False
+        if not ok:
+            print("rien installe (relancer avec --yes une fois l'accord de l'utilisateur obtenu)")
+            return 1
+        return main(["add", *names, "--to", str(dest)])  # add sans --force : un skill deja present n'est jamais ecrase
     dest = target_dir(a.to)
     lock = load_lock(dest)
     if a.cmd == "add":
@@ -97,6 +222,8 @@ def main(argv=None):
             if h:
                 lock[n] = h
         save_lock(dest, lock)
+        # c'est le total charge qui compte pour le routage, pas ce qu'on vient d'ajouter
+        print(f"{sum((d / 'SKILL.md').exists() for d in dest.iterdir())} skills dans {dest} (hors skills globaux et plugins)")
         return 0
     for n, h in lock.items():  # update
         if n not in lib:

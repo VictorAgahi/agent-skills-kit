@@ -1,0 +1,111 @@
+{
+  "base": ["learn", "playbook", "okf-bundle", "conventions", "secrets-hygiene"],
+  "manifests": [
+    "package.json", "pyproject.toml", "requirements*.txt", "go.mod", "Cargo.toml", "Gemfile", "composer.json",
+    "schema.prisma", "docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml", "*.tf"
+  ],
+  "setups": {
+    "frontend": {
+      "detect": {
+        "files": ["*.vue", "*.svelte", "*.astro", "tailwind.config.*"],
+        "npm": ["react", "next", "vue", "nuxt", "svelte", "@sveltejs/kit", "@angular/core", "astro", "solid-js", "preact", "tailwindcss"]
+      },
+      "skills": ["frontend-design", "web-design-guidelines"],
+      "plugins": ["typescript-lsp (anthropics/claude-plugins-official, Apache-2.0) si TypeScript : aucun hook ni MCP, serveur de langage a installer soi-meme"]
+    },
+    "backend": {
+      "detect": {
+        "files": ["pyproject.toml", "requirements*.txt", "manage.py", "go.mod", "Cargo.toml", "pom.xml", "build.gradle*", "Gemfile", "composer.json"],
+        "npm": ["express", "fastify", "@nestjs/core", "koa", "hono", "@prisma/client", "drizzle-orm", "typeorm", "sequelize", "mongoose", "mongodb", "mysql2", "pg", "postgres"]
+      },
+      "skills": ["tdd", "diagnosing-bugs", "adr"],
+      "plugins": ["revue de code : commandes integrees /code-review et /simplify, rien a installer"]
+    },
+    "postgres": {
+      "detect": {
+        "files": ["supabase/"],
+        "npm": ["pg", "pg-promise", "postgres", "@supabase/supabase-js"],
+        "deps": ["postgres", "postgresql", "psycopg", "psycopg2", "psycopg2-binary", "asyncpg", "github.com/jackc/pgx", "github.com/lib/pq", "tokio-postgres", "pgvector", "postgis"]
+      },
+      "skills": ["supabase-postgres-best-practices"],
+      "plugins": ["MCP distant de Supabase (mcp.supabase.com) : non fourni ici, a brancher seulement sur decision de l'utilisateur"]
+    },
+    "infra-docker": {
+      "detect": {
+        "files": ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", ".dockerignore", "docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+      },
+      "skills": ["docker-build-strategies", "docker-compose-patterns"],
+      "plugins": []
+    },
+    "terraform": {
+      "detect": {"files": ["*.tf", "*.tf.json", "terragrunt.hcl", ".terraform.lock.hcl"]},
+      "skills": ["terraform-style-guide"],
+      "plugins": []
+    },
+    "github-actions": {
+      "detect": {"files": [".github/workflows/*.yml", ".github/workflows/*.yaml"]},
+      "skills": ["gha-security-review"],
+      "plugins": []
+    },
+    "cloudflare": {
+      "detect": {"deps": ["cloudflared", "cloudflare/cloudflare"]},
+      "skills": ["cloudflare-tunnel", "cloudflare-waf"],
+      "plugins": []
+    },
+    "security": {
+      "detect": {
+        "files": [".env", ".env.*", ".sops.yaml", "*.sops.*"],
+        "npm": ["jsonwebtoken", "next-auth", "passport"],
+        "deps": ["pyjwt"]
+      },
+      "skills": ["secrets-hygiene"],
+      "plugins": [
+        "revue de securite d'un diff : commande integree /security-review, rien a installer",
+        "plugin security-guidance (anthropics/claude-plugins-official) : ecarte, hooks et revue par LLM a chaque tour"
+      ]
+    },
+    "angular": {"detect": {"npm": ["@angular/core"]}, "skills": ["angular-developer"], "plugins": []},
+    "vue": {"detect": {"npm": ["vue", "nuxt"], "files": ["*.vue"]}, "skills": ["vue-best-practices"], "plugins": []},
+    "svelte": {"detect": {"npm": ["svelte", "@sveltejs/kit"], "files": ["*.svelte"]}, "skills": ["svelte-core-bestpractices"], "plugins": []},
+    "nextjs": {"detect": {"npm": ["next"], "files": ["next.config.*"]}, "skills": ["next-performance"], "plugins": []},
+    "fastapi": {"detect": {"deps": ["fastapi"]}, "skills": ["fastapi"], "plugins": []},
+    "android-compose": {
+      "detect": {"files": ["AndroidManifest.xml"]},
+      "skills": ["compose-state-and-effects", "compose-performance", "compose-ui-testing-patterns", "kotlin-concurrency-and-flow"],
+      "plugins": []
+    },
+    "swiftui": {"detect": {"files": ["Package.swift", "*.xcodeproj/", "*.xcworkspace/"]}, "skills": ["swiftui-pro"], "plugins": []},
+    "dbt": {"detect": {"files": ["dbt_project.yml"]}, "skills": ["using-dbt-for-analytics-engineering"], "plugins": []},
+    "kubernetes": {
+      "detect": {"files": ["Chart.yaml", "kustomization.yaml", "k8s/", "kubernetes/", "helm/"]},
+      "skills": ["kubernetes-skill"],
+      "plugins": ["kubernetes-skill : 16 points non verifies listes dans son SOURCE.md, a traiter comme aide-memoire"]
+    },
+    "prometheus": {"detect": {"files": ["prometheus.yml", "prometheus.yaml", "alertmanager.yml", "alertmanager.yaml"]}, "skills": ["prometheus"], "plugins": []},
+    "release-please": {"detect": {"files": ["release-please-config.json", ".release-please-manifest.json"]}, "skills": ["release-please"], "plugins": []},
+    "frontend-quality": {
+      "detect": {},
+      "skills": ["better-accessibility", "better-colors", "better-writing", "web-perf"],
+      "plugins": ["web-perf : demande le MCP Chrome DevTools, a installer avec une version epinglee"]
+    },
+    "performance": {"detect": {}, "skills": ["performance-optimization", "observability-and-instrumentation"], "plugins": []},
+    "api-design": {"detect": {}, "skills": ["api-and-interface-design"], "plugins": []},
+    "ci-efficiency": {"detect": {}, "skills": ["github-actions-efficiency"], "plugins": []},
+    "review-and-docs": {
+      "detect": {},
+      "skills": ["receiving-code-review", "technical-writing", "reviewing-technical-prose", "pr"],
+      "plugins": []
+    },
+    "research": {"detect": {}, "skills": ["research"], "plugins": []},
+    "architecture": {
+      "detect": {},
+      "skills": ["adr", "codebase-design"],
+      "plugins": []
+    },
+    "cloudflare-zero-trust": {
+      "detect": {},
+      "skills": ["cloudflare-one"],
+      "plugins": []
+    }
+  }
+}
