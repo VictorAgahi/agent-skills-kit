@@ -1,0 +1,43 @@
+# Source
+
+- Depot : https://github.com/LukasNiessen/kubernetes-skill (licence MIT, voir LICENSE ; copyright 2025 Lukas Niessen). Nom d'usage : KubeShark.
+- Commit epingle : 34f93c1e409156958cc7c410ab1aa88ab512f10f
+- Chemin d'origine : racine du depot (SKILL.md, references/, LICENSE)
+- Lu en entier le 2026-12-05 avant import : SKILL.md seulement. Les 26 fichiers de references/ (20 + 6 dans references/conditional/, environ 202 000 caracteres) ont ete scannes, pas relus en entier : recherche de curl, wget, `@latest`, `releases/latest`, pipe vers un shell, formules d'injection ("ignore", "disregard", "you must"), Unicode non ASCII (aucun fichier n'en contient) et detecteur evolve.suspect (rien) ; lecture ligne a ligne des passages signales ci-dessous. Ils avaient ete lus en entier par un lecteur separe lors de la recherche du 2026-12-05 (aucune injection ni pilotage fournisseur). Aucun script, aucun hook, aucune telemetrie dans les fichiers importes.
+- Modifications (7 erreurs verifiees dans la doc officielle Kubernetes, puis corrigees) :
+  - frontmatter : ligne `tags: infra` ajoutee ;
+  - references/daemonset-operator-patterns.md, lignes 20 et 117 : label `node.kubernetes.io/os` remplace par `kubernetes.io/os` (seul label bien connu, page "Well-Known Labels, Annotations and Taints") ;
+  - references/deployment-patterns.md, ligne 140 : "PSS restricted requires it" (readOnlyRootFilesystem) remplace par "Not required by PSS restricted, but recommended hardening" (le profil restricted n'a aucun controle readOnlyRootFilesystem, page "Pod Security Standards") ;
+  - references/deployment-patterns.md, ligne 141 : un pod avec requests sans limits est Burstable, pas BestEffort (page "Pod Quality of Service Classes") ;
+  - references/stateful-patterns.md, ligne 24 : ReadWriteOncePod "GA in 1.29, CSI only" au lieu de "1.27+ GA" (page "Persistent Volumes" : "Stable since Kubernetes v1.29") ; supprime la contradiction avec storage-and-state.md ;
+  - references/insecure-workload-defaults.md, bloc "Host Namespace Access" : commentaire de `hostUsers: false` corrige (false active les user namespaces, ce n'est pas la valeur par defaut ; page "User Namespaces" : "opt-in ... by setting the pod.spec.hostUsers field to false") ;
+  - references/insecure-workload-defaults.md, init container `fix-permissions` : commentaire WARNING ajoute, l'exemple viole PSS restricted (runAsUser 0, runAsNonRoot false, ajout de CHOWN ; restricted n'autorise que NET_BIND_SERVICE et impose runAsNonRoot aux init containers) ;
+  - references/api-drift.md, ligne 58 : "spec.selector is now immutable" remplace par le changement documente de policy/v1 (un selecteur vide `{}` selectionne tous les pods du namespace ; en v1beta1 aucun) (page "Deprecated API Migration Guide") ;
+  - references/validation-and-policy.md, exemple CI : commentaire "UNPINNED" ajoute au-dessus du telechargement de kubeconform ;
+  - non copies : README.md, PHILOSOPHY.md, CHANGELOG.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, docs/ (site), assets/logo.png (1,7 Mo), .claude-plugin/, .github/. Tout le reste est identique a la source.
+- Avertissements :
+  - AVERTISSEMENT TELECHARGEMENT NON EPINGLE : references/validation-and-policy.md, ligne 215 environ, exemple CI `curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz` puis `sudo mv` : binaire "latest" sans somme de controle. Ne jamais le reprendre tel quel : epingler une version et verifier son sha256. Le meme fichier epingle deux actions par etiquette (`actions/checkout@v4`, `kyverno/action-install-cli@v0.2`) : epingler par SHA (voir gha-security-review).
+  - Schemas CRD tires de la branche `main` de datreeio/CRDs-catalog au moment de l'execution : references/validation-and-policy.md ligne 35 environ, references/api-drift.md ligne 122.
+  - references/observability.md ligne 283 environ : jeton Grafana passe en en-tete `curl` (visible dans argv), cle d'API Grafana depreciee.
+  - references/fragile-rollouts.md ligne 282 environ : `kubectl rollout undo` range parmi les commandes de verification ; c'est une action, a ne lancer qu'avec accord.
+  - references/security-hardening.md ligne 184 : `kubectl get secrets -A -o json | kubectl replace -f -` est la commande documentee pour rechiffrer les secrets ; signale par le lecteur, faux positif.
+  - Erreurs et contradictions signalees par le lecteur de recherche, NON VERIFIEES et non corrigees :
+    - references/deployment-patterns.md ligne 10 (limites CPU obligatoires) contredit resource-starvation.md ligne 53 et do-dont-patterns.md ligne 33 ;
+    - references/helm-patterns.md lignes 41-47 et 155 : champs propres au conteneur places dans le securityContext du pod ;
+    - references/helm-patterns.md lignes 98-106 : helpers `mychart.chart` et `mychart.name` non definis ;
+    - references/api-drift.md ligne 144 : une valeur Helm non definie donne un rendu vide, pas un echec ;
+    - references/security-hardening.md lignes 105-107 : le motif Kyverno a besoin de l'ancre `=(initContainers)` ;
+    - references/security-hardening.md ligne 125 : `slsa-verifier` verifie la provenance, il ne l'attache pas ;
+    - references/multi-tenancy.md lignes 207-218 : HNC utilise `spec.parent`, pas `children`, et ne propage par defaut que le RBAC ;
+    - references/privilege-sprawl.md lignes 21 et 55 : les valeurs `secretKeyRef` n'apparaissent pas dans `kubectl describe` ;
+    - references/privilege-sprawl.md ligne 268 : `kubectl get apiserver` n'existe que sur OpenShift ;
+    - references/privilege-sprawl.md ligne 272 et fragile-rollouts.md ligne 289 : precedence de `as` dans jq ;
+    - references/examples-good.md lignes 398 et 415, privilege-sprawl.md ligne 99 : `external-secrets.io/v1beta1` deprecie ;
+    - references/validation-and-policy.md ligne 80, examples-good.md, security-hardening.md ligne 93 : `validationFailureAction` au niveau spec deprecie depuis Kyverno 1.13 ;
+    - references/kustomize-patterns.md lignes 55 et 211 : `commonLabels` deprecie, alors que le fichier le deconseille ligne 234 ;
+    - references/observability.md lignes 168-188 : chemin `/var/lib/docker/containers` de l'epoque dockershim, image a etiquette flottante, ni securityContext ni type de hostPath ;
+    - references/observability.md ligne 199 : l'operateur OpenTelemetry injecte un init container, pas un sidecar ;
+    - references/stateful-patterns.md ligne 58 : `replicas: 3` d'une image postgres simple donne trois bases independantes, pas un cluster.
+  - Consequence : traiter les references comme un aide-memoire a recouper avec la doc officielle, pas comme une source sure ; le SKILL.md exige deja une validation (`kubectl diff`, `--dry-run=server`, kubeconform) et interdit l'apply direct en production sans diff relu et accord.
+  - Pas de doublon dans la bibliotheque (aucun autre skill Kubernetes).
+- Poids : SKILL.md 4 759 caracteres ; references/ environ 202 000 caracteres chargees a la demande, une ou deux a la fois selon le SKILL.md.

@@ -1,0 +1,12 @@
+# Source
+
+- Depot : https://github.com/twostraws/SwiftUI-Agent-Skill (licence MIT, voir LICENSE ; copyright 2026 Paul Hudson)
+- Commit epingle : f2920b63995263f57b3e198674e89a602efba6d2
+- Chemin d'origine : swiftui-pro (version 2.0.0 dans le frontmatter)
+- Lu en entier le 2026-12-05 avant import : SKILL.md, les 12 fichiers de references/ (accessibility, api, data, design, hygiene, localization, navigation, performance, performance-plus, resizability, swift, views), agents/openai.yaml et assets/swiftui-pro-icon.svg (icone vectorielle sans script ni lien externe) ; assets/swiftui-pro-icon.png non ouvert (binaire, non copie). Verifie : aucun script, aucun appel reseau, aucune telemetrie, aucun hook, aucun chargement distant, aucun texte proche d'une injection. Caracteres non ASCII : tirets, guillemets typographiques, quelques espaces insecables (references/performance.md, references/data.md), pas d'Unicode invisible. Pilotage : trois renvois vers d'autres skills de l'auteur (voir Modifications).
+- Modifications : ligne `tags: mobile` ajoutee au frontmatter ; dans SKILL.md, une "Library note" ajoutee en tete de "Core Instructions" pour dater les affirmations de version (iOS 27, Xcode 27.1, Swift 6.4, iPhone Duo) ; retires les trois renvois vers les autres skills de l'auteur : references/swift.md (phrase finale "Swift Concurrency Pro agent skill"), references/views.md (seconde phrase de la puce sur les view models, "Swift Testing Pro agent skill"), references/data.md (phrase "SwiftData Pro agent skill" de la section SwiftData) ; agents/openai.yaml (config d'un autre outil) et assets/ (icones) non copies. Tout le reste est identique a la source (controle par diff -r).
+- Avertissements :
+  - Affirmations datees et non verifiees par l'importateur : iOS 27 cible par defaut, Xcode 27.1 et 27.2, Swift 6.4, un iPhone pliant nomme "iPhone Duo" et ses API (reservedRegions, ArrangementView, toolbarVerticalEdge...). A reverifier a chaque version d'Apple.
+  - references/hygiene.md conseille, si le MCP Xcode est configure, de preferer ses outils (RenderPreview, DocumentationSearch). Outil d'Apple, conditionnel, garde tel quel.
+  - Prises de position fortes de l'auteur (un type par fichier, jamais GCD, eviter UIKit) : a confronter aux conventions du projet.
+- Poids : SKILL.md 6 271 caracteres ; references/ 61 781 caracteres, chargees a la demande (SKILL.md demande de ne charger que les fichiers utiles pour une revue partielle).

@@ -1,0 +1,22 @@
+# Source
+
+- Depot : https://github.com/bmad-labs/skills (licence MIT, voir LICENSE ; copyright 2025 BMAD Labs)
+- Commit epingle : 16381ecb76b71d2b4d51f9519de7df6ff9eb090d
+- Chemin d'origine : skills/release-please
+- Lu en entier le 2026-12-05 avant import : SKILL.md, references/ (commit-conventions.md, config-options.md, workflow-templates.md), evals/evals.json et LICENSE. Verifie : aucun script, aucun hook, aucune telemetrie, aucun Unicode invisible ; les exemples de workflows passent les entrees par `env:` (bonne hygiene contre l'injection shell). Reseau : seulement dans les workflows proposes (actions GitHub, publication vers npm, PyPI, Maven Central, crates.io, ghcr.io), rien n'est lance par le skill lui-meme.
+- Modifications :
+  - frontmatter : ligne `tags: infra, process` ajoutee ; derniere phrase de la description retiree (renvoi a `multi-repo-git-ops`, skill absent de la bibliotheque) ; description passee d'un bloc YAML replie (`>-`) a une seule ligne entre apostrophes, meme texte (skills.py ne lit que la ligne de la cle) ;
+  - regle "NEVER add Co-Authored-By trailers for AI agents" retiree de SKILL.md (section "No AI Co-Author Trailers") et de references/commit-conventions.md (section du meme nom) : elle contredit la regle d'attribution de l'utilisateur de la bibliotheque ;
+  - les 38 lignes `uses:` (3 dans SKILL.md, 35 dans references/workflow-templates.md) epinglees par SHA de commit complet, l'etiquette d'origine gardee en commentaire. SHA resolus le 2026-12-05 par `gh api repos/<action>/commits/<ref>` : release-please-action v4, checkout v4, setup-node v4, setup-python v5, setup-java v4, setup-go v5, goreleaser-action v6, docker login-action v3, metadata-action v5, build-push-action v6, gh-action-pypi-publish release/v1, rust-toolchain stable ;
+  - references/config-options.md : `draft` decrit comme "release GitHub en brouillon" au lieu de "PR de release en brouillon" (verifie dans schemas/config.json et docs/manifest-releaser.md de googleapis/release-please : `draft` = release, `draft-pull-request` = PR) ;
+  - references/workflow-templates.md, modele Java : OSSRH remplace par le Central Publisher Portal (commentaire ajoute, `server-id: central`, secrets renommes `CENTRAL_TOKEN_USERNAME` / `CENTRAL_TOKEN_PASSWORD`). Verifie sur central.sonatype.org/pages/ossrh-eol : "As of June 30, 2025 OSSRH has reached end of life and has been shut down" ;
+  - references/workflow-templates.md, modele de pre-release : "Leave empty for dry run" remplace par "Leave empty to do nothing (no dry run is implemented)" (le job `manual-release` exige une entree non vide, aucun mode a blanc n'existe dans le modele) ;
+  - evals/ (banc d'evaluation) non copie ; LICENSE de la racine ajoute. Tout le reste est identique a la source.
+- Avertissements :
+  - Deux actions pointaient sur des branches mutables : `pypa/gh-action-pypi-publish@release/v1` et `dtolnay/rust-toolchain@stable`. Elles sont epinglees au SHA de la branche au 2026-12-05 ; ce SHA vieillira, a remettre a jour avec Dependabot ou a la main.
+  - Modele Java : seuls le nom du serveur et des secrets ont change. Le pom.xml doit utiliser le plugin Maven de publication du Central Portal avec un jeton utilisateur du Portal ; le nom exact du plugin et de son `publishingServerId` n'a pas ete verifie ici.
+  - references/workflow-templates.md, ligne 686 : commentaire d'exemple d'attaque (une valeur d'entree qui enchaine un `curl` vers un shell) qui declenche le motif "telechargement envoye a un shell" de test_skills.py. Exemple legitime (il explique pourquoi passer l'entree par `env:`), laisse tel quel : a ajouter a SUSPECT_OK.
+  - Non verifies (confiance moyenne du lecteur de recherche) : `github-pages` comme type de release dans config-options.md ; `perf` classe comme non publiable par defaut.
+  - `$schema` pointe vers la branche `main` de googleapis/release-please (lu par l'editeur, pas par l'agent).
+  - Le modele npm utilise `NPM_TOKEN` en plus de `id-token: write` ; la publication de confiance npm (OIDC) sans jeton n'est pas decrite.
+- Poids : SKILL.md 11 436 caracteres (au-dela du seuil d'avertissement de 8 000) ; references/ environ 37 000 caracteres chargees a la demande.

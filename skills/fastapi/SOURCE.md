@@ -1,0 +1,21 @@
+# Source
+
+- Depot : https://github.com/fastapi/fastapi (licence MIT, voir LICENSE ; copyright 2018 Sebastian Ramirez ; skill officiel de l'equipe FastAPI)
+- Commit epingle : 0124309edd2a59c8413716739e267c4f4e6e2d14
+- Chemin d'origine : fastapi/.agents/skills/fastapi
+- Lu en entier le 2026-12-05 avant import : SKILL.md et les 8 fichiers de references/ (dependencies, fastapi-cloud, other-tools, parameter-models, path-operations, pydantic, responses, streaming). Verifie : aucun script, aucun hook, aucune telemetrie envoyee par le skill, aucun telechargement envoye a un shell, aucun texte d'annulation d'instructions, aucun Unicode invisible. Seuls appels reseau possibles : liens vers la documentation fastapi.tiangolo.com, a lire au besoin ; la section OpenTelemetry explique comment exporter traces et metriques vers un collecteur choisi par le projet (configuration, pas un envoi du skill). Pilotage editeur releve puis retire (voir Modifications) : promotion de FastAPI Cloud (service payant de l'equipe FastAPI) et preferences pour Asyncer et SQLModel, deux bibliotheques du meme auteur que FastAPI.
+- Modifications :
+  - ligne `tags: backend` ajoutee au frontmatter de SKILL.md ;
+  - SKILL.md, "Quick Reference" : puce "Deployment: FastAPI Cloud is the official managed deployment option" retiree ;
+  - SKILL.md, "Quick Reference" : "use uv, Ruff, ty, Asyncer, SQLModel, and HTTPX" devient "use uv, Ruff, ty, and HTTPX" ;
+  - SKILL.md : section "Deploy to FastAPI Cloud" retiree en entier (`uv run fastapi deploy`, renvoi vers un skill FastAPI Cloud) ;
+  - SKILL.md, "Async vs Sync path operations" : phrase de renvoi vers Asyncer retiree ;
+  - SKILL.md, "Other Libraries" : puces Asyncer ("prefer it over AnyIO or asyncio") et SQLModel ("prefer it over SQLAlchemy") retirees ; la puce HTTPX reste ;
+  - references/other-tools.md : sections "Asyncer" et "SQLModel for SQL databases" retirees ; uv, Ruff, ty et HTTPX restent (editeurs differents) ;
+  - references/fastapi-cloud.md non copie (promotion du service, CLI de deploiement, guide d'installation de plugins) ;
+  - LICENSE de la racine du depot ajoute. Tout le reste est identique a la source (controle par diff -r).
+- Avertissements :
+  - Pour melanger code bloquant et async, le skill ne propose plus d'outil : utiliser ce que le projet a deja (AnyIO, `run_in_threadpool()` de Starlette, asyncio). Pour SQL, garder l'ORM du projet.
+  - Le skill vise les versions recentes de FastAPI (`max_body_size`, `app.frontend()`, `Depends(max_concurrency=...)`, `fastapi.sse`, OpenTelemetry natif) : verifier la version installee avant d'appliquer ces fonctions.
+  - Le depot fastapi/fastapi a 2 advisories publiees sur la bibliotheque elle-meme (non lues, sans lien avec le skill).
+- Poids : SKILL.md 12 775 caracteres apres retouche (au-dela du seuil d'avertissement de 8 000) ; references/ 15 940 caracteres (7 fichiers), charges a la demande.
