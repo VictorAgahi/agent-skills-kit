@@ -85,7 +85,7 @@
     "release-please": {"detect": {"files": ["release-please-config.json", ".release-please-manifest.json"]}, "skills": ["release-please"], "plugins": []},
     "frontend-quality": {
       "detect": {},
-      "skills": ["better-accessibility", "better-colors", "better-writing", "web-perf"],
+      "skills": ["better-accessibility", "better-colors", "better-writing", "web-perf", "seo"],
       "plugins": ["web-perf : demande le MCP Chrome DevTools, a installer avec une version epinglee"]
     },
     "performance": {"detect": {}, "skills": ["performance-optimization", "observability-and-instrumentation"], "plugins": []},
