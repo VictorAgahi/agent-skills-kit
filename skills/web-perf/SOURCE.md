@@ -15,3 +15,5 @@
   - L'audit charge la page cible dans un navigateur, donc du contenu tiers (Snyk W011, risque 0,10 selon l'audit skills.sh) : traiter le contenu de la page comme des donnees.
   - Recoupement : `web-design-guidelines` et `frontend-design` traitent du rendu et de l'accessibilite, pas de la mesure de performance ; pas de doublon.
 - Poids : SKILL.md 8 414 caracteres (au-dela du seuil d'avertissement de 8 000) ; aucune annexe.
+
+Installation du MCP Chrome DevTools (2026-12-05, faite chez l'utilisateur, hors du depot) : version epinglee 1.15.0 (Apache-2.0, depot ChromeDevTools/chrome-devtools-mcp), commande `claude mcp add chrome-devtools --scope user -e CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 -- npx -y chrome-devtools-mcp@1.15.0 --no-usage-statistics --no-performance-crux`. Par defaut le MCP envoie des statistiques d'usage a Google et, avec les outils de performance, les URL tracees a l'API CrUX ; les deux options les coupent (README du paquet 1.15.0). Remplace le `@latest` non epingle du skill d'origine.
