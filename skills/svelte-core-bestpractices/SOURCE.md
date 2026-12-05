@@ -10,3 +10,5 @@
   - Svelte 5 uniquement (runes). `await` dans les composants et `hydratable` exigent l'option `experimental.async` ; references/attach.md contient des phrases tronquees ("(demo:") heritees de la doc, sans effet.
   - Le depot propose aussi `svelte-code-writer`, qui pilote le MCP Svelte : non importe.
 - Poids : SKILL.md 7 628 caracteres ; references/ 30 593 caracteres (9 fichiers), charges a la demande.
+
+Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/snippet.md.

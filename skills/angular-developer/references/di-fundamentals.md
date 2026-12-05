@@ -86,11 +86,11 @@ import {HttpClient} from '@angular/common/http';
 // 1. In a Component (Field Initializer & Constructor)
 @Component(/* ... */)
 export class Example {
-  private service1 = inject(MyService); // ✅ Field initializer
+  private service1 = inject(MyService); // GOOD Field initializer
 
   private service2: MyService;
   constructor() {
-    this.service2 = inject(MyService); // ✅ Constructor body
+    this.service2 = inject(MyService); // GOOD Constructor body
   }
 }
 
@@ -99,18 +99,18 @@ export class Example {
   /*...*/
 })
 export class MyDirective {
-  private element = inject(ElementRef); // ✅ Field initializer
+  private element = inject(ElementRef); // GOOD Field initializer
 }
 
 // 3. In a Service
 @Service()
 export class MyService {
-  private http = inject(HttpClient); // ✅ Field initializer
+  private http = inject(HttpClient); // GOOD Field initializer
 }
 
 // 4. In a Route Guard (Functional)
 export const authGuard = () => {
-  const auth = inject(AuthService); // ✅ Route Guard
+  const auth = inject(AuthService); // GOOD Route Guard
   return auth.isAuthenticated();
 };
 ```

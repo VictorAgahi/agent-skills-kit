@@ -11,3 +11,5 @@
   - references/reactivity.md et references/sfc.md contiennent des symboles coche et croix (emoji) dans des commentaires de code, gardes tels quels.
   - reactivity.md impose `shallowRef()` plutot que `ref()` pour toute valeur primitive : regle d'auteur, plus stricte que la doc Vue.
 - Poids : SKILL.md 10 488 caracteres (au-dela du seuil d'avertissement de 8 000) ; references/ 108 591 caracteres (22 fichiers), charges a la demande, dont environ 34 000 lus a chaque tache par consigne du skill.
+
+Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/reactivity.md, references/sfc.md.

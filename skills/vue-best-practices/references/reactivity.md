@@ -65,9 +65,9 @@ const state = reactive({
   user: { name: 'Alice', age: 30 }
 })
 
-state.count++ // ✅ reactive
-state.user.age = 31 // ✅ reactive
-// ❌ avoid replacing the reactive object reference:
+state.count++ // GOOD reactive
+state.user.age = 31 // GOOD reactive
+// BAD avoid replacing the reactive object reference:
 // state = reactive({ count: 1 })
 ```
 
@@ -81,8 +81,8 @@ import { shallowRef } from 'vue'
 
 const user = shallowRef({ name: 'Alice', age: 30 })
 
-user.value.age = 31 // ❌ not reactive
-user.value = { name: 'Bob', age: 25 } // ✅ triggers update
+user.value.age = 31 // BAD not reactive
+user.value = { name: 'Bob', age: 25 } // GOOD triggers update
 ```
 
 Use `shallowReactive()` when you want **only top-level properties** reactive; nested objects remain raw, usually used for:
@@ -98,8 +98,8 @@ const state = shallowReactive({
   user: { name: 'Alice', age: 30 }
 })
 
-state.count++ // ✅ reactive
-state.user.age = 31 // ❌ not reactive
+state.count++ // GOOD reactive
+state.user.age = 31 // BAD not reactive
 ```
 
 ## Best practices for `reactive`
@@ -112,7 +112,7 @@ state.user.age = 31 // ❌ not reactive
 import { reactive } from 'vue'
 
 const state = reactive({ count: 0 })
-const { count } = state // ❌ disconnected from reactivity
+const { count } = state // BAD disconnected from reactivity
 ```
 
 ### Watch correctly for reactive
@@ -126,7 +126,7 @@ import { reactive, watch } from 'vue'
 
 const state = reactive({ count: 0 })
 
-// ❌ watch expects a getter, ref, reactive object, or array of these
+// BAD watch expects a getter, ref, reactive object, or array of these
 watch(state.count, () => { /* ... */ })
 ```
 
@@ -138,10 +138,10 @@ preserve reactivity with `toRefs()` and use a getter for `watch()`
 import { reactive, toRefs, watch } from 'vue'
 
 const state = reactive({ count: 0 })
-const { count } = toRefs(state) // ✅ count is a ref
+const { count } = toRefs(state) // GOOD count is a ref
 
-watch(count, () => { /* ... */ }) // ✅
-watch(() => state.count, () => { /* ... */ }) // ✅
+watch(count, () => { /* ... */ }) // GOOD
+watch(() => state.count, () => { /* ... */ }) // GOOD
 ```
 
 ## Best practices for `computed`
@@ -271,7 +271,7 @@ side effects inside computed
 const count = ref(0)
 
 const doubled = computed(() => {
-  // ❌ side effect
+  // BAD side effect
   if (count.value > 10) console.warn('Too big!')
   return count.value * 2
 })

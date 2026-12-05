@@ -99,7 +99,7 @@ Snippets can reference themselves and each other:
 ```svelte
 <!--- file: App.svelte --->
 {#snippet blastoff()}
-	<span>🚀</span>
+	<span>Go</span>
 {/snippet}
 
 {#snippet countdown(n)}

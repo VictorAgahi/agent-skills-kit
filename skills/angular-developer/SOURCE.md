@@ -17,3 +17,5 @@
   - Des symboles coche et croix (emoji) apparaissent dans des commentaires de code (di-fundamentals, injection-context, pipes, signals-overview), gardes tels quels.
   - Description de 468 caracteres (au-dela de la cible de 300, sous la limite de 1 024), gardee hors clause d'usage.
 - Poids : SKILL.md 12 124 caracteres (au-dela du seuil d'avertissement de 8 000) ; references/ 172 975 caracteres (44 fichiers), charges a la demande ; signal-forms.md seul pese 27 836 octets.
+
+Modification supplementaire (2026-12-05, regle zero emoji) : coche verte remplacee par GOOD, croix rouge par BAD, fusee par Go, coche simple par OK dans : references/di-fundamentals.md, references/injection-context.md, references/pipes.md, references/signals-overview.md.

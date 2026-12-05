@@ -101,7 +101,7 @@ import UserProfile from './UserProfile.vue'
 
 ```vue
 <style>
-/* ❌ leaks everywhere */
+/* BAD leaks everywhere */
 button { border-radius: 999px; }
 </style>
 ```
@@ -118,7 +118,7 @@ button { border-radius: 999px; }
 
 ```css
 /* src/assets/main.css */
-/* ✅ resets, tokens, typography, app-wide rules */
+/* GOOD resets, tokens, typography, app-wide rules */
 :root { --radius: 999px; }
 ```
 

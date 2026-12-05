@@ -14,16 +14,16 @@ An injection context is automatically available in:
 ```ts
 @Component({...})
 export class Example {
-  // ✅ Valid: Field initializer
+  // GOOD Valid: Field initializer
   private router = inject(Router);
 
   constructor() {
-    // ✅ Valid: Constructor
+    // GOOD Valid: Constructor
     const http = inject(HttpClient);
   }
 
   onClick() {
-    // ❌ Invalid: Not an injection context
+    // BAD Invalid: Not an injection context
     // const auth = inject(AuthService);
   }
 }
@@ -42,7 +42,7 @@ export class MyService {
 
   doSomethingDynamic() {
     runInInjectionContext(this.injector, () => {
-      // ✅ Now valid to use inject() here
+      // GOOD Now valid to use inject() here
       const router = inject(Router);
     });
   }

@@ -100,7 +100,7 @@ import {DecimalPipe} from '@angular/common';
 
 @Service()
 export class PriceService {
-  // ❌ DecimalPipe is not designed to be injected
+  // BAD DecimalPipe is not designed to be injected
   private pipe = inject(DecimalPipe);
 }
 ```
