@@ -14,6 +14,7 @@
   - references/insecure-workload-defaults.md, init container `fix-permissions` : commentaire WARNING ajoute, l'exemple viole PSS restricted (runAsUser 0, runAsNonRoot false, ajout de CHOWN ; restricted n'autorise que NET_BIND_SERVICE et impose runAsNonRoot aux init containers) ;
   - references/api-drift.md, ligne 58 : "spec.selector is now immutable" remplace par le changement documente de policy/v1 (un selecteur vide `{}` selectionne tous les pods du namespace ; en v1beta1 aucun) (page "Deprecated API Migration Guide") ;
   - references/validation-and-policy.md, exemple CI : commentaire "UNPINNED" ajoute au-dessus du telechargement de kubeconform ;
+  - 2026-12-05, verification des erreurs signalees (sources dans Avertissements) : deployment-patterns.md ligne 10 (limite CPU optionnelle) ; helm-patterns.md (securityContext deplace dans le conteneur, helpers `mychart.name` et `mychart.chart` ajoutes) ; api-drift.md ligne 144 ("renders empty") ; security-hardening.md (`=(initContainers)`, `failureAction` par regle, phrase slsa-verifier) ; validation-and-policy.md (`failureAction` par regle, lignes 128 et 238 alignees) ; multi-tenancy.md (exemple HNC en `spec.parent`, propagation par defaut) ; privilege-sprawl.md (lignes 21 et 55, commentaire sur `kubectl get apiserver`, `external-secrets.io/v1`) ; examples-good.md (`external-secrets.io/v1` x2) ; kustomize-patterns.md (`commonLabels` remplace par `labels` + `includeSelectors: true`) ; observability.md (commentaire chemin Docker, phrase init container) ; stateful-patterns.md ligne 58 (commentaire replicas) ;
   - non copies : README.md, PHILOSOPHY.md, CHANGELOG.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, docs/ (site), assets/logo.png (1,7 Mo), .claude-plugin/, .github/. Tout le reste est identique a la source.
 - Avertissements :
   - AVERTISSEMENT TELECHARGEMENT NON EPINGLE : references/validation-and-policy.md, ligne 215 environ, exemple CI `curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz` puis `sudo mv` : binaire "latest" sans somme de controle. Ne jamais le reprendre tel quel : epingler une version et verifier son sha256. Le meme fichier epingle deux actions par etiquette (`actions/checkout@v4`, `kyverno/action-install-cli@v0.2`) : epingler par SHA (voir gha-security-review).
@@ -21,23 +22,29 @@
   - references/observability.md ligne 283 environ : jeton Grafana passe en en-tete `curl` (visible dans argv), cle d'API Grafana depreciee.
   - references/fragile-rollouts.md ligne 282 environ : `kubectl rollout undo` range parmi les commandes de verification ; c'est une action, a ne lancer qu'avec accord.
   - references/security-hardening.md ligne 184 : `kubectl get secrets -A -o json | kubectl replace -f -` est la commande documentee pour rechiffrer les secrets ; signale par le lecteur, faux positif.
-  - Erreurs et contradictions signalees par le lecteur de recherche, NON VERIFIEES et non corrigees :
-    - references/deployment-patterns.md ligne 10 (limites CPU obligatoires) contredit resource-starvation.md ligne 53 et do-dont-patterns.md ligne 33 ;
-    - references/helm-patterns.md lignes 41-47 et 155 : champs propres au conteneur places dans le securityContext du pod ;
-    - references/helm-patterns.md lignes 98-106 : helpers `mychart.chart` et `mychart.name` non definis ;
-    - references/api-drift.md ligne 144 : une valeur Helm non definie donne un rendu vide, pas un echec ;
-    - references/security-hardening.md lignes 105-107 : le motif Kyverno a besoin de l'ancre `=(initContainers)` ;
-    - references/security-hardening.md ligne 125 : `slsa-verifier` verifie la provenance, il ne l'attache pas ;
-    - references/multi-tenancy.md lignes 207-218 : HNC utilise `spec.parent`, pas `children`, et ne propage par defaut que le RBAC ;
-    - references/privilege-sprawl.md lignes 21 et 55 : les valeurs `secretKeyRef` n'apparaissent pas dans `kubectl describe` ;
-    - references/privilege-sprawl.md ligne 268 : `kubectl get apiserver` n'existe que sur OpenShift ;
-    - references/privilege-sprawl.md ligne 272 et fragile-rollouts.md ligne 289 : precedence de `as` dans jq ;
-    - references/examples-good.md lignes 398 et 415, privilege-sprawl.md ligne 99 : `external-secrets.io/v1beta1` deprecie ;
-    - references/validation-and-policy.md ligne 80, examples-good.md, security-hardening.md ligne 93 : `validationFailureAction` au niveau spec deprecie depuis Kyverno 1.13 ;
-    - references/kustomize-patterns.md lignes 55 et 211 : `commonLabels` deprecie, alors que le fichier le deconseille ligne 234 ;
-    - references/observability.md lignes 168-188 : chemin `/var/lib/docker/containers` de l'epoque dockershim, image a etiquette flottante, ni securityContext ni type de hostPath ;
-    - references/observability.md ligne 199 : l'operateur OpenTelemetry injecte un init container, pas un sidecar ;
-    - references/stateful-patterns.md ligne 58 : `replicas: 3` d'une image postgres simple donne trois bases independantes, pas un cluster.
+  - Erreurs signalees par le lecteur de recherche, verifiees le 2026-12-05 (numeros de ligne d'avant correction) :
+    - Corriges (15) :
+      - references/deployment-patterns.md ligne 10 (limites CPU obligatoires) contredisait resource-starvation.md ligne 53 et do-dont-patterns.md ligne 33 ; la limite CPU est optionnelle : https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/ ("If you do not specify a CPU limit") ;
+      - references/helm-patterns.md lignes 41-47 et 155 : allowPrivilegeEscalation, readOnlyRootFilesystem, capabilities n'existent pas dans le securityContext du pod (verifie localement par `kubectl explain pod.spec.securityContext`, schema de l'API) ;
+      - references/helm-patterns.md lignes 98-106 : `mychart.chart` et `mychart.name` non definis (grep) ; definitions reprises de l'echafaudage `helm create` (Helm v4.3.1, rendu verifie avec `helm template`) ; pas de page web consultee ;
+      - references/api-drift.md ligne 144 : une valeur non definie donne un rendu vide, pas un echec (teste avec `helm template`, Helm v4.3.1) ; pas de page web consultee ;
+      - references/security-hardening.md lignes 105-107 : sans l'ancre `=(initContainers)`, le motif exige des initContainers ; ancre et exemple : https://kyverno.io/docs/policy-types/cluster-policy/validate/ ;
+      - references/security-hardening.md ligne 125 : slsa-verifier verifie seulement ("Verify provenance from SLSA compliant builders"), depot archive au profit de slsa-framework/verifier : https://github.com/slsa-framework/slsa-verifier ;
+      - references/multi-tenancy.md lignes 207-218 : parent declare par `.spec.parent` (pas de `spec.children`), seuls Roles et RoleBindings propages par defaut, depot archive le 2025-04-17 : https://github.com/kubernetes-retired/hierarchical-namespaces/blob/master/docs/user-guide/concepts.md ;
+      - references/privilege-sprawl.md lignes 21 et 55 : `kubectl describe` affiche `<set to the key 'k' in secret 's'>`, pas la valeur : https://github.com/kubernetes/kubectl/blob/master/pkg/describe/describe.go ;
+      - references/privilege-sprawl.md ligne 268 : aucune ressource `apiserver` dans `kubectl api-resources` d'un cluster standard (k3s, kubectl v1.34.1) ; commentaire ajoute ; verification locale seulement ;
+      - references/examples-good.md lignes 397 et 415, privilege-sprawl.md ligne 99 : v0.17.0 ne sert plus `v1beta1`, passer a `external-secrets.io/v1` : https://github.com/external-secrets/external-secrets/releases/tag/v0.17.0 ;
+      - references/validation-and-policy.md lignes 80 et 108, security-hardening.md ligne 93 : `spec.validationFailureAction` deprecie, remplace par `spec.rules[*].validate[*].failureAction` (la page ne donne pas la version 1.13) : https://kyverno.io/docs/policy-types/cluster-policy/validate/ ;
+      - references/kustomize-patterns.md lignes 55 et 211 : `commonLabels` deprecie depuis v5.0.0, remplace par `labels` (`includeSelectors: true` garde le comportement, teste avec `kubectl kustomize`) : https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/commonlabels/ ;
+      - references/observability.md lignes 174 et 188 : le kubelet ecrit les logs dans `/var/log/pods` ; `/var/lib/docker/containers` ne sert qu'avec Docker Engine : https://kubernetes.io/docs/concepts/cluster-administration/logging/ ;
+      - references/observability.md ligne 199 : l'operateur ajoute un init container (sidecar eBPF seulement pour Go) : https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/ ;
+      - references/stateful-patterns.md ligne 58 : la replication se configure (init containers, sidecar), le StatefulSet ne la fournit pas : https://kubernetes.io/docs/tasks/run-application/run-replicated-stateful-application/.
+    - Refutes (1, plus deux parties) :
+      - references/privilege-sprawl.md ligne 272 et fragile-rollouts.md ligne 289 : la precedence de `as` est reelle (`$pod` ne lie que `.metadata.name`) mais la concatenation donne la meme sortie `ns/nom ...` (teste avec jq local, pas de page web consultee) ; non modifie ;
+      - partie "examples-good.md" de l'item Kyverno : ce fichier ne contient pas `validationFailureAction` ;
+      - partie "OpenShift seulement" de l'item `kubectl get apiserver` : non verifiee, le commentaire ajoute dit seulement "propre a une distribution".
+    - Restent non verifies (aucune correction) :
+      - references/observability.md lignes 168-188 : etiquette `fluent/fluent-bit:3.0` flottante, ni securityContext ni type de hostPath : remarques de durcissement, pas des erreurs de la doc officielle ; non traitees.
   - Consequence : traiter les references comme un aide-memoire a recouper avec la doc officielle, pas comme une source sure ; le SKILL.md exige deja une validation (`kubectl diff`, `--dry-run=server`, kubeconform) et interdit l'apply direct en production sans diff relu et accord.
   - Pas de doublon dans la bibliotheque (aucun autre skill Kubernetes).
-- Poids : SKILL.md 4 759 caracteres ; references/ environ 202 000 caracteres chargees a la demande, une ou deux a la fois selon le SKILL.md.
+- Poids : SKILL.md 4 759 caracteres ; references/ environ 204 000 caracteres chargees a la demande, une ou deux a la fois selon le SKILL.md.

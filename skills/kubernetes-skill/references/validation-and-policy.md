@@ -77,7 +77,6 @@ metadata:
     policies.kyverno.io/title: Require Resource Limits
     policies.kyverno.io/severity: medium
 spec:
-  validationFailureAction: Enforce
   background: true
   rules:
     - name: check-limits
@@ -87,6 +86,7 @@ spec:
               kinds:
                 - Pod
       validate:
+        failureAction: Enforce
         message: "All containers must have memory and cpu limits."
         pattern:
           spec:
@@ -105,7 +105,6 @@ kind: ClusterPolicy
 metadata:
   name: require-labels
 spec:
-  validationFailureAction: Enforce
   rules:
     - name: check-labels
       match:
@@ -116,6 +115,7 @@ spec:
                 - StatefulSet
                 - DaemonSet
       validate:
+        failureAction: Enforce
         message: "Must include app.kubernetes.io/name and app.kubernetes.io/version labels."
         pattern:
           metadata:
@@ -125,7 +125,7 @@ spec:
 ```
 
 - `ClusterPolicy` applies cluster-wide; `Policy` is namespace-scoped.
-- `validationFailureAction: Enforce` blocks non-compliant resources; `Audit` only logs.
+- `failureAction: Enforce` (per rule; spec-level `validationFailureAction` is deprecated) blocks non-compliant resources; `Audit` only logs.
 - Kyverno supports validate, mutate, generate, and verifyImages rule types.
 
 ## OPA Gatekeeper
@@ -235,7 +235,7 @@ jobs:
 
 1. **Used `--dry-run` without `=client` or `=server`** -- bare `--dry-run` is deprecated and defaults to client; always be explicit.
 2. **Forgot CRD schemas in kubeconform** -- custom resources pass validation silently with no schema, hiding errors.
-3. **Kyverno `validationFailureAction: Audit` in production** -- logs violations but does not block them; use `Enforce`.
+3. **Kyverno `failureAction: Audit` in production** -- logs violations but does not block them; use `Enforce`.
 4. **Gatekeeper ConstraintTemplate missing `initContainers` check** -- privileged init containers bypass the policy.
 5. **Policy match on `Pod` only** -- misses workloads created by Deployments; match the controller kind or use Kyverno auto-gen.
 6. **kubeconform without `-strict`** -- unknown/misspelled fields pass validation silently.

@@ -141,7 +141,7 @@ kubectl apply -f manifest.yaml --dry-run=client
 
 ## Helm-specific drift errors
 
-- **Broken Go templates**: `{{ .Values.replicas }}` fails if `replicas` is not defined in `values.yaml`. Always use `{{ .Values.replicas | default 3 }}` or check with `{{ if .Values.replicas }}`.
+- **Broken Go templates**: `{{ .Values.replicas }}` renders empty (no error) if `replicas` is not defined in `values.yaml`. Always use `{{ .Values.replicas | default 3 }}` or check with `{{ if .Values.replicas }}`.
 - **API version in templates**: Use `Capabilities.APIVersions` to branch on cluster version:
 
 ```yaml

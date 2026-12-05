@@ -7,7 +7,7 @@ Any workload that is stateless: web apps, REST/gRPC APIs, microservices, fronten
 
 ## Minimum Production Checklist
 1. `replicas` >= 2 -- never ship a single replica to production.
-2. `resources.requests` AND `resources.limits` on every container (cpu + memory).
+2. `resources.requests` (cpu + memory) and `resources.limits.memory` on every container; CPU limit optional (see resource-starvation.md).
 3. Pod-level `securityContext` satisfying PSS **restricted** profile.
 4. `readinessProbe` (gates traffic) and `livenessProbe` (restarts stuck pods) on separate endpoints.
 5. `topologySpreadConstraints` or pod anti-affinity across failure domains.

@@ -203,19 +203,17 @@ labels:
 For organizations with team-of-teams structures, the Hierarchical Namespace Controller propagates policies from parent to child namespaces:
 
 ```yaml
-# Parent namespace defines shared policies
+# Each child namespace declares its parent (repeat for tenant-beta)
 apiVersion: hnc.x-k8s.io/v1alpha2
 kind: HierarchyConfiguration
 metadata:
   name: hierarchy
-  namespace: platform-team
+  namespace: tenant-alpha
 spec:
-  children:
-    - tenant-alpha
-    - tenant-beta
+  parent: platform-team
 ```
 
-NetworkPolicies, ResourceQuotas, and RBAC Roles in the parent namespace are inherited by children. This avoids duplicating boilerplate across dozens of tenant namespaces.
+By default only RBAC Roles and RoleBindings in the parent namespace are inherited by children; other kinds (NetworkPolicies, ResourceQuotas) must be configured for propagation. HNC repository archived in April 2025. This avoids duplicating boilerplate across dozens of tenant namespaces.
 
 ---
 

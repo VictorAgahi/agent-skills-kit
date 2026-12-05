@@ -170,6 +170,7 @@ spec:
             - name: varlog
               mountPath: /var/log
               readOnly: true
+            # Docker Engine path only; kubelet writes logs under /var/log/pods (already in /var/log)
             - name: containers
               mountPath: /var/lib/docker/containers
               readOnly: true
@@ -196,7 +197,7 @@ Node-level collection (DaemonSet) is preferred over sidecar collection for most 
 
 ### Auto-instrumentation with the OTel Operator
 
-The OpenTelemetry Operator can inject instrumentation sidecars via annotation:
+The OpenTelemetry Operator can inject auto-instrumentation via annotation (an init container; Go uses an eBPF sidecar):
 
 ```yaml
 metadata:

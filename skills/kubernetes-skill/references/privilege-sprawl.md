@@ -18,7 +18,7 @@ Consult this reference whenever the task involves:
 | Rules containing `verbs: ["*"]` or `resources: ["*"]` | Unrestricted access far beyond what the workload needs |
 | Pods running with the `default` ServiceAccount | Every pod in the namespace shares the same identity |
 | `automountServiceAccountToken: true` (the default) on pods that never call the API | Leaked token exposes unnecessary attack surface |
-| Secrets injected as environment variables | Visible in `kubectl describe pod`, process listings, crash dumps |
+| Secrets injected as environment variables | Visible in process environment and crash dumps (`kubectl describe pod` shows only the Secret name and key) |
 | Team assumes base64-encoded Secrets are encrypted | Secrets stored in plaintext in etcd unless encryption-at-rest is configured |
 
 ## Root causes
@@ -52,7 +52,7 @@ Consult this reference whenever the task involves:
 - Enable etcd encryption at rest via `EncryptionConfiguration` as a baseline.
 - Prefer external secret management: `external-secrets-operator` syncing from AWS Secrets Manager, GCP Secret Manager, or HashiCorp Vault.
 - `sealed-secrets` is an alternative: encrypt secrets client-side so they are safe to commit to git.
-- Mount secrets as files (`volumeMounts`), not environment variables. File-mounted secrets can be rotated without pod restart and are not exposed in `kubectl describe`.
+- Mount secrets as files (`volumeMounts`), not environment variables. File-mounted secrets can be rotated without pod restart.
 
 ## Patterns and examples
 
@@ -96,7 +96,7 @@ subjects:
     name: order-processor
     namespace: orders
 ---
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: order-db-creds
@@ -265,6 +265,7 @@ kubectl get pods -A -o json | \
   jq -r '.items[] | select(.spec.serviceAccountName == "default" or .spec.serviceAccountName == null) | .metadata.namespace + "/" + .metadata.name'
 
 # Check if etcd encryption at rest is enabled (control plane access required)
+# Not a vanilla Kubernetes resource (absent from kubectl api-resources): distribution-specific
 kubectl get apiserver -o=jsonpath='{.items[0].spec.encryption}'
 
 # Audit secrets exposed as environment variables

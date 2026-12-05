@@ -55,7 +55,7 @@ metadata:
   labels: { app.kubernetes.io/name: postgres, app.kubernetes.io/component: database }
 spec:
   serviceName: postgres-headless
-  replicas: 3
+  replicas: 3  # three independent databases: the stock image does not replicate; use an operator or configure replication
   podManagementPolicy: OrderedReady
   updateStrategy: { type: RollingUpdate, rollingUpdate: { partition: 0 } }
   selector:

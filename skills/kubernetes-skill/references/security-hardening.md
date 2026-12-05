@@ -90,7 +90,6 @@ kind: ClusterPolicy
 metadata:
   name: restrict-image-registries
 spec:
-  validationFailureAction: Enforce
   rules:
     - name: validate-registries
       match:
@@ -98,12 +97,13 @@ spec:
           - resources:
               kinds: ["Pod"]
       validate:
+        failureAction: Enforce
         message: "Images must come from registry.example.com."
         pattern:
           spec:
             containers:
               - image: "registry.example.com/*"
-            initContainers:
+            =(initContainers):
               - image: "registry.example.com/*"
 ```
 
@@ -122,7 +122,7 @@ spec:
 
 - Generate SBOMs with `syft` or `trivy sbom` at build time.
 - Sign images with `cosign sign` and verify in admission with `cosign verify`.
-- Attach SLSA provenance using `slsa-verifier` to prove build origin.
+- Verify SLSA provenance with `slsa-verifier` to prove build origin (it verifies, it does not attach; archived, successor: github.com/slsa-framework/verifier).
 
 ---
 

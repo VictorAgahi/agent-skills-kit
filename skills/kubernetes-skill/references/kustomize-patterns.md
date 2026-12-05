@@ -52,9 +52,11 @@ namePrefix: prod-
 nameSuffix: -v2
 
 # Add labels to all resources and their selectors
-commonLabels:
-  app.kubernetes.io/part-of: my-platform
-  environment: production
+labels:  # commonLabels is deprecated since kustomize v5.0.0
+  - pairs:
+      app.kubernetes.io/part-of: my-platform
+      environment: production
+    includeSelectors: true
 
 # Add annotations to all resources
 commonAnnotations:
@@ -208,8 +210,10 @@ resources:
 
 namespace: production
 
-commonLabels:
-  environment: production
+labels:
+  - pairs:
+      environment: production
+    includeSelectors: true
 
 patches:
   - path: resource-patch.yaml

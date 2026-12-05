@@ -394,7 +394,7 @@ Key points: PSA labels enforce the restricted profile at the namespace level. Re
 ## 8. ExternalSecret for Vault Integration
 
 ```yaml
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: SecretStore
 metadata:
   name: vault-backend
@@ -412,7 +412,7 @@ spec:
           serviceAccountRef:
             name: my-app
 ---
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: app-secrets
