@@ -1,6 +1,6 @@
 # Hooks de contexte et de tokens
 
-Sept petits scripts (bibliotheque standard, sans reseau, sans appel a un modele). Source : `docs/passation-2026-12-05.md` et le rapport sur les hooks (arXiv cites dedans). Rien ici ne s'installe tout seul.
+Sept petits scripts (bibliotheque standard, sans reseau, sans appel a un modele). Source : un rapport de recherche sur les hooks (non versionne ; arXiv cites dedans). Rien ici ne s'installe tout seul.
 
 ## Ce que la preuve soutient, et ce qu'elle ne soutient pas
 

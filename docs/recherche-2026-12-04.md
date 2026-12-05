@@ -190,7 +190,7 @@ Le template `skills/templates/okf-bundle` reproduit les ecarts 1, 4 et 5 : le co
 |---|---|---|---|
 | writing-for-agents | 10 886 | Rediger des documents pour agents : skills, AGENTS.md, CLAUDE.md | Importer apres lecture complete (aide directe pour alleger AGENTS.md) |
 | grilling, grill-me | 2 077 ; 157 | Interview insistante pour durcir un plan ; `grill-me` est un pointeur de 157 octets | Importer apres lecture (fermeture : grill-me depend de grilling) |
-| handoff | 940 | Compacter la conversation en document de passation | Importer apres lecture (recoupe `docs/passation-*`) |
+| handoff | 940 | Compacter la conversation en document de passation | Importer apres lecture (recoupe un document de passation) |
 | diagnosing-bugs | 8 664 | Boucle de diagnostic pour bugs durs et regressions de performance | Importer apres lecture |
 | tdd | 3 629 | Test d'abord, red-green-refactor | Importer apres lecture |
 | codebase-design | 6 446 | Vocabulaire de modules profonds (interfaces, coutures) | Tester (architecture) |
