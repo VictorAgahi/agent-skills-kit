@@ -3,7 +3,7 @@ type: playbook
 title: <Titre de la tache>
 description: <Une phrase : quoi, pour qui, dans quel etat on termine>
 tags: []
-timestamp: <AAAA-MM-JJTHH:MM:SSZ>
+generated: { by: "human:<id>", at: "<AAAA-MM-JJTHH:MM:SSZ>" }
 ---
 
 ## Entrees
