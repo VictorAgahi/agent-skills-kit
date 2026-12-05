@@ -70,9 +70,9 @@ python3 ~/Developer/skills/skills.py update                      # refresh unmod
 
 ## What the measurements say
 
-First measurement (`docs/measurement-2026-12-05.md`, reproducible with `python3 measure.py`; run on the French descriptions, before the translation of the repository):
+First measurement (`docs/measurement-2026-12-05.md`, reproducible with `python3 measure.py`, rerun after the translation to English):
 
-- At 51 skills with distinct descriptions, choosing the right skill is no worse than with the `detect` list (31/32 in both cases, 16 tasks, one model: local measurement, small).
+- At 51 skills with distinct descriptions, choosing the right skill is no worse than with the `detect` list (31/32 in both cases with the French descriptions, 32/32 in both after the translation to English; 16 tasks, one model: local measurement, small).
 - Removing the catalogue from the session cuts input cost by only about 1.4 %: cost comes from context length and the number of requests. `detect` is justified by readability and risk, not by token savings.
 
 Rules for any figure quoted here: a savings percentage states its baseline, the pricing (with or without cache) and whether success is constant; a comparison records the number of turns and the tokens read from cache. Before/after protocol: `docs/research-2026-12-04.md`, section 5. Apply it first to RTK: its "60 to 90 %" fewer tokens is the tool author's estimate, without a third-party benchmark, and is not quoted as a gain until measured under these rules.

@@ -41,3 +41,14 @@ This session, at measurement time: 177 requests, 175,564 output tokens, 98.5% of
 - Ambiguous tasks or tasks with neighbouring skills (rare among the 16).
 - Other models, lists of more than 51 skills.
 - The effect of each hook.
+
+## 4. Rerun after translating the repository to English (2026-12-05)
+
+Same protocol (`measure.py prompts` then `score`, 16 tasks, one model: Sonnet, two passes per condition, each pass a fresh agent that only read its 16 prompt files), with the English descriptions and task texts.
+
+| Condition | Pass 1 | Pass 2 |
+|---|---|---|
+| Catalogue (51 skills) | 16/16, 1 extra skill | 16/16, 0 extra |
+| `detect` (5 to 12 skills) | 16/16, 1 extra | 16/16, 1 extra |
+
+32/32 in both conditions (31/32 before). The only previous miss, t16 (remember a fact, expected `learn`), now passes: the `learn` description covers "asked to remember a fact" since commit 0a54014. The extra skill is always `better-colors` next to `better-accessibility` on t10 (contrast audit), a defensible pick. Same limits as section 2: easy tasks written with the vocabulary of the descriptions, 16 tasks, one model (local measurement, small); translation did not degrade selection on this set, and nothing more is shown.
