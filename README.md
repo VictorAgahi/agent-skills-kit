@@ -33,5 +33,6 @@ Skills ecrits ici : `learn`, `playbook`, `okf-bundle`, `secrets-hygiene`, `conve
 Skills importes (copie epinglee, licence et source dans `SOURCE.md` de chacun) :
 - Matt Pocock, MIT, commit `58af1d7` : `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`.
 - Cloudflare, Apache-2.0, commit `47dfc2c` : `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`.
+- RinDig (Jake Van Clief), MIT, commit `8bc2f56` : `icm-architect` (methode ICM : dossiers comme architecture d'agent ; lourd, ~3k tokens a l'entree et ~7k avec ses references, a n'utiliser que pour structurer un gros dossier ; le `playbook` en reprend le contrat d'etape).
 
 Modeles dans `templates/`. Rapport de recherche (outils, formats, reduction de tokens) : `docs/recherche-2026-12-04.md`.
