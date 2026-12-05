@@ -1,4 +1,5 @@
 import contextlib
+import datetime
 import hashlib
 import io
 import json
@@ -124,6 +125,27 @@ out = io.StringIO()
 with contextlib.redirect_stdout(out):
     assert skills.main(["hooks", "--print", "--stack", "--to", "/abs/h"]) == 0
 assert "/abs/h/loop_guard.py" in out.getvalue() and "{HOOKS_DIR}" not in out.getvalue()
+
+# Catalogue de plugins : une fiche par plugin, champs exiges, SHA epingle, date de verification ; rien ne s'installe.
+P = ROOT / "plugins"
+CASES = {"front", "back", "infra", "securite", "memoire-contexte", "couts", "qualite", "workflow", "a-eviter"}
+FIELDS = ("nom", "depot", "licence", "commit", "installe", "risques", "verifie", "preuve", "verdict", "pourquoi")
+PREUVES = {"pairs", "atelier", "preprint", "annonce d'editeur", "mesure locale", "non verifie"}
+fiches = sorted(P.glob("*/*.md"))
+assert fiches and (P / "README.md").exists(), "plugins/ : README.md et au moins une fiche"
+for f in fiches:
+    rel, fm = f.relative_to(ROOT).as_posix(), evolve.frontmatter(f)
+    assert f.parent.name in CASES, f"{rel}: dossier hors cas d'usage {sorted(CASES)}"
+    v = {k: evolve.field(fm, k) for k in FIELDS}
+    assert all(v.values()), f"{rel}: champs manquants {[k for k in FIELDS if not v[k]]}"
+    assert re.fullmatch(r"[0-9a-f]{40}", v["commit"]), f"{rel}: commit sans SHA de 40 caracteres hexadecimaux"
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", v["verifie"]) and v["verifie"] <= datetime.date.today().isoformat(), f"{rel}: date de verification invalide"
+    assert v["preuve"] in PREUVES, f"{rel}: preuve hors {sorted(PREUVES)}"
+    assert v["verdict"] in {"recommande", "optionnel", "a eviter"}, f"{rel}: verdict inconnu"
+    assert (v["verdict"] == "a eviter") == (f.parent.name == "a-eviter"), f"{rel}: verdict et dossier incoherents"
+    assert not evolve.suspect(f.read_text()), f"{rel}: motif suspect"
+    assert f"({f.parent.name}/{f.name})" in (P / "README.md").read_text(), f"{rel}: absente de l'index de plugins/README.md"
+assert not re.search(r"plugin\s+install|/plugin\b|marketplace\s+add", (ROOT / "skills.py").read_text()), "skills.py ne doit jamais installer un plugin"
 
 
 # evolve.py sur une copie du modele de bundle.

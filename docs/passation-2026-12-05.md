@@ -8,7 +8,7 @@ Ce document permet de reprendre sans relire la session. Rien de ce qui suit n'es
 - Non commite, en deux blocs :
   1. **Garde-fous** (fichiers modifies) : `README.md`, `skills.py`, `skills/learn/SKILL.md`, `skills/learn/scripts/evolve.py`, `skills/cloudflare-one/{SKILL.md,SOURCE.md}`, `skills/writing-for-agents/SOURCE.md`, `templates/playbook.md`, `test_skills.py`.
   2. **Nouveautes** (non suivies) : `setups.json`, `skills/stack-setup/` et 10 imports : `codebase-design`, `research`, `pr`, `frontend-design`, `web-design-guidelines`, `docker-build-strategies`, `docker-compose-patterns`, `supabase-postgres-best-practices`, `gha-security-review`, `terraform-style-guide`.
-- Le classifieur de permissions a refuse un `git commit` + `git push` lance par l'agent. A faire par Victor, ou a re-autoriser explicitement. Plan de commits suggere : (a) garde-fous, (b) imports, (c) stack-setup (setups.json, `skills.py detect/setup`, skill `stack-setup`, tests). `README.md`, `skills.py` et `test_skills.py` melangent plusieurs blocs : committer en un seul si la separation est trop couteuse.
+- Le classifieur de permissions a refuse un `git commit` + `git push` lance par l'agent. A faire par l'auteur, ou a re-autoriser explicitement. Plan de commits suggere : (a) garde-fous, (b) imports, (c) stack-setup (setups.json, `skills.py detect/setup`, skill `stack-setup`, tests). `README.md`, `skills.py` et `test_skills.py` melangent plusieurs blocs : committer en un seul si la separation est trop couteuse.
 - Dossier parasite a supprimer : `.playwright-mcp/` a la racine (artefact de navigateur d'un agent, 2 fichiers).
 - Verifie : `python3 test_skills.py` affiche `ok` (24+ skills routables, avertissements de taille sur 8 imports lourds, attendus).
 
@@ -47,13 +47,13 @@ Ce document permet de reprendre sans relire la session. Rien de ce qui suit n'es
 
 ## 5. Ou sont les rapports
 
-Dans le scratchpad de session (peut etre vide par un redemarrage) : `/private/tmp/claude-501/s/609450994202/scratchpad/reports/`
+Dans le scratchpad de session (peut etre vide par un redemarrage) : `<scratchpad de session>/reports/`
 - `Optimiser agents mémoire et contexte.md` (rapport principal, 6 000 mots)
 - `Skills et plugins par cas d'usage.md`
 - `Hooks contexte et tokens.md`
 - `rapport-agents-contexte.html` (version lisible du rapport principal)
 
-Notes de recherche et verifications : `/private/tmp/claude-501/s/609450994202/scratchpad/research_notes/Optimiser agents mémoire et contexte/`. A copier dans `docs/` avant un redemarrage si on veut les garder.
+Notes de recherche et verifications : `<scratchpad de session>/research_notes/Optimiser agents mémoire et contexte/`. A copier dans `docs/` avant un redemarrage si on veut les garder.
 
 ## 6. Limites connues
 
