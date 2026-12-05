@@ -189,6 +189,7 @@ def main(argv=None):
         return hooks_cmd(a.to, not a.only_print, a.stack)
     lib = library()
     if a.cmd == "list":
+        print(f"{len(lib)} skills : catalogue, pas une liste a installer. Pour un projet, lancer `skills.py detect`.")
         for n, m in lib.items():
             if not a.tag or a.tag in m["tags"]:
                 print(f"{n:18} [{', '.join(m['tags'])}] {m['description'][:90]}")
@@ -223,7 +224,12 @@ def main(argv=None):
                 lock[n] = h
         save_lock(dest, lock)
         # c'est le total charge qui compte pour le routage, pas ce qu'on vient d'ajouter
-        print(f"{sum((d / 'SKILL.md').exists() for d in dest.iterdir())} skills dans {dest} (hors skills globaux et plugins)")
+        total = sum((d / 'SKILL.md').exists() for d in dest.iterdir())
+        print(f"{total} skills dans {dest} (hors skills globaux et plugins)")
+        if total > MAX_SKILLS:
+            print(f"avertissement: plus de {MAX_SKILLS} skills dans ce projet : le choix du modele se degrade, retirer ceux qui ne servent pas la tache")
+        if a.tag:
+            print("avertissement: --tag installe tous les skills du tag, meme hors pile ; preferer `skills.py detect` puis `setup`")
         return 0
     for n, h in lock.items():  # update
         if n not in lib:

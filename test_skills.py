@@ -41,6 +41,14 @@ assert skills.main(["add", "--tag", "security", "--to", str(d)]) == 0 and (d / "
 skills.main(["update", "--to", str(d)])
 assert (d / "adr" / "SKILL.md").read_text() == "modifie"  # modification locale preservee
 assert skills.main(["add", "conventions", "--link", "--to", str(d)]) == 0 and (d / "conventions").is_symlink()
+big, out = Path(tempfile.mkdtemp()) / "skills", io.StringIO()
+with contextlib.redirect_stdout(out):
+    assert skills.main(["add", "--tag", "general", "--to", str(big)]) == 0
+assert f"plus de {skills.MAX_SKILLS} skills" in out.getvalue() and "--tag installe tous" in out.getvalue()  # trop de skills : avertissement
+with contextlib.redirect_stdout(out := io.StringIO()):
+    skills.main(["list"])
+assert "catalogue, pas une liste a installer" in out.getvalue()
+assert "detect" in (ROOT / "AGENTS.md").read_text() and len((ROOT / "AGENTS.md").read_text()) < 2500  # court : un long fichier de contexte coute sans gain
 
 # Selection par pile : setups.json, detect (lecture seule), setup (n'installe que la proposition).
 conf = json.loads((ROOT / "setups.json").read_text())

@@ -18,6 +18,8 @@ Copie par defaut dans `<projet>/.claude/skills/`, suivi dans `.skills-lock.json`
 
 ## Choisir par pile : detect et setup
 
+`AGENTS.md` (court, ecrit a la main) donne a un agent la regle : ne jamais installer la bibliotheque entiere, passer par `detect`. `skills.py list` rappelle que c'est un catalogue, et `add` avertit au-dela de 12 skills dans la cible ou avec `--tag`.
+
 Regle de conception : peu de skills, bien cibles. La diversite vit dans la bibliotheque ; un projet ne recoit que le socle et ce que sa pile justifie. Repere : 12 skills routables au plus par projet (convention, pas un optimum mesure ; `detect` avertit au-dela).
 
 ```bash
@@ -93,7 +95,7 @@ Imports du 2026-12-05 (chacun lu en entier ; modifications, avertissements et po
 - GitHub (`github/awesome-copilot`), MIT, commit `43a1165` : `github-actions-efficiency`. bmad-labs (`bmad-labs/skills`), MIT, commit `16381ec` : `release-please` (actions epinglees par SHA). Grafana (`grafana/skills`), Apache-2.0, commit `8fb72a5` : `prometheus`. LukasNiessen (`LukasNiessen/kubernetes-skill`), MIT, commit `34f93c1` : `kubernetes-skill` (7 erreurs corrigees, 16 points non verifies listes : un aide-memoire a recouper avec la doc officielle).
 - Chris Banes (`chrisbanes/skills`), Apache-2.0, commit `179a4a5` : `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow`. Paul Hudson (`twostraws/SwiftUI-Agent-Skill`), MIT, commit `f2920b6` : `swiftui-pro` (API iOS 27 non verifiees). dbt Labs (`dbt-labs/dbt-agent-skills`), Apache-2.0, commit `b8facde` : `using-dbt-for-analytics-engineering`.
 - FastAPI (`fastapi/fastapi`), MIT, commit `0124309` : `fastapi` (sans la promotion de FastAPI Cloud ni les preferences Asyncer et SQLModel). Svelte (`sveltejs/ai-tools`), MIT, commit `5c3ad9b` : `svelte-core-bestpractices`. Angular (`angular/angular`), MIT, commit `6d706a2` : `angular-developer` (172 Ko de references ; `signal-forms.md` contredit le `SKILL.md`). Vercel (`vercel/next.js`), MIT, commit `51b0760` : `next-performance`. Vue (`vuejs-ai/skills`), MIT, commit `198f0cd` : `vue-best-practices` (impose la lecture de 4 references avant toute tache Vue).
-- Des fichiers de reference copies contiennent des emoji ou des symboles coche et croix (Vue, Angular) : gardes pour rester identiques a la source, a retirer si la regle zero emoji prime.
+- Les emoji et symboles coche/croix des references de Vue, Angular, Svelte et `web-design-guidelines` sont remplaces par des mots (GOOD, BAD, OK), chaque fois note dans le `SOURCE.md` du skill ; les fleches typographiques restent.
 
 Le catalogue compte plus de 50 skills routables : c'est voulu, la bibliotheque est generique et `detect` ne propose a un projet que ceux de sa pile. Ce qui n'a pas de detection (`frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `architecture`, `cloudflare-zero-trust`) se demande par `--with`.
 
