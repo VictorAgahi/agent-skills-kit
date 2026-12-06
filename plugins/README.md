@@ -44,7 +44,7 @@ The `evidence` field applies to what the verdict rests on: for `recommended` and
 | front | [chrome-devtools-mcp](front/chrome-devtools-mcp.md) | recommended | The only tool that gives performance traces, Lighthouse, heap snapshots and network from a real Chrome, safe once installed as a pinned manual MCP config with telemetry, CrUX and update checks turned off. |
 | front | [expo](front/expo.md) | optional | Official, no hook, useful for a React Native or Expo project only, provided you install only the useful skills rather than all 23. |
 | front | [playwright-mcp](front/playwright-mcp.md) | optional | Useful for driving a browser in end-to-end tests, but largely overlaps Chrome DevTools MCP and installs everywhere as unpinned @latest. |
-| back | [github-mcp](back/github-mcp.md) | optional | Useful for issues, PRs and reviews without a CLI, but gh, already present, does the same without loading dozens of tools; plug it in read-only if needed. |
+| back | [github-mcp](back/github-mcp.md) | optional | Useful for issues, PRs and reviews without a CLI, but gh, already present, did the same 4 read-only tasks correctly with 1.7 to 3.4 times less input (local measurement 2026-12-06); plug it in read-only if needed. |
 | back | [sentry](back/sentry.md) | optional | Relevant only for a project that uses Sentry; no hook, but a large MCP and 8 skills to add to the budget of 12. |
 | infra | [awslabs-agent-plugins](infra/awslabs-agent-plugins.md) | optional | AWS content from the vendor with light local validation hooks, but unpinned MCP servers and cloud write permissions: only for an AWS project, with a read-only profile. |
 | infra | [cloudflare](infra/cloudflare.md) | optional | Good vendor content with no hook, but the plugin pushes 24 skills including cloudflare-one, already in the library; keep importing skill by skill and plug the MCP in separately if needed. |
@@ -79,6 +79,7 @@ The `evidence` field applies to what the verdict rests on: for `recommended` and
 | avoid | [context-mode](avoid/context-mode.md) | avoid | intercepts Bash in PreToolUse (deny and redirect) next to RTK and runs a hook on every tool and every prompt, under the non-free Elastic 2.0 license. |
 | avoid | [figma-plugin](avoid/figma-plugin.md) | avoid | No license and a duplicate: the official Figma MCP server plugs in on its own (or as a claude.ai connector), the plugin only adds 18 heavy skills. |
 | avoid | [frontend-design](avoid/frontend-design.md) | avoid | Near-duplicate of the frontend-design skill already in the library (9363 versus 9399 characters, different files but same topic): installing it as well degrades routing. |
+| avoid | [mcpfs](avoid/mcpfs.md) | avoid | Not now rather than not ever: the vendor itself calls it a demo, it runs only on Linux, and the gain it would bring (tools read on demand, outputs filtered by Unix pipes) is partly covered by Claude Code's deferred MCP tools and by plain CLIs (see docs/measurement-2026-12-06.md). |
 | avoid | [ponytail](avoid/ponytail.md) | avoid | injects about 3 300 characters of rules into every subagent (SubagentStart without matcher) and at session start, with no measurement showing a gain at that cost. |
 | avoid | [security-guidance](avoid/security-guidance.md) | avoid | Judgment confirmed by reading the hook: a network LLM call on every turn that modifies code, an unpinned install outside the project at startup, and overlap with /security-review. |
 | avoid | [semgrep-guardian](avoid/semgrep-guardian.md) | avoid | Closed binary hooked on every Write/Edit/Bash and every Stop, which sends code to a remote service with telemetry on by default; a second, non-auditable PreToolUse Bash hook next to RTK. |
@@ -95,6 +96,7 @@ The `evidence` field applies to what the verdict rests on: for `recommended` and
 | Risk surface | hooks (they run with all the user's permissions), `.mcp.json`, network, telemetry, writes outside the project, `npx`/`uvx` without a version | a call to an LLM or to the network on every turn; a second Bash rewriter when another one (RTK) already occupies `PreToolUse` Bash |
 | License | LICENSE file, type | no license |
 | Maintenance | latest commit, repo archived or not | archived repo |
+| CLI alternative | for an MCP server: size of its tool definitions (`measure.py mcp-footprint`) and whether a CLI already on the machine does the same job (`gh`, `aws`, `kubectl`) | none on its own; the entry records the overlap (local measurement 2026-12-06, one server, four tasks: `gh`, which the model knows without reading its help, processed 1.7 to 3.4 times less input than the GitHub MCP, deferred loading included, `docs/measurement-2026-12-06.md`) |
 | Overlap | duplicate of a library skill, a built-in command (`/code-review`, `/simplify`, `/security-review`) or another plugin | duplicate with no added value |
 
 Verdicts:
@@ -111,6 +113,12 @@ The cost of a session comes mostly from reread context and the number of request
 3. **Record permissions and network**: event of each hook and command run, injected text (count the characters), network calls and destinations, calls to a model, telemetry and how to turn it off, files written outside the project, unpinned versions (`npx pkg@latest`, `uvx` without `==`), scope of the tokens an MCP asks for (read-only if possible).
 4. **Check for conflicts**: a hook on the same event and the same tool as an existing hook (RTK on `PreToolUse` Bash), a duplicate of a built-in command or of an already installed skill.
 5. **Install by hand, then measure** with the hook log (`hooks/`, log in `~/.claude/metrics/`): a few comparable sessions with and without the plugin, same tasks, recording the number of requests and the tokens read from cache, not only raw tokens. With no measured gain and no obvious benefit, uninstall.
+   For a quick, comparable A/B on fixed tasks, run them headless instead (template: `measure.py cli-vs-mcp`, results in `docs/measurement-2026-12-06.md`):
+   - `claude -p ... --output-format stream-json --verbose` in an empty folder, one named model, tasks with stable answers fixed before running, at least 3 runs per condition;
+   - `--setting-sources project` to leave the user's hooks and plugins out (a hook that rewrites tool output biases one side), `--strict-mcp-config` with an explicit `--mcp-config`;
+   - force each condition's path with `--tools` and `--allowedTools`, then check in every transcript that the run used only its condition's tools;
+   - one baseline run with no tool and no server, to read each condition's fixed cost as a difference;
+   - report requests and total input tokens first: the dollar cost depends on what earlier runs left in the prompt cache, so show it per run and as indicative only.
 6. **Write the entry**, verdict included, and run `python3 test_skills.py`. On each plugin update, redo steps 1 to 3 on the diff between the old and the new SHA.
 
 ## Other harnesses

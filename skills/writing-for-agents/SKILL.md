@@ -27,6 +27,8 @@ Every document and pointer you add spends one of two budgets:
 
 Material reached only through a pointer escapes context load at the price of the pointer's own line; material with no pointer at all rides entirely on cognitive load.
 
+A command the document prescribes spends context load too, through its **output**: whatever it prints enters the window and is re-read on every later turn. Prescribe commands that print only what the step needs (`--json` with `--jq`, `--format`, `head`, `grep`), and when a CLI the model already knows does the job, prescribe it over an MCP tool. Local measurement (2026-12-06, one server, four read-only tasks, `docs/measurement-2026-12-06.md` of the skills library): `gh --jq` returned 4 to 65 characters where the GitHub MCP tools returned 1,900 to 9,300, and the gh runs processed 1.7 to 3.4 times less input, with the same answers.
+
 ## Information hierarchy
 
 A document is built from two content types: **steps** (the ordered actions the agent performs) and **reference** (definitions, rules, facts consulted on demand). The two mix freely: all steps (a recipe), all reference (a review's rules, this skill), or both. The core decision is where each piece sits on the **information hierarchy**, a ladder ranked by how immediately the agent needs the material:

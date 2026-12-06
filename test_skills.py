@@ -81,6 +81,16 @@ routable = 0
 for name, m in lib.items():
     text = (skills.LIB / name / "SKILL.md").read_text()
     assert len(m["description"]) <= 1024, f"{name}: description over 1 024 characters"
+    # Agent Skills spec (agentskills.io/specification, read 2026-12-06): name required, 1-64 characters,
+    # [a-z0-9] and single inner hyphens, equal to the folder name. The MCP Skills extension (SEP-2640,
+    # status "Beta", read 2026-12-06) reuses that format and caps a skill at 512 files and 16 MiB:
+    # holding to both keeps the library servable over MCP without restructuring.
+    head = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+    declared = head and re.search(r"^name:\s*(\S+)\s*$", head.group(1), re.M)
+    assert declared and declared.group(1) == name, f"{name}: frontmatter name missing or different from the folder name"
+    assert len(name) <= 64 and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"{name}: name outside the Agent Skills rule"
+    files = [p for p in (skills.LIB / name).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+    assert len(files) <= 512 and sum(p.stat().st_size for p in files) <= 16 << 20, f"{name}: over 512 files or 16 MiB (MCP Skills limit)"
     if not re.search(r"^disable-model-invocation:\s*true", text, re.M):
         routable += 1
         assert re.search(r"(?i)\b(utiliser|use)\s+(quand|pour|avant|apres|des|si|when|for|before|after|if)\b",
