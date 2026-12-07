@@ -109,7 +109,7 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 
 | Author | Repository | Commit | License | Skills |
 |---|---|---|---|---|
-| Matt Pocock | `mattpocock/skills` | `58af1d7`, `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr` |
+| Matt Pocock | `mattpocock/skills` | `58af1d7`, `b2fb441` (`grilling`, `handoff`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr` |
 | Cloudflare | `cloudflare/skills` | `47dfc2c` | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
 | Jake Van Clief | `RinDig` | `8bc2f56` | MIT | `icm-architect` |
 | Anthropic | `anthropics/skills` | `c82f95b` | Apache-2.0 | `frontend-design` |
