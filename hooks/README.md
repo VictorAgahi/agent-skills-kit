@@ -1,6 +1,6 @@
 # Context and token hooks
 
-Seven small scripts (standard library, no network, no model call). Source: a research report on hooks (not versioned; arXiv papers cited in it). Nothing here installs itself.
+Eight small scripts (standard library, no network, no model call). Source: a research report on hooks (not versioned; arXiv papers cited in it). Nothing here installs itself.
 
 ## What the evidence supports, and what it does not
 
@@ -19,6 +19,7 @@ Seven small scripts (standard library, no network, no model call). Source: a res
 | `scripts/edit_check.py` | `PostToolUse` Edit, Write | per stack | syntax check (py, json, sh, js) after an edit; silent when all is well. The only hook that calls a program (`bash -n`, `node --check`, which execute nothing). |
 | `optional/test_tail.py` | `PreToolUse` Bash | not wired | keeps the tail of test output, preserves the exit code, writes the full output to a file. **Never with RTK** (two Bash command rewriters: undocumented combination). |
 | `optional/read_window.py` | `PreToolUse` Read | off | caps the read of a long file. Active only with `SKILLS_HOOK_READ_WINDOW=1`. Marginal gain, old evidence. |
+| `optional/pin_check.py` | `PostToolUse` Edit, Write | not wired | flags unpinned versions in the edited file: `uses:` without a 40-hex SHA in workflows, `FROM` without `@sha256`, YAML `image: name:tag` without digest or `:latest`. Adds context, never blocks. Switch `SKILLS_HOOK_PIN_CHECK=0`. Pairs with the `renovate-homelab` skill (pin, then let the bot bump). Wire by hand: `{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "python3 <HOOKS_DIR>/pin_check.py", "timeout": 10}]}`. |
 
 All fail silently (exit 0) and never return `allow`. Global switch: `SKILLS_HOOKS_OFF=1` in the environment of the shell that launches `claude`. Per-hook switches: `SKILLS_HOOK_LOOP=0`, `SKILLS_HOOK_EDIT_CHECK=0`, `SKILLS_HOOK_TEST_TAIL=0`.
 

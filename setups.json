@@ -1,5 +1,5 @@
 {
-  "base": ["learn", "playbook", "okf-bundle", "conventions", "secrets-hygiene"],
+  "base": ["learn", "playbook", "okf-bundle", "conventions", "secrets-hygiene", "repo-upkeep"],
   "manifests": [
     "package.json", "pyproject.toml", "requirements*.txt", "go.mod", "Cargo.toml", "Gemfile", "composer.json",
     "schema.prisma", "docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml", "*.tf"
@@ -83,6 +83,7 @@
     },
     "prometheus": {"detect": {"files": ["prometheus.yml", "prometheus.yaml", "alertmanager.yml", "alertmanager.yaml"]}, "skills": ["prometheus"], "plugins": []},
     "release-please": {"detect": {"files": ["release-please-config.json", ".release-please-manifest.json"]}, "skills": ["release-please"], "plugins": []},
+    "renovate": {"detect": {"files": ["renovate.json", "renovate.json5", ".renovaterc", ".renovaterc.json", ".github/renovate.json", ".github/renovate.json5"]}, "skills": ["renovate-homelab"], "plugins": []},
     "frontend-quality": {
       "detect": {},
       "skills": ["better-accessibility", "better-colors", "better-writing", "web-perf", "seo"],
@@ -97,6 +98,7 @@
       "plugins": []
     },
     "research": {"detect": {}, "skills": ["research"], "plugins": []},
+    "homelab": {"detect": {}, "skills": ["renovate-homelab", "homelab-monitoring"], "plugins": []},
     "architecture": {
       "detect": {},
       "skills": ["adr", "codebase-design"],

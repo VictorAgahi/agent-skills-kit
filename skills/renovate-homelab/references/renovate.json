@@ -1,0 +1,81 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Reference config for an IaC home-lab repo (OpenTofu, Ansible, Kamal, GitHub Actions). Adapt paths before use.",
+  "extends": ["config:best-practices", "helpers:pinGitHubActionDigestsToSemver", ":automergeDigest"],
+  "timezone": "Europe/Paris",
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": true,
+  "prConcurrentLimit": 10,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Kamal accessories (postgres, redis, cloudflared...): name:tag with an optional digest. The app image has no tag (built from git) and is not matched. autoReplaceStringTemplate lets Renovate add the digest (pinDigest), which a plain regex replacement cannot",
+      "managerFilePatterns": ["/(^|/)config/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["image:\\s*[\"']?(?<depName>[a-z0-9][a-z0-9./_-]*):(?<currentValue>[^\\s@\"']+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?"],
+      "datasourceTemplate": "docker",
+      "autoReplaceStringTemplate": "image: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Honour `# renovate: datasource=... depName=...` annotations above a version in any YAML file",
+      "managerFilePatterns": ["/\\.ya?ml$/"],
+      "matchStrings": ["#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?[^\\n]*\\n\\s*[\\w.-]+:\\s*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?"]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Patch and minor automerge only where CI validates and nothing applies on merge (deploys are manual)",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "One PR for non-major GitHub Actions bumps",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Digest change without a version change on an Action = force-pushed tag (tj-actions attack): review by hand",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "automerge": false
+    },
+    {
+      "description": "A 0.x minor may break anything; regex because docker versioning treats ranges as equality",
+      "matchCurrentVersion": "/^0\\./",
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    },
+    {
+      "description": "Non-Docker-Hub registries return no release timestamp: without this, updates stay pending forever",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "quay.io/**", "lscr.io/**", "registry.k8s.io/**", "mcr.microsoft.com/**", "public.ecr.aws/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "A pin brings no new code: no cooldown, automerge",
+      "matchUpdateTypes": ["pin", "pinDigest"],
+      "minimumReleaseAge": null,
+      "automerge": true
+    },
+    {
+      "description": "Hypervisor and DNS providers: an apply can recreate a VM or cut access, always tofu plan by hand",
+      "matchManagers": ["terraform"],
+      "groupName": "tofu providers",
+      "automerge": false
+    },
+    {
+      "description": "Ansible collections change module behaviour: grouped, run --check --diff before merging",
+      "matchManagers": ["ansible-galaxy"],
+      "groupName": "ansible collections",
+      "automerge": false
+    },
+    {
+      "description": "Database major versions need a dump/restore: never automerge",
+      "matchPackageNames": ["postgres", "docker.io/library/postgres", "redis", "valkey/valkey"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}

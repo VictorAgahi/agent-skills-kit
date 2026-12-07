@@ -30,7 +30,7 @@ No dependencies: standard Python 3. Skills are copied into `<project>/.claude/sk
 
 | Path | Role |
 |---|---|
-| `skills/` | 7 skills written here and more than 40 pinned imports |
+| `skills/` | 10 skills written here and more than 40 pinned imports |
 | `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
 | `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
 | `hooks/` | context and token measurement scripts, never installed automatically |
@@ -51,9 +51,9 @@ python3 ~/Developer/skills/skills.py add adr --link              # symlink inste
 python3 ~/Developer/skills/skills.py update                      # refresh unmodified copies
 ```
 
-- Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`.
-- Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`.
-- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`.
+- Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`.
+- Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`, `renovate`.
+- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`.
 - Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
@@ -66,7 +66,7 @@ python3 ~/Developer/skills/skills.py update                      # refresh unmod
 
 ## Hooks
 
-`hooks/` holds seven context and token scripts (measurement log, repeated-call detector, quiet outputs, compaction instruction, syntax check, two optional ones). `skills.py hooks --print` prints the settings fragment without copying anything; without `--print`, the command copies the scripts into `~/.claude/hooks/skills/`. It never writes `settings.json`. The scripts are checked by `SHA256SUMS` and by the tests (no network, no `eval`). No gain is claimed: the log is there to measure it. See `hooks/README.md`.
+`hooks/` holds eight scripts (measurement log, repeated-call detector, quiet outputs, compaction instruction, syntax check, three optional ones including a version-pinning check). `skills.py hooks --print` prints the settings fragment without copying anything; without `--print`, the command copies the scripts into `~/.claude/hooks/skills/`. It never writes `settings.json`. The scripts are checked by `SHA256SUMS` and by the tests (no network, no `eval`). No gain is claimed: the log is there to measure it. See `hooks/README.md`.
 
 ## What the measurements say
 
