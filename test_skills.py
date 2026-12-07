@@ -18,8 +18,7 @@ HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "a
 BIG_OK = {"cloudflare-one"}  # imports over 20 000 characters, kept whole (pinned copy)
 # Skills over 8 000 characters, tolerated until distilled (skill `curate`). This list only shrinks:
 # a new skill over 8 000 fails, and a listed skill that went under 8 000 must leave the list.
-LONG_OK = {"fastapi",
-           "icm-architect", "observability-and-instrumentation", "seo", "api-and-interface-design", "cloudflare-one"}
+LONG_OK = {"icm-architect", "observability-and-instrumentation", "seo", "api-and-interface-design", "cloudflare-one"}
 # "skills/<name>/<file>": {"pattern"}: pattern tolerated in this file after review (attack examples or paths quoted as not to copy)
 _GHA = "skills/gha-security-review/references/"
 SUSPECT_OK = {
