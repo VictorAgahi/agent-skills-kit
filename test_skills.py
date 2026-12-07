@@ -56,7 +56,8 @@ assert "detect" in (ROOT / "AGENTS.md").read_text() and len((ROOT / "AGENTS.md")
 
 # Per-stack selection: setups.json, detect (read-only), setup (installs only the proposal).
 conf = json.loads((ROOT / "setups.json").read_text())
-assert len(conf["base"]) <= 6 and set(conf["base"]) | {n for s in conf["setups"].values() for n in s["skills"]} <= set(lib)
+# Cap on the base set counts routable skills only: a user-invoked skill (disable-model-invocation) costs no routing.
+assert sum(lib[n]["routable"] for n in conf["base"]) <= 6 and set(conf["base"]) | {n for s in conf["setups"].values() for n in s["skills"]} <= set(lib)
 proj = Path(tempfile.mkdtemp())
 assert skills.detect(proj) == ({}, conf["base"])  # empty folder: base only
 (proj / "package.json").write_text('{"dependencies": {"react": "^19.0.0"}, "devDependencies": {"@types/express": "^5"}}')
