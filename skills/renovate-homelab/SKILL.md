@@ -32,7 +32,7 @@ Main source: dixneuf19/renovate-presets `default.json` at 9e41d718f0730b7c329395
 
 - tofu providers: handled by the native `terraform` manager. Keep exact versions and commit `.terraform.lock.hcl`. Set `automerge: false` for the hypervisor provider: an apply can recreate a VM.
 - Ansible collections: handled by the native `ansible-galaxy` manager on `requirements.yml`. Group them, no automerge.
-- Kamal: the `image:` of the app itself is built from git, so it has no tag to track. Accessories (postgres, redis, cloudflared) do: use a regex manager on `config/*.yml` that captures `name:tag@sha256:digest`. See the reference config.
+- Kamal: the `image:` of the app itself is built from git, so it has no tag to track. Accessories (postgres, redis, cloudflared) do: use a regex manager on `config/*.yml` that captures `name:tag@sha256:digest`, with an `autoReplaceStringTemplate`: without it, Renovate cannot add a digest to a regex match. `kamal deploy` does not restart accessories, so a bumped accessory runs only after `kamal accessory reboot <name>`: no automerge, the user reboots it. See the reference config.
 - A version in any YAML (machines.yaml, group_vars, k0sctl.yaml) gets an annotation on the line above it:
   ```yaml
   # renovate: datasource=github-releases depName=tailscale/tailscale

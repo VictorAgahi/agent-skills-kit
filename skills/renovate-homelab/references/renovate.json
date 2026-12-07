@@ -10,10 +10,11 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Kamal accessories (postgres, redis, cloudflared...): name:tag with an optional digest. The app image has no tag (built from git) and is not matched",
+      "description": "Kamal accessories (postgres, redis, cloudflared...): name:tag with an optional digest. The app image has no tag (built from git) and is not matched. autoReplaceStringTemplate lets Renovate add the digest (pinDigest), which a plain regex replacement cannot",
       "managerFilePatterns": ["/(^|/)config/[^/]+\\.ya?ml$/"],
       "matchStrings": ["image:\\s*[\"']?(?<depName>[a-z0-9][a-z0-9./_-]*):(?<currentValue>[^\\s@\"']+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?"],
-      "datasourceTemplate": "docker"
+      "datasourceTemplate": "docker",
+      "autoReplaceStringTemplate": "image: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}"
     },
     {
       "customType": "regex",
