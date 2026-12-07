@@ -1,5 +1,5 @@
 {
-  "base": ["learn", "playbook", "okf-bundle", "conventions", "secrets-hygiene", "repo-upkeep"],
+  "base": ["learn", "playbook", "okf-bundle", "conventions", "secrets-hygiene", "repo-upkeep", "correct"],
   "manifests": [
     "package.json", "pyproject.toml", "requirements*.txt", "go.mod", "Cargo.toml", "Gemfile", "composer.json",
     "schema.prisma", "docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml", "*.tf"
