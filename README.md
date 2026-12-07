@@ -58,7 +58,7 @@ python3 ~/Developer/skills/skills.py update                      # refresh unmod
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
 - Avoid `add --tag`: a tag installs everything, including outside the stack (`add` warns beyond 12 skills).
-- Installed by name, on demand: `handoff`, `grilling`, `grill-me`, `writing-for-agents`, `icm-architect`, `stack-setup`. Heavy imports, never in a batch: `cloudflare-one` (26 139 characters on every trigger), `icm-architect` (13 358), `writing-for-agents` (10 905).
+- Installed by name, on demand: `handoff`, `grilling`, `grill-me`, `writing-for-agents`, `icm-architect`, `stack-setup`. Heavy import, never in a batch: `cloudflare-one` (26 139 characters on every trigger).
 
 ## Plugins
 
