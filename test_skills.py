@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "skills" / "learn" / "scripts"))
 import evolve  # the detector lives in evolve.py, copied alone into projects
 
-HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup", "renovate-homelab", "homelab-monitoring"}  # any other skill is an import
+HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup", "renovate-homelab", "homelab-monitoring", "repo-upkeep"}  # any other skill is an import
 BIG_OK = {"cloudflare-one"}  # imports over 20 000 characters, kept whole (pinned copy)
 # "skills/<name>/<file>": {"pattern"}: pattern tolerated in this file after review (attack examples or paths quoted as not to copy)
 _GHA = "skills/gha-security-review/references/"

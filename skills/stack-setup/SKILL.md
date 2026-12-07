@@ -6,7 +6,7 @@ tags: general, process
 
 # Stack setup
 
-Few skills, well targeted: a relevant skill helps, a library installed in bulk degrades the model's choice. A project gets the base (`learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`) and only the setups its stack justifies.
+Few skills, well targeted: a relevant skill helps, a library installed in bulk degrades the model's choice. A project gets the base (`learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`) and only the setups its stack justifies.
 
 1. If `~/Developer/skills` is absent, tell the user and stop: do not clone the library.
 2. At the project root, run `python3 ~/Developer/skills/skills.py detect` (read-only).

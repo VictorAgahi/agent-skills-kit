@@ -30,7 +30,7 @@ No dependencies: standard Python 3. Skills are copied into `<project>/.claude/sk
 
 | Path | Role |
 |---|---|
-| `skills/` | 9 skills written here and more than 40 pinned imports |
+| `skills/` | 10 skills written here and more than 40 pinned imports |
 | `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
 | `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
 | `hooks/` | context and token measurement scripts, never installed automatically |
@@ -51,7 +51,7 @@ python3 ~/Developer/skills/skills.py add adr --link              # symlink inste
 python3 ~/Developer/skills/skills.py update                      # refresh unmodified copies
 ```
 
-- Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`.
+- Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`.
 - Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`, `renovate`.
 - Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`.
 - Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
