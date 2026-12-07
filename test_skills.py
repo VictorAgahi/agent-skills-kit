@@ -18,7 +18,7 @@ HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "a
 BIG_OK = {"cloudflare-one"}  # imports over 20 000 characters, kept whole (pinned copy)
 # Skills over 8 000 characters, tolerated until distilled (skill `curate`). This list only shrinks:
 # a new skill over 8 000 fails, and a listed skill that went under 8 000 must leave the list.
-LONG_OK = {"better-writing", "gha-security-review",
+LONG_OK = {"gha-security-review",
            "frontend-design", "docker-compose-patterns", "vue-best-practices", "better-accessibility",
            "release-please", "writing-for-agents", "angular-developer", "docker-build-strategies", "fastapi",
            "icm-architect", "observability-and-instrumentation", "seo", "api-and-interface-design", "cloudflare-one"}
