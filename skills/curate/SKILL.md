@@ -32,10 +32,14 @@ Cut, or move to `references/` when it is still useful on demand:
 - Long code examples (references), arbitrary numbers without a source (drop or label them).
 
 Then:
-- Target under 8 000 characters for `SKILL.md`, ideally 4 000 to 6 000; the description around 300 characters, with a "Use when" clause and distinctive first words.
+- Target under 8 000 characters for `SKILL.md` (counted in characters, as the test does, not bytes), ideally 4 000 to 6 000.
+- Leave the description unchanged: it drives routing, and `measure.py` measured it. Change it only with a rerun of `python3 measure.py`.
 - Plain ASCII, no emoji, tags line in the frontmatter.
 - Keep upstream references untouched unless they are wrong: they are the pinned copy, easy to diff on the next update.
 - In `SOURCE.md`, under Modifications, add one "Distilled on <date>" line: size before and after, what was cut, what moved, and that Victor reviewed it.
+- Check: every relative link and `#anchor` resolves, every file under `references/` is still named in `SKILL.md`, and anything cut is either generic or listed in `SOURCE.md`.
+- Apache-2.0 imports: `SOURCE.md` states the file was modified (license section 4b).
+- Update any size quoted in `README.md`.
 - If the skill was in `LONG_OK` in `test_skills.py`, remove it from that list.
 
 ## Track upstream

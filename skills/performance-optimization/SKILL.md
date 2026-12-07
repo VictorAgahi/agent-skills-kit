@@ -1,6 +1,6 @@
 ---
 name: performance-optimization
-description: Measure-first performance work for frontend, backend and databases - find the real bottleneck, fix one thing, keep or revert on numbers. Use when code is slow or must get faster, on a suspected regression, Core Web Vitals or load time issues, N+1 queries, or a profile showing a bottleneck.
+description: Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks. Use when asked why code is slow or how to make it fast, even when the code is pasted inline and the fix looks obvious.
 tags: backend, frontend
 ---
 
