@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "skills" / "learn" / "scripts"))
 import evolve  # the detector lives in evolve.py, copied alone into projects
 
-HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup"}  # any other skill is an import
+HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup", "renovate-homelab", "homelab-monitoring"}  # any other skill is an import
 BIG_OK = {"cloudflare-one"}  # imports over 20 000 characters, kept whole (pinned copy)
 # "skills/<name>/<file>": {"pattern"}: pattern tolerated in this file after review (attack examples or paths quoted as not to copy)
 _GHA = "skills/gha-security-review/references/"
@@ -128,6 +128,19 @@ for rel, want in sums.items():
     body = (H / rel).read_text()
     assert hashlib.sha256(body.encode()).hexdigest() == want, f"hooks/{rel}: checksum mismatch (review, then regenerate SHA256SUMS)"
     assert not re.search(r"curl|wget|urllib|socket|import requests|http|eval\(|base64", body), f"hooks/{rel}: forbidden pattern"
+import subprocess  # pin_check: flags unpinned refs, stays silent on pinned ones, never fails
+_t = Path(tempfile.mkdtemp())
+(_t / ".github" / "workflows").mkdir(parents=True)
+(_t / ".github" / "workflows" / "ci.yml").write_text("steps:\n  - uses: actions/checkout@v4\n  - uses: a/b@" + "0" * 40 + "\n")
+(_t / "Dockerfile").write_text("FROM python:3.14-slim AS build\nFROM build\nFROM scratch\n")
+(_t / "deploy.yml").write_text("image: me/app\naccessories:\n  db:\n    image: postgres:17@sha256:" + "a" * 64 + "\n")
+def _pin(f):
+    r = subprocess.run([sys.executable, str(H / "optional" / "pin_check.py")], input=json.dumps({"tool_input": {"file_path": str(f)}}), capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+assert "actions/checkout@v4" in _pin(_t / ".github" / "workflows" / "ci.yml") and "a/b@" not in _pin(_t / ".github" / "workflows" / "ci.yml")
+assert "python:3.14-slim" in _pin(_t / "Dockerfile") and "build" not in _pin(_t / "Dockerfile").split("slim")[-1]
+assert _pin(_t / "deploy.yml") == "" and _pin(_t / "absent.yml") == ""
 for frag in ("settings.fragment.json", "settings.fragment.stack.json"):
     cmds = [h["command"] for ev in json.loads((H / frag).read_text())["hooks"].values() for g in ev for h in g["hooks"]]
     assert cmds and all("{HOOKS_DIR}/" in c for c in cmds), frag
