@@ -11,3 +11,4 @@ tags: general, process
 - Commit only on request; push only if the user asks or has delegated it.
 - Read a file before changing it; do not touch what is out of scope (other uncommitted changes included).
 - Say what was not verified; do not claim a test passed without running it.
+- Non-trivial work (edits, migrations, analyses, checks): read `.claude/skills/principle-build-the-lever/SKILL.md` and apply it - build the rerunnable script or check instead of working by hand.

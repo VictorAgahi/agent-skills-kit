@@ -18,3 +18,4 @@ Prerequisite: the project has an OKF bundle in `.claude/knowledge/` (otherwise: 
 4. Lasting lesson: copy it into `AGENTS.md`/`CLAUDE.md` only if an agent cannot discover it alone (command, non-standard tool, house rule), in one line, with the user's approval and at the end of the session (these files are in the prefix loaded on every turn).
 5. Log beyond 50 entries (convention cap, reported by `check`): pruning reviewed by a human. Lasting lessons become typed documents, superseded entries are marked, no model rewrites the whole file.
 6. Commit with the user's approval.
+7. Same correction a second time (same mistake class): stop adding prose and propose that the user types `/correct`, which turns it into an enforced check (architecture, types, lint, tests).
