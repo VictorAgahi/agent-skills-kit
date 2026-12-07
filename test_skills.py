@@ -14,8 +14,14 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "skills" / "learn" / "scripts"))
 import evolve  # the detector lives in evolve.py, copied alone into projects
 
-HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup", "renovate-homelab", "homelab-monitoring", "repo-upkeep"}  # any other skill is an import
+HOUSE = {"learn", "playbook", "okf-bundle", "secrets-hygiene", "conventions", "adr", "stack-setup", "renovate-homelab", "homelab-monitoring", "repo-upkeep", "curate"}  # any other skill is an import
 BIG_OK = {"cloudflare-one"}  # imports over 20 000 characters, kept whole (pinned copy)
+# Skills over 8 000 characters, tolerated until distilled (skill `curate`). This list only shrinks:
+# a new skill over 8 000 fails, and a listed skill that went under 8 000 must leave the list.
+LONG_OK = {"web-perf", "technical-writing", "diagnosing-bugs", "better-writing", "gha-security-review",
+           "frontend-design", "docker-compose-patterns", "vue-best-practices", "better-accessibility",
+           "release-please", "writing-for-agents", "angular-developer", "docker-build-strategies", "fastapi",
+           "icm-architect", "observability-and-instrumentation", "seo", "api-and-interface-design", "cloudflare-one"}
 # "skills/<name>/<file>": {"pattern"}: pattern tolerated in this file after review (attack examples or paths quoted as not to copy)
 _GHA = "skills/gha-security-review/references/"
 SUSPECT_OK = {
@@ -77,6 +83,7 @@ assert (proj / ".claude" / "skills" / "learn" / "SKILL.md").read_text() == "modi
 
 # Library content. The thresholds (8 000, 20 000, 20 skills) are conventions against drift,
 # not study results; only 1 024 is a format limit. Counted in characters, not lines.
+assert LONG_OK <= set(lib), f"LONG_OK names a missing skill: {LONG_OK - set(lib)}"
 routable = 0
 for name, m in lib.items():
     text = (skills.LIB / name / "SKILL.md").read_text()
@@ -97,7 +104,10 @@ for name, m in lib.items():
                          m["description"]), f"{name}: description without a usage clause (Use when ...)"
     assert len(text) <= 20000 or name in BIG_OK, f"{name}: SKILL.md of {len(text)} characters (over 20 000, not in BIG_OK)"
     if len(text) > 8000:
-        print(f"warning: {name}: SKILL.md of {len(text)} characters (over 8 000)")
+        assert name in LONG_OK, f"{name}: SKILL.md of {len(text)} characters (over 8 000): distil it (skill curate)"
+        print(f"warning: {name}: SKILL.md of {len(text)} characters (over 8 000, in LONG_OK until distilled)")
+    else:
+        assert name not in LONG_OK, f"{name}: under 8 000 characters now, remove it from LONG_OK"
     if name not in HOUSE:
         src = skills.LIB / name / "SOURCE.md"
         assert src.exists() and re.search(r"\b[0-9a-f]{40}\b", src.read_text()) and "Read in full" in src.read_text(), \

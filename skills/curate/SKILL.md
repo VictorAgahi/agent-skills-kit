@@ -1,0 +1,53 @@
+---
+name: curate
+description: Curate this skills library - distil an import instead of copying it, improve or merge before adding, track upstream changes, prune what never triggers. Use when adding, importing, updating, merging or removing a skill in ~/Developer/skills, or when asked to clean up the library.
+tags: process
+disable-model-invocation: true
+---
+
+# Curate the skills library
+
+Goal: fewer skills, each short, distinct and alive. Every character of a `SKILL.md` is paid on each trigger, and a near-duplicate costs routing accuracy (figures and labels in `AGENTS.md`). An import is raw material, not a finished skill.
+
+Hard rule: this library forbids a model-written skill without line-by-line human review (README, design principles). The agent proposes a diff; Victor reads it; nothing is committed before his ok.
+
+## Before adding anything
+
+1. Search the library for overlap: `grep -ril "<topic>" skills/*/SKILL.md` and read the descriptions of `python3 skills.py list`.
+2. Overlap found: improve that skill (add the missing rule, sharpen its description) or merge into it. A new skill is justified only by a distinct trigger, not by a distinct author.
+3. No overlap: write or import it, then distil (below).
+
+## Distil an import
+
+Read the original in full first (the import rule in the README still applies: pinned 40-character SHA, license, `SOURCE.md`, "Read in full").
+
+Keep in `SKILL.md`:
+- The workflow and the decisions: what to do in which order, when to stop, keep-or-revert rules.
+- Non-obvious rules and their signature (what to look for in the code), the traps the model gets wrong without the skill.
+- Pointers to references: "open X when you reach Y".
+
+Cut, or move to `references/` when it is still useful on demand:
+- What the model already knows: generic definitions, textbook tables, "When to use" lists that repeat the description, motivational overviews.
+- Repetition: the same rule restated as rationalization, red flag and checklist item. Keep one form, usually the rule plus one checklist line.
+- Long code examples (references), arbitrary numbers without a source (drop or label them).
+
+Then:
+- Target under 8 000 characters for `SKILL.md`, ideally 4 000 to 6 000; the description around 300 characters, with a "Use when" clause and distinctive first words.
+- Plain ASCII, no emoji, tags line in the frontmatter.
+- Keep upstream references untouched unless they are wrong: they are the pinned copy, easy to diff on the next update.
+- In `SOURCE.md`, under Modifications, add one "Distilled on <date>" line: size before and after, what was cut, what moved, and that Victor reviewed it.
+- If the skill was in `LONG_OK` in `test_skills.py`, remove it from that list.
+
+## Track upstream
+
+`python3 skills/curate/scripts/upstream.py [NAME ...]` (read-only, uses `gh api`): lists imported skills whose original folder changed since the pinned commit, with the compare URL.
+
+For each hit: read the diff, keep only the changes that fix an error or add a real rule, apply them to the distilled version (not by re-copying the original), move the pinned SHA, and note the update in `SOURCE.md`. A change that only adds volume is skipped, and the SHA still moves, with "reviewed, not taken" in `SOURCE.md`.
+
+## Prune
+
+A skill is a candidate for removal when it never triggers in the projects that install it, when another skill covers it, or when its upstream is abandoned and it has gone stale. Propose the removal with the evidence; delete only after Victor agrees, and remove it from `setups.json`, `README.md` (credits, lists) and `measure.py`.
+
+## Finish
+
+`python3 test_skills.py` ends with `ok`. Report in one line: skills touched, characters before and after, what is proposed but not done.

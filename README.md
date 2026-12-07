@@ -97,9 +97,11 @@ Add a skill:
 3. Nothing project-specific, no secrets.
 4. `python3 test_skills.py` must end with `ok`.
 
+Curate before adding: improve or merge an existing skill first, distil an import instead of copying it whole, and track upstream changes with `python3 skills/curate/scripts/upstream.py`. Procedure: `skills/curate/SKILL.md`.
+
 Import a third-party skill: read all of its content (SKILL.md, references, scripts), copy it at a specific commit and write `skills/<name>/SOURCE.md` (repository, 40-character SHA, license, the words "Read in full", modifications). Keep its license file.
 
-The tests warn beyond 8 000 characters of `SKILL.md` and beyond 20 routable skills (conventions against drift, not measured optima; only 1 024 is a format limit). They fail if an import has no complete `SOURCE.md`, if a description exceeds 1 024 characters or has no usage clause, if a `SKILL.md` exceeds 20 000 characters outside the exception list, if a plugin entry is incomplete or missing from the index, or if a file contains a suspicious pattern (invisible Unicode, instruction-override phrase, download piped to a shell, long base64, credentials path; a reviewed false positive is declared per file in `SUSPECT_OK`). This detector is a tripwire on import updates, not a defense: reading in full remains the real control.
+The tests fail beyond 8 000 characters of `SKILL.md` outside the `LONG_OK` list (skills not yet distilled; the list only shrinks), warn for the listed ones and beyond 20 routable skills (conventions against drift, not measured optima; only 1 024 is a format limit). They fail if an import has no complete `SOURCE.md`, if a description exceeds 1 024 characters or has no usage clause, if a `SKILL.md` exceeds 20 000 characters outside the exception list, if a plugin entry is incomplete or missing from the index, or if a file contains a suspicious pattern (invisible Unicode, instruction-override phrase, download piped to a shell, long base64, credentials path; a reviewed false positive is declared per file in `SUSPECT_OK`). This detector is a tripwire on import updates, not a defense: reading in full remains the real control.
 
 ## Credits
 
