@@ -4,235 +4,68 @@ description: Instruments code so production behavior is visible and diagnosable.
 tags: infra, backend
 ---
 
-# Observability and Instrumentation
+# Observability and instrumentation
 
-## Overview
+Instrumentation is written with the feature, like tests: a feature shipped blind turns its first bug into archaeology instead of a query. A failure happening right now: skill `diagnosing-bugs`. Measured slowness: skill `performance-optimization`.
 
-Code you can't observe is code you can't operate. Observability is the ability to answer "what is the system doing and why?" from the outside, using the telemetry the code emits. Instrumentation is not a post-launch add-on — it's written alongside the feature, the same way tests are. If a feature ships without telemetry, the first user-reported bug becomes archaeology instead of a query.
+## 1. Define "working" first
 
-## When to Use
+Write the 2 to 4 questions on-call will ask about this feature (e.g. "what fraction of payments succeed on first attempt?", "why do permanent failures happen?", "is the provider slower than usual?"). Every signal must answer one. Without the questions you will log everything and learn nothing.
 
-- Building any feature that will run in production
-- Adding a new service, endpoint, background job, or external integration
-- A production incident took too long to diagnose ("we couldn't tell what happened")
-- Setting up or reviewing alerting rules
-- Reviewing a PR that adds I/O, retries, queues, or cross-service calls
+## 2. Pick the signal
 
-**NOT for:**
-- Diagnosing a failure happening right now — use the `diagnosing-bugs` skill (observability is what makes that skill fast next time)
-- Profiling and optimizing measured slowness — use the `performance-optimization` skill
-
-## Process
-
-### 1. Define "working" before instrumenting
-
-Telemetry without a question is noise. Before adding any instrumentation, write down 2–4 questions an on-call engineer will ask about this feature:
-
-```
-FEATURE: checkout payment retry
-QUESTIONS ON-CALL WILL ASK:
-1. What fraction of payments succeed on first attempt vs after retry?
-2. When a payment fails permanently, why? (provider error? timeout? validation?)
-3. Is the payment provider slower than usual?
-→ Every signal below must help answer one of these.
-```
-
-If you can't name the questions, you're not ready to instrument — you'll log everything and learn nothing.
-
-### 2. Pick the right signal for each question
-
-| Signal | Answers | Cost profile | Example |
-|---|---|---|---|
-| **Structured log** | "What happened in this specific case?" | Per-event; grows with traffic | `payment_failed` with provider error code |
-| **Metric** | "How often / how fast, in aggregate?" | Fixed per series; cheap to query | p99 latency of provider calls |
-| **Trace** | "Where did time go across services?" | Per-request; usually sampled | One slow checkout, broken down by hop |
-
-Rule of thumb: metrics tell you **that** something is wrong, traces tell you **where**, logs tell you **why**.
-
-### 3. Structured logging
-
-Log events, not prose. Every log line is a JSON object with a stable event name and machine-readable fields:
-
-```typescript
-// BAD: string interpolation — unqueryable, inconsistent
-logger.info(`Payment ${id} failed for user ${userId} after ${n} retries`);
-
-// GOOD: stable event name + structured fields
-logger.warn({
-  event: 'payment_failed',
-  paymentId: id,
-  provider: 'stripe',
-  errorCode: err.code,
-  attempt: n,
-}, 'payment failed');
-```
-
-**Log levels — use them consistently:**
-
-| Level | Meaning | On-call action |
+| Signal | Answers | Cost |
 |---|---|---|
-| `error` | Invariant broken; someone may need to act | Investigate |
-| `warn` | Degraded but handled (retry succeeded, fallback used) | Watch for trends |
-| `info` | Significant business event (order placed, job finished) | None |
-| `debug` | Diagnostic detail | Off in production by default |
+| Structured log | What happened in this case? | Per event, grows with traffic |
+| Metric | How often, how fast, in aggregate? | Fixed per series, cheap to query |
+| Trace | Where did the time go across services? | Per request, usually sampled |
 
-**Correlation IDs are mandatory.** Generate (or accept) a request ID at the system boundary and attach it to every log line, span, and outbound call. Without it, you cannot reconstruct a single request from interleaved logs:
+Metrics say **that** something is wrong, traces **where**, logs **why**.
 
-```typescript
-// Express: child logger per request, ID propagated downstream
-app.use((req, res, next) => {
-  req.id = req.headers['x-request-id'] ?? crypto.randomUUID();
-  req.log = logger.child({ requestId: req.id });
-  res.setHeader('x-request-id', req.id);
-  next();
-});
-```
+## 3. Structured logs
 
-**When several entry points write to one log, name the entry point.** A correlation ID identifies a run; it does not say which code path started it. The same job reached by a scheduler, by a replay endpoint, and by a manual CLI run produces interchangeable lines in one sink, so attributing a line falls back to elimination — cross-reading the scheduler's history, the process table, a deploy log — and that argument holds only as long as those external records happen to still exist. Stamp the entry point where the run starts, next to the correlation ID, and propagate both the same way:
+- Events, not prose: one JSON object with a stable event name and fields (`{event: 'payment_failed', paymentId, provider, errorCode, attempt}`), never string interpolation.
+- Levels: `error` an invariant broke, someone may act; `warn` degraded but handled (retry, fallback); `info` significant business event; `debug` off in production.
+- **Correlation ID on every line, span and outbound call**: accept or create it at the boundary (`x-request-id`), put it in a per-request child logger, return it in the response.
+- **Several entry points, one sink** (scheduler, replay endpoint, CLI): stamp an `entryPoint` field where the run starts, beside the correlation ID, and propagate both across queue metadata and headers. A field that merely correlates with an entry point is a hint, not an attribution. (Name it `entryPoint`, not `source`: ECS reserves `source.*` for network fields.)
+- **Never log secrets, tokens, passwords or full PII** (skill `secrets-hygiene`): allowlist fields, never whole request bodies.
 
-```typescript
-// One helper for every entry point: the run's own logger carries both fields.
-// `entryPoint`, not `source` — ECS reserves `source.*` for network fields.
-export const runLog = (entryPoint: 'scheduler' | 'replay_endpoint' | 'cli', runId: string) =>
-  logger.child({ entryPoint, requestId: runId });
+## 4. Metrics
 
-// scheduler tick        -> runLog('scheduler', crypto.randomUUID())
-// POST /jobs/:id/replay -> runLog('replay_endpoint', req.id)
-// CLI invocation        -> runLog('cli', process.env.RUN_ID ?? crypto.randomUUID())
-```
+RED on every endpoint and external dependency (Rate, Errors, Duration as a histogram); USE on resources such as queues, pools, hosts (Utilization, Saturation, Errors). OpenTelemetry metrics is the vendor-neutral API; Prometheus `prom-client` is one backend, same rules.
 
-Both fields have to cross the same boundaries as the correlation ID — queue metadata, HTTP headers — or a worker re-derives the entry point and guesses. A field that merely correlates with an entry point is a hint, not an attribution: anything that can invoke the job can reproduce it.
+- **Cardinality is the failure mode**: each label combination is a series. Labels come from small fixed sets (route template `/api/tasks/:id`, `status_class="5xx"`, provider). Never user IDs, emails, request IDs, raw URLs or error text: those go to logs and traces.
+- Percentiles, never averages: histograms, read p50/p95/p99.
 
-**Never log secrets, tokens, passwords, or full PII.** This is a hard rule from the `secrets-hygiene` skill — telemetry pipelines are a classic data-leak path. Allowlist fields; don't log whole request bodies.
+## 5. Tracing
 
-### 4. Metrics
+OpenTelemetry with auto-instrumentation (HTTP, gRPC, common DB clients), loaded before anything else. Manual spans only around meaningful units of work (`chargeProvider`) with the attributes on-call filters by. Propagate context across every async boundary (headers, queue metadata) or the trace dies at the gap. Low-rate head sampling by default; keep 100% of errors where tail sampling exists.
 
-For request-driven services, instrument **RED** on every endpoint and every external dependency: **R**ate (requests/sec), **E**rrors (failure rate), **D**uration (latency histogram, not average). For resources (queues, pools, hosts), use **USE**: **U**tilization, **S**aturation, **E**rrors.
+## 6. Alerting and runbooks
 
-As with tracing, the vendor-neutral path is the OpenTelemetry metrics API (same SDK and context as step 5). The example below uses Prometheus' `prom-client` — one common backend choice, not the only one; the RED/USE and cardinality rules are identical either way.
+Alert on symptoms users feel (error rate > 1% for 5 min, p99 > 2s, queue age > 10 min), not causes (CPU 85%, a pod restart, disk 70%: dashboards). Every alert:
+1. Is actionable; "it self-heals" means delete it.
+2. Links to a runbook.
+3. Has a threshold and duration justified by the SLO or history, not a guess.
+4. Is **page** (user-facing, now) or **ticket** (degradation, this week); a third tier becomes noise.
 
-```typescript
-import { Histogram } from 'prom-client';
+Runbook in `docs/runbooks/<alert>.md`, three lines minimum: **Means** (likely cause), **First check** (the query or command), **Escalate to**. Add steps only when the first check cannot decide; five steps for the three common causes beat twenty skimmed ones. Update it when closing every incident that used it.
 
-const httpDuration = new Histogram({
-  name: 'http_request_duration_seconds',
-  help: 'HTTP request duration',
-  labelNames: ['method', 'route', 'status_class'],  // '2xx', not '200'
-  buckets: [0.05, 0.1, 0.25, 0.5, 1, 2.5, 5],
-});
-```
+## 7. Verify the telemetry
 
-**Cardinality is the failure mode.** Every unique label combination is a separate time series. Labels must come from small, fixed sets (route template, status class, provider name). Never use user IDs, raw URLs, error messages, or other unbounded values as labels — that belongs in logs and traces.
+- Force an error in staging, find it by `requestId`, fields structured (not `[object Object]`).
+- Send test traffic: series appear with the expected labels and sane values.
+- Follow one request across services: no broken spans.
+- Fire each new alert once (temporarily lower threshold): right channel, working runbook link.
 
-```
-OK as label:    route="/api/tasks/:id"   status_class="5xx"   provider="stripe"
-NEVER a label:  user_id, email, request_id, full URL, error message text
-```
+## Done when
 
-Track averages never, percentiles always: an average hides the 1% of users having a terrible time. Use histograms and read p50/p95/p99.
+- [ ] On-call questions written, each signal maps to one
+- [ ] Logs structured with stable event names and a correlation ID; multi-entry sinks carry `entryPoint`, set at the start and propagated
+- [ ] No secrets, tokens or unredacted PII in actual output
+- [ ] RED metrics for every new endpoint and dependency, bounded labels, latency as a histogram
+- [ ] One request traceable end to end
+- [ ] Every new alert symptom-based, with a runbook, test-fired once
+- [ ] An induced staging failure was located from telemetry alone
 
-### 5. Distributed tracing
-
-Use OpenTelemetry — it's the vendor-neutral standard, and auto-instrumentation covers HTTP, gRPC, and common DB clients with near-zero code:
-
-```typescript
-// tracing.ts — must be imported before anything else
-import { NodeSDK } from '@opentelemetry/sdk-node';
-import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
-
-const sdk = new NodeSDK({
-  serviceName: 'checkout-service',
-  instrumentations: [getNodeAutoInstrumentations()],
-});
-sdk.start();
-```
-
-Add manual spans only around meaningful internal units of work (e.g., `applyDiscounts`, `chargeProvider`) and attach the attributes on-call will filter by. Propagate context across every async boundary — HTTP headers, queue message metadata — or the trace dies at the gap. Sample head-based at a low rate by default; keep 100% of errors if your backend supports tail sampling.
-
-### 6. Alerting
-
-Alert on **symptoms users feel**, not on causes:
-
-```
-SYMPTOM (page-worthy):           CAUSE (dashboard, not a page):
-error rate > 1% for 5 min        CPU at 85%
-p99 latency > 2s                 one pod restarted
-queue age > 10 min               disk at 70%
-```
-
-Cause-based alerts fire when nothing is wrong and miss failures you didn't predict. Symptom-based alerts fire exactly when users are hurt, regardless of the cause.
-
-Rules for every alert you create:
-
-1. **It must be actionable.** If the response is "ignore it, it self-heals", delete the alert.
-2. **It links to a runbook** — even three lines: what it means, first query to run, escalation path.
-3. **It has a threshold and duration** justified by the SLO or by historical data, not by a guess.
-4. Use two severities only: **page** (user-facing, act now) and **ticket** (degradation, act this week). A third tier becomes noise that trains people to ignore everything.
-
-#### Writing Runbooks
-
-Rule 2 above requires every alert to link to a runbook. A runbook's job is to answer three questions without requiring the reader to think: what is happening, what to check first, and who to call if that doesn't resolve it. Store in `docs/runbooks/` named after the alert.
-
-**Minimum viable runbook (three lines):**
-
-```markdown
-# Runbook: High Error Rate on /api/tasks
-**Means:** DB connection pool likely exhausted, or a bad deploy.
-**First check:** `SELECT count(*) FROM pg_stat_activity WHERE backend_type = 'client backend';`
-  — if count > pool limit, see Step 2. (Swap in the equivalent for your database.)
-**Escalate to:** #db-oncall or engineering on-call rotation.
-```
-
-**When to expand beyond three lines:** add steps only when the first check alone isn't enough to decide. A five-step runbook that covers the three most common causes is better than a twenty-step document that covers every edge case and gets skimmed.
-
-**Keep runbooks current.** Update the runbook as part of closing every incident it was used in — a stale runbook builds false confidence. If a step was wrong or missing, fix it before marking the incident resolved.
-
-### 7. Verify the telemetry itself
-
-Instrumentation is code; it can be wrong. Before calling the work done, trigger the paths and look at the actual output:
-
-- Force an error in staging → find it in the logs by `requestId`, confirm fields are structured (not `[object Object]`)
-- Send test traffic → confirm metric series appear with the expected labels and sane values
-- Follow one request across services in the tracing UI → no broken spans
-- Fire each new alert once (lower the threshold temporarily) → confirm it reaches the right channel and the runbook link works
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "I'll add logging after it works" | "After" becomes "after the first incident", which is the most expensive moment to discover you're blind. Instrument as you build. |
-| "More logs = more observability" | Unstructured noise makes incidents slower, not faster. Three queryable events beat three hundred prose lines. |
-| "console.log is fine for now" | Unstructured output can't be filtered, correlated, or alerted on. The structured logger costs five extra minutes once. |
-| "We can just look at the dashboards when something breaks" | Dashboards built without defined questions show you everything except the answer. Start from on-call questions. |
-| "Alert on everything important, we'll tune later" | A noisy pager trains people to ignore it. The tuning never happens; the missed real page does. |
-| "User ID as a metric label makes debugging easier" | It also makes your metrics backend fall over. High-cardinality lookups belong in logs and traces. |
-| "Tracing is overkill for our two services" | Two services already means cross-service latency questions logs can't answer. Auto-instrumentation makes the cost trivial. |
-
-## Red Flags
-
-- A feature PR with retries, queues, or external calls and zero new telemetry
-- Log lines built by string interpolation instead of structured fields
-- No correlation/request ID — each log line is an orphan
-- One log stream fed by a scheduler, a webhook, and manual runs, with no field naming which one produced the line
-- Metrics labeled with user IDs, raw URLs, or error message text (cardinality bomb)
-- Latency tracked as an average with no percentiles
-- Alerts that fire daily and get acknowledged without action
-- Alerts on causes (CPU, memory) paging humans while user-facing error rate is unmonitored
-- Secrets, tokens, or full request bodies appearing in logs
-- "It works on my machine" as the only evidence a production feature is healthy
-
-## Verification
-
-After instrumenting a feature, confirm:
-
-- [ ] The on-call questions for this feature are written down, and each signal maps to one
-- [ ] All log output is structured (JSON), with stable event names and a correlation ID on every line
-- [ ] Every log sink written by more than one entry point carries an entry-point field, set where the run starts and propagated with the correlation ID rather than inferred downstream
-- [ ] No secrets, tokens, or unredacted PII in any log line (spot-check actual output)
-- [ ] RED metrics exist for every new endpoint and every external dependency, with bounded label sets
-- [ ] Latency is a histogram; p95/p99 are queryable
-- [ ] A single request can be followed end-to-end in the tracing UI without broken spans
-- [ ] Every new alert is symptom-based, has a runbook link, and was test-fired once
-- [ ] An induced failure in staging was located via telemetry alone, without reading the source
-
-For the at-a-glance version of this list, including the pre-launch instrumentation gate, see `references/shared/observability-checklist.md`.
+Pre-launch gate and at-a-glance list: `references/shared/observability-checklist.md`.
