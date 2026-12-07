@@ -19,3 +19,4 @@
 - Size: SKILL.md 12,124 characters (above the 8,000 warning threshold); references/ 172,975 characters (44 files), loaded on demand; signal-forms.md alone weighs 27,836 bytes.
 
 Additional modification (2026-12-05, zero emoji rule): green check mark replaced by GOOD, red cross by BAD, rocket by Go, plain check mark by OK in: references/di-fundamentals.md, references/injection-context.md, references/pipes.md, references/signals-overview.md.
+- Distilled on 2026-12-07 (skill `curate`): SKILL.md 12,124 -> 6,676 characters, description unchanged. The 44 'Read X' bullets turned into one topic-to-file table (all 44 references still linked, none orphaned); the three-step ng new protocol compacted; the forms contradiction listed in Warnings resolved inside the skill (the version and project rule wins over signal-forms.md). Kept: version check, CLI scaffolding, mandatory ng build, template-expression, forms and pipes rules. references/ untouched. Pending review by Victor.
