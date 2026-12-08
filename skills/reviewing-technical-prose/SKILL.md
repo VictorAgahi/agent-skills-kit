@@ -14,6 +14,8 @@ Editing is diagnosis. Every edit names the concrete defect it fixes; the smalles
 
 Review the full document, never a summary of it.
 
+Read it cold. When this session already discussed, outlined or drafted the document, hand the review to a fresh read-only subagent that receives only the document text and this skill; if no subagent is available, say at the top of the report that the read is warm. A warm reader fills gaps from memory and misses where the text loses a first reader.
+
 ## When to invoke, and not
 
 Invoke when reviewing or rewriting someone else's technical text, when producing a findings report on a document, and as the final pass before delivering anything you wrote yourself. Do NOT invoke for code review (only the prose in it), and do not use a review pass to relitigate settled decisions, expand scope, or restyle a document onto your own preferences.

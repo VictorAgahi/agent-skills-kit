@@ -59,7 +59,7 @@ python3 ~/Developer/skills/skills.py remove adr                  # delete an ins
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
 - Avoid `add --tag`: a tag installs everything, including outside the stack (`add` warns beyond 12 skills).
-- Installed by name, on demand: `handoff`, `grilling`, `grill-me`, `writing-for-agents`, `icm-architect`, `stack-setup`. Heavy import, never in a batch: `cloudflare-one` (26 139 characters on every trigger).
+- Installed by name, on demand: `handoff`, `grilling`, `grill-me`, `be-delusional`, `move-37`, `writing-for-agents`, `icm-architect`, `stack-setup`. Heavy import, never in a batch: `cloudflare-one` (26 139 characters on every trigger).
 
 ## Plugins
 
@@ -130,6 +130,7 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 | Chris Banes | `chrisbanes/skills` | `179a4a5` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
 | Paul Hudson | `twostraws/SwiftUI-Agent-Skill` | `f2920b6` | MIT | `swiftui-pro` |
 | Lauren Tan | `uw-loci/agent-skills` | `4eec612`, `dc3a188` | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
+| Dan McAteer | `DannyMac180/skills` | `4f66c0a` | MIT | `be-delusional` (with `be-ambitious`), `move-37`; rules taken into `curate` (`earn-your-tokens`) and `reviewing-technical-prose` (`slop-cold-read`) |
 | Lauren Tan | `cursor/plugins` (pstack) | `2f87c85`, `ecaecf2` | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
 | dbt Labs | `dbt-labs/dbt-agent-skills` | `b8facde` | Apache-2.0 | `using-dbt-for-analytics-engineering` |
 | FastAPI | `fastapi/fastapi` | `0124309` | MIT | `fastapi` |

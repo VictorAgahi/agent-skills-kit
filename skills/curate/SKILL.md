@@ -31,6 +31,11 @@ Cut, or move to `references/` when it is still useful on demand:
 - Repetition: the same rule restated as rationalization, red flag and checklist item. Keep one form, usually the rule plus one checklist line.
 - Long code examples (references), arbitrary numbers without a source (drop or label them).
 
+Sort every claim of the import (and of any skill being shortened) into one of three buckets (from `earn-your-tokens`, DannyMac180/skills at 4f66c0a, MIT):
+- **Restates code**: repeats types, layout, scripts or config the repo already answers. Delete.
+- **Enforceable**: a test, lint, type or CI check can catch it. Write the check, make it pass on the clean repo and fail on a violation, then delete the prose.
+- **Irreducible**: a judgment call no check catches. Keep, tightened.
+
 Then:
 - Target under 8 000 characters for `SKILL.md` (counted in characters, as the test does, not bytes), ideally 4 000 to 6 000.
 - Leave the description unchanged: it drives routing, and `measure.py` measured it. Change it only with a rerun of `python3 measure.py`.
