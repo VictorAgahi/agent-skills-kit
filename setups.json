@@ -92,6 +92,7 @@
     "performance": {"detect": {}, "skills": ["performance-optimization", "observability-and-instrumentation"], "plugins": []},
     "api-design": {"detect": {}, "skills": ["api-and-interface-design"], "plugins": []},
     "ci-efficiency": {"detect": {}, "skills": ["github-actions-efficiency"], "plugins": []},
+    "factory": {"detect": {}, "skills": ["to-spec", "tdd", "diagnosing-bugs", "adr", "create-verification-skill", "maintain-verification-skill", "interrogate", "blast-radius", "pr"], "plugins": []},
     "review-and-docs": {
       "detect": {},
       "skills": ["receiving-code-review", "technical-writing", "reviewing-technical-prose", "pr"],
