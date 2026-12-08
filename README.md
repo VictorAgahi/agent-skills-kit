@@ -49,6 +49,7 @@ python3 ~/Developer/skills/skills.py setup --skip infra-docker --only base front
 python3 ~/Developer/skills/skills.py add adr grilling            # a skill outside the proposal, by name
 python3 ~/Developer/skills/skills.py add adr --link              # symlink instead of a copy
 python3 ~/Developer/skills/skills.py update                      # refresh unmodified copies
+python3 ~/Developer/skills/skills.py remove adr                  # delete an installed skill (a local change is kept without --force)
 ```
 
 - Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`, `correct`, `principle-build-the-lever`.

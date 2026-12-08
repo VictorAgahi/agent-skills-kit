@@ -45,10 +45,23 @@ assert skills.main(["add", "--tag", "security", "--to", str(d)]) == 0 and (d / "
 skills.main(["update", "--to", str(d)])
 assert (d / "adr" / "SKILL.md").read_text() == "modifie"  # local modification preserved
 assert skills.main(["add", "conventions", "--link", "--to", str(d)]) == 0 and (d / "conventions").is_symlink()
+# remove: a local change is kept without --force; a clean copy and a link are deleted and leave the lock
+assert skills.main(["remove", "adr", "--to", str(d)]) == 1 and (d / "adr").exists()
+assert skills.main(["remove", "secrets-hygiene", "conventions", "--to", str(d)]) == 0
+assert not (d / "secrets-hygiene").exists() and not (d / "conventions").exists() and (skills.LIB / "conventions" / "SKILL.md").exists()  # a link removal leaves the library intact
+assert "secrets-hygiene" not in skills.load_lock(d) and skills.main(["remove", "nope", "--to", str(d)]) == 1
+assert skills.main(["remove", "adr", "--force", "--to", str(d)]) == 0 and not (d / "adr").exists()
+# user-invoked skills do not count toward the routable warning: more than 12 folders, few routable
+few, out = Path(tempfile.mkdtemp()) / "skills", io.StringIO()
+uninvoked = [n for n, m in lib.items() if not m["routable"]]
+mix = uninvoked + [n for n, m in lib.items() if m["routable"]][:skills.MAX_SKILLS + 1 - len(uninvoked) + 1]
+with contextlib.redirect_stdout(out):
+    assert skills.main(["add", *mix, "--to", str(few)]) == 0
+assert len(mix) > skills.MAX_SKILLS and "routable skills in this project" not in out.getvalue(), out.getvalue()[-300:]
 big, out = Path(tempfile.mkdtemp()) / "skills", io.StringIO()
 with contextlib.redirect_stdout(out):
     assert skills.main(["add", "--tag", "general", "--to", str(big)]) == 0
-assert f"more than {skills.MAX_SKILLS} skills" in out.getvalue() and "--tag installs every" in out.getvalue()  # too many skills: warning
+assert f"more than {skills.MAX_SKILLS} routable skills" in out.getvalue() and "--tag installs every" in out.getvalue()  # too many skills: warning
 with contextlib.redirect_stdout(out := io.StringIO()):
     skills.main(["list"])
 assert "a catalogue, not a list to install" in out.getvalue()

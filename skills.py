@@ -4,6 +4,8 @@
   skills.py list [--tag T]                list (name, tags, description)
   skills.py add NAME... [--tag T] [--link] [--to DIR] [--force]
   skills.py update [--to DIR]             refresh copied skills that were not modified locally
+  skills.py remove NAME... [--to DIR] [--force]   delete installed skills; a local change or a skill not installed
+                                          by this script is kept unless --force
   skills.py detect [--dir DIR] [--with SETUP...]   read-only: setups.json setups found in DIR, proposed skills
   skills.py setup [--dir DIR] [--with SETUP...] [--only NAME...] [--skip NAME...] [--yes] [--to DIR]
                                           same proposal, then install (like add) after confirmation
@@ -182,6 +184,7 @@ def main(argv=None):
     ad = sub.add_parser("add"); ad.add_argument("names", nargs="*"); ad.add_argument("--tag")
     ad.add_argument("--link", action="store_true"); ad.add_argument("--to"); ad.add_argument("--force", action="store_true")
     up = sub.add_parser("update"); up.add_argument("--to")
+    rm = sub.add_parser("remove"); rm.add_argument("names", nargs="+"); rm.add_argument("--to"); rm.add_argument("--force", action="store_true")
     hk = sub.add_parser("hooks"); hk.add_argument("--stack", action="store_true"); hk.add_argument("--print", dest="only_print", action="store_true")
     hk.add_argument("--to", default="~/.claude/hooks/skills")
     a = p.parse_args(argv)
@@ -223,14 +226,31 @@ def main(argv=None):
             if h:
                 lock[n] = h
         save_lock(dest, lock)
-        # routing depends on the total loaded, not on what was just added
-        total = sum((d / 'SKILL.md').exists() for d in dest.iterdir())
-        print(f"{total} skills in {dest} (excluding global skills and plugins)")
-        if total > MAX_SKILLS:
-            print(f"warning: more than {MAX_SKILLS} skills in this project: model skill selection degrades, remove those the task does not need")
+        # routing depends on the total the model can pick from, not on what was just added;
+        # a user-invoked skill (disable-model-invocation) costs no routing
+        here = [meta(d) for d in dest.iterdir() if (d / "SKILL.md").exists()]
+        routable = sum(m["routable"] for m in here)
+        print(f"{len(here)} skills in {dest}, {routable} routable (excluding global skills and plugins)")
+        if routable > MAX_SKILLS:
+            print(f"warning: more than {MAX_SKILLS} routable skills in this project: model skill selection degrades, remove those the task does not need (skills.py remove NAME)")
         if a.tag:
             print("warning: --tag installs every skill of the tag, even outside the stack; prefer `skills.py detect` then `setup`")
         return 0
+    if a.cmd == "remove":
+        status = 0
+        for n in dict.fromkeys(a.names):
+            out = dest / n
+            if not (out.exists() or out.is_symlink()):
+                print(f"{n}: not installed in {dest}"); status = 1; continue
+            kept = "not installed by this script" if n not in lock and not out.is_symlink() else \
+                   "modified locally" if n in lock and not out.is_symlink() and digest(out) != lock[n] else ""
+            if kept and not a.force:
+                print(f"{n}: {kept}, kept (--force to delete)"); status = 1; continue
+            shutil.rmtree(out) if out.is_dir() and not out.is_symlink() else out.unlink()
+            lock.pop(n, None)
+            print(f"{n}: removed from {dest}")
+        save_lock(dest, lock)
+        return status
     for n, h in lock.items():  # update
         if n not in lib:
             print(f"{n}: not in the library"); continue
