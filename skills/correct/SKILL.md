@@ -17,6 +17,7 @@ Choose the matching entry mode:
 
 - **Specific correction supplied:** If the user names a mistake they just caught (or points to one in this session), focus on that mistake class first and check git history to see if it has occurred before.
 - **Repository audit (bare `/correct`):** Read recent commits, reverts, review comments, repo agent instruction files, and comments that explain workarounds. Group repeated mistakes into classes. A class counts once it has happened twice. If no clear repeated mistake classes appear, report that and ask the user which mistake they want to encode.
+- **Prose audit (`/correct prose`):** Inventory agent-facing prose in scope (`AGENTS.md`, `CLAUDE.md`, rules, skills, spec docs) with byte sizes before and after. Classify each claim, not each file: restates code or types, mechanically enforceable, or judgment call. Delete restatements; convert enforceable claims with step 2 and delete the replaced prose (never leave it beside the check). Keep operational, risk and security guardrails until real enforcing code passes. Shrink always-on root files to what checks cannot catch; move task-specific judgment to on-demand skills. Prune surviving prose by blinded ablation only when the user asks: pre-register the prune rule, 3 replicates per condition, grade blinded diffs (headless protocol in `plugins/README.md`, template `measure.py`).
 
 For durable workflow lessons that belong in the skill files themselves rather than repository code, tests, or lint checks, use the `learn` skill instead.
 

@@ -53,7 +53,7 @@ python3 ~/Developer/skills/skills.py update                      # refresh unmod
 
 - Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`, `correct`, `principle-build-the-lever`.
 - Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`, `renovate`.
-- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`.
+- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`, `factory` (software factory line: `docs/software-factory-2026-12-07.md`).
 - Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
@@ -109,7 +109,7 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 
 | Author | Repository | Commit | License | Skills |
 |---|---|---|---|---|
-| Matt Pocock | `mattpocock/skills` | `58af1d7`, `b2fb441` (`grilling`, `handoff`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr` |
+| Matt Pocock | `mattpocock/skills` | `58af1d7`, `b2fb441` (`grilling`, `handoff`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr`, `to-spec` (with `to-tickets`) |
 | Cloudflare | `cloudflare/skills` | `47dfc2c` | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
 | Jake Van Clief | `RinDig` | `8bc2f56` | MIT | `icm-architect` |
 | Anthropic | `anthropics/skills` | `c82f95b` | Apache-2.0 | `frontend-design` |
@@ -128,8 +128,8 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 | Lukas Niessen | `LukasNiessen/kubernetes-skill` | `34f93c1` | MIT | `kubernetes-skill` |
 | Chris Banes | `chrisbanes/skills` | `179a4a5` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
 | Paul Hudson | `twostraws/SwiftUI-Agent-Skill` | `f2920b6` | MIT | `swiftui-pro` |
-| Lauren Tan | `uw-loci/agent-skills` | `4eec612` | MIT | `correct` |
-| Lauren Tan | `cursor/plugins` (pstack) | `2f87c85` | MIT | `principle-build-the-lever` |
+| Lauren Tan | `uw-loci/agent-skills` | `4eec612`, `dc3a188` | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
+| Lauren Tan | `cursor/plugins` (pstack) | `2f87c85`, `ecaecf2` | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
 | dbt Labs | `dbt-labs/dbt-agent-skills` | `b8facde` | Apache-2.0 | `using-dbt-for-analytics-engineering` |
 | FastAPI | `fastapi/fastapi` | `0124309` | MIT | `fastapi` |
 | Svelte | `sveltejs/ai-tools` | `5c3ad9b` | MIT | `svelte-core-bestpractices` |
