@@ -6,7 +6,7 @@ A skills library for coding agents (`SKILL.md` format, Claude Code and compatibl
 
 ## Why this repository
 
-Installing many skills costs context, adds third-party text to every session and, according to several preprints, degrades the choice of the right skill beyond 20 to 30. This repository takes the opposite approach:
+Installing many skills costs context, adds third-party text to every session and, according to one preprint on GPT-4o models (arXiv 2601.04748), degrades the choice of the right skill beyond 20 to 30. Claude Code also drops skill descriptions once their listing exceeds a budget, 1 % of the context window by default (https://code.claude.com/docs/en/skills, read 2026-12-24). This repository takes the opposite approach:
 
 - **A catalogue, not a bundle.** The library holds more than 50 skills, but a project only receives the base set and what its stack justifies (12 at most, by convention).
 - **Pinned and read imports.** Every third-party skill is copied at a specific commit (40-character SHA), read in full, with its source, license and modifications in `SOURCE.md`.
@@ -30,7 +30,7 @@ No dependencies: standard Python 3. Skills are copied into `<project>/.claude/sk
 
 | Path | Role |
 |---|---|
-| `skills/` | 10 skills written here and more than 40 pinned imports |
+| `skills/` | 11 skills written here and 55 pinned imports |
 | `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
 | `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
 | `hooks/` | context and token measurement scripts, never installed automatically |
@@ -87,7 +87,7 @@ Argued refusals. The evidence comes from studies that are often single, on other
 - No skill or hook that deletes or rewrites history mid-session (cheaper in 0 of 42 evaluations with caching, arXiv 2610.35496, preprint read as abstract only, single study).
 - Skills, `AGENTS.md` and `CLAUDE.md` change at the end of a session: they sit in the cached prefix (Anthropic documentation).
 - No external memory layer in place of markdown and grep (arXiv 2507.05257, peer-reviewed: ICLR 2026 poster).
-- No multi-agent orchestration by default for code (-0.3 % on average, arXiv 2512.08296v3, preprint).
+- No multi-agent orchestration by default for code (-0.3 % on average with a very wide spread, arXiv 2512.08296v3, preprint; on Sonnet 5 and Gemini 3.8 Flash a tuned single agent matched or beat every multi-agent system tested, arXiv 2612.28759, preprint). Claude Code now ships the machinery (workflows, subagents that spawn subagents): available is not a reason to use it.
 
 ## Contributing
 
