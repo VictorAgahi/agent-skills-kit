@@ -40,7 +40,7 @@ Accepting `Idempotency-Key` is the contract; honoring it is where money is lost.
 - **Claim atomically**: `SELECT` then `INSERT` is a race. Insert `{key, state: 'in_progress', requestHash}` and let the unique constraint pick the winner; on a unique violation, replay or reject; then call out and store the result. A store that cannot enforce uniqueness in one operation cannot back this.
 - **Guard the payload**: same key with a different body fails loudly (`422 IDEMPOTENCY_KEY_REUSED`), never replays the first response.
 - **In-flight duplicates, chosen on purpose**: reject with `409` (simplest, safest), wait for the result with a bound, or `202` with a status URL for long effects. Never let the second through because the first "seems stuck".
-- **Three outcomes: success, failure, unknown.** A timeout says nothing about whether the effect applied: record the intent before calling out, so a crash leaves evidence to resolve rather than a silent duplicate.
+- **Three outcomes: success, failure, unknown.** A timeout says nothing about whether the effect applied: record the intent before calling out, so a crash leaves evidence to resolve rather than a silent duplicate. A definitive refusal (card declined) is a final answer: store it as failed so retries replay it; on a timeout or dropped connection leave the key `in_progress` until it is resolved.
 - **Retention from the longest retry chain**, not disk cost: keys outlive every re-delivery path, dead-letter replays and provider dispute windows included (a 24 h TTL behind a 7-day DLQ is a duplicate waiting).
 - No queue is exactly-once across a consumer crash: design for at-least-once with idempotent processing. Duplicates are correlated: they spike when a dependency degrades, when they cost most.
 
