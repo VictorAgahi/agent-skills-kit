@@ -19,7 +19,7 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below.
 
-4. Split it into tickets (section "Tickets" below), quiz the user on the breakdown, then write both to the target.
+4. Split it into tickets (section "Tickets" below), pass each through the entry filter, quiz the user on the breakdown, then write both to the target.
 
 <spec-template>
 
@@ -92,7 +92,27 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A wide refactor is one mechanical change (rename a column, retype a shared symbol) whose blast radius fans across the whole codebase, so no vertical slice can land green. Sequence it as **expand-contract**: first expand (add the new form beside the old so nothing breaks); then migrate the call sites in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, CI green batch to batch; finally contract (delete the old form once no caller remains), blocked by every migrate batch. When even the batches cannot stay green alone, let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-Present the breakdown as a numbered list (title, blocked by, what it delivers) and ask: does the granularity feel right, are the blocking edges correct, should any ticket be merged or split? Iterate until the user approves.
+### Entry filter
+
+Run it on every ticket, including one that arrives alone (a bug report, an issue):
+
+1. **Is the need real, today?** Reproduce the bug or show the gap in the current tree. "Nothing to do" (already fixed, already covered, not reproducible) is a successful result: write the evidence and close the ticket. Partly fixed is not fixed: name what remains.
+2. **What is implicit?** List what the request does not say and the code or the product forces (existing callers, empty and error states, permissions, limits). Settle facts yourself; group the decisions into one batch of questions for the user.
+3. **Which proofs are required?** Add them by rule, not by judgment, from the ticket's type, the areas it touches and its words:
+
+| Trigger | Proof added to the ticket |
+|---|---|
+| Bug | A test that fails before the fix and passes after |
+| New endpoint, job or external call | A test that induces the failure and finds the log or metric naming it |
+| Logging, or personal or secret data | A test that sends a marked fake secret and does not find it in the output |
+| Auth, roles, sharing, any data with an owner | A test where the wrong user is refused, next to the right one allowed |
+| Schema or stored format | The previous version of the app passes its tests on the migrated data |
+| Public interface or wide refactor | The callers' tests, unchanged |
+| A coding norm | The lint, type or CI rule that enforces it, not a sentence |
+
+4. **Does it fit one context window?** If not, split it.
+
+Present the breakdown as a numbered list (title, blocked by, what it delivers, proofs) and ask: does the granularity feel right, are the blocking edges correct, should any ticket be merged or split? Put the questions of step 2 in the same message. Iterate until the user approves.
 
 Ticket shape (a section of the spec file, or one issue each, published blockers first so edges reference real numbers):
 
@@ -104,8 +124,10 @@ Ticket shape (a section of the spec file, or one issue each, published blockers 
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+**Start from:** the module, symbol or entry point where the work begins, by name, if known.
+
+- [ ] Acceptance criterion 1 (observable behaviour)
+- [ ] Proof required by the entry filter: the command that shows it
 
 </ticket-template>
 

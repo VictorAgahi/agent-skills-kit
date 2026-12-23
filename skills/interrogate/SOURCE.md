@@ -9,4 +9,5 @@
   - fan-out: 1 adversary by default, N subagents only when the user asks (was `parallel_subagents`, default 2, from `develop-config.md`); description adjusted to match.
   - links to `in-your-own-words`, `prove-it-works`, `verify-against-ground-truth`, `separate-before-serializing-shared-state` (not in this library) replaced by one inline sentence each; `/audit-comments` pointer and the model-fallback output removed.
   - LICENSE from the repository root added. Everything else is identical to the source.
-- Size: SKILL.md 3,332 characters.
+  - 2026-12-24: section "After the fixes" (one resumed pass on the delta, two rounds at most) and the "Unstated" output line written here. Reasons and evidence: docs/software-factory-2026-12-24.md, section 4.
+- Size: SKILL.md 3,951 characters (3,332 at import).

@@ -10,4 +10,5 @@
   - tracker: `/setup-matt-pocock-skills` and the `ready-for-agent` label removed (not in this library); output goes to `docs/specs/<slug>.md` by default, GitHub issues only on request and shown first.
   - non-ASCII characters of to-tickets (arrows, en dash, ellipsis) replaced or removed.
   - LICENSE from the repository root added. Everything else is identical to the source.
-- Size: SKILL.md 5,455 characters.
+  - 2026-12-24: section "Entry filter" written here (need, implicit requirements, proofs by rule, size), "Start from" and a proof line added to the ticket template. Reasons and evidence: docs/software-factory-2026-12-24.md, section 3.
+- Size: SKILL.md 7,211 characters (5,455 at import).
