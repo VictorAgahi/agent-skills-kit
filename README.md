@@ -54,7 +54,7 @@ python3 ~/Developer/skills/skills.py remove adr                  # delete an ins
 
 - Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`, `correct`, `principle-build-the-lever`.
 - Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`, `renovate`.
-- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`, `factory` (software factory line: `docs/software-factory-2026-12-07.md`).
+- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`, `factory` (software factory line: design rules in `docs/software-factory-2026-12-24.md`, stage table and history in `docs/software-factory-2026-12-07.md`).
 - Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
