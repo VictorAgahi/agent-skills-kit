@@ -1,9 +1,10 @@
 # Source
 
 - Repository: https://github.com/jakubkrehel/skills (MIT license, "Copyright (c) 2026 Jakub Krehel", root LICENSE copied into this folder)
-- Pinned commit: 672ae44ace6aaed65b86cbb1e2fd6fbea0e79578
+- Pinned commit: 2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a
 - Original path: skills/better-writing
 - Read in full on 2026-12-05 before import (SKILL.md, patterns.md, reporting.md, agents/openai.yaml). Text only: no script, no network call, no command execution, no hook, no telemetry, no remote fetch at run time, no prompt injection. The search examples (`t(`, `locales/**/*.json`) describe reading the project, nothing is executed. Detector evolve.suspect found nothing in any file; no invisible Unicode or emoji (only ellipsis and euro sign).
 - Modifications: description completed with a "Use when ..." clause (original sentence kept as is); tags line added to the frontmatter; LICENSE from the repository root copied (the folder had none); agents/ folder (config of another tool) not copied. The body is identical to the original: the references to sibling skills that were not imported (better-typography, better-layout, better-interface in reporting.md) are left as is; better-accessibility and better-colors are imported.
 - Size: SKILL.md 8,905 characters; folder 13,844 characters (all files including LICENSE, excluding SOURCE.md).
 - Distilled on 2026-12-07 (skill `curate`): SKILL.md 8,905 -> 5,887 characters, description unchanged. Cut: the per-rule prose that the final detection table already states, the empty-state HTML example (kept as one sentence), the tone table (one line), references to the non-imported better-typography and better-layout skills (now 'other skills'). Kept: inventory step, every rule (voice, whole strings, verb-first buttons, links, toggles, placeholders, errors, undo vs confirmation, empty states), the detection table, verification and links to patterns.md and reporting.md (untouched).
+- Updated on 2026-12-24 from 672ae44ace6a to 2c72762dbc0c (upstream diff read in full): reviewed, not taken: rewording only. SKILL.md 5,887 characters.

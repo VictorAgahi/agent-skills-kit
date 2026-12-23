@@ -1,7 +1,7 @@
 # Source
 
 - Repository: https://github.com/bmad-labs/skills (MIT license, see LICENSE; copyright 2025 BMAD Labs)
-- Pinned commit: 16381ecb76b71d2b4d51f9519de7df6ff9eb090d
+- Pinned commit: c8de4cb1aa940a3eea668ba0fb0a9a7724d65884
 - Original path: skills/release-please
 - Read in full on 2026-12-05 before import: SKILL.md, references/ (commit-conventions.md, config-options.md, workflow-templates.md), evals/evals.json and LICENSE. Checked: no script, no hook, no telemetry, no invisible Unicode; the workflow examples pass inputs through `env:` (good hygiene against shell injection). Network: only in the suggested workflows (GitHub actions, publishing to npm, PyPI, Maven Central, crates.io, ghcr.io), nothing is launched by the skill itself.
 - Modifications:
@@ -21,3 +21,4 @@
   - The npm template uses `NPM_TOKEN` in addition to `id-token: write`; npm trusted publishing (OIDC) without a token is not described.
 - Size: SKILL.md 11,436 characters (above the 8,000 warning threshold); references/ about 37,000 characters loaded on demand.
 - Distilled on 2026-12-07 (skill `curate`): SKILL.md 11,436 -> 5,276 characters, description unchanged. Moved out: the inline Node to npm workflow, config JSON and idempotent-publish script, all already in references/workflow-templates.md sections 1 and 2; the manifest table, questions, options table and best-practice sections compacted into lists; the references table dropped (each reference is named where it is used). Added one explicit rule the templates already follow: actions pinned by SHA. Kept: commit assistance flow, setup protocol, bump table, every best practice and troubleshooting case. references/ untouched.
+- Updated on 2026-12-24 from 16381ecb76b7 to c8de4cb1aa94 (upstream diff read in full): folder identical at both commits (git diff on the path); the SHA moves so that upstream.py stops reporting it as unsure. SKILL.md 5,276 characters.

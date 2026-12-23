@@ -1,7 +1,7 @@
 # Source
 
 - Repository: https://github.com/angular/angular (MIT license, see LICENSE; copyright 2010-2026 Google LLC; official skill of the Angular team). The same skill is published in angular/skills, a repository with no license file: copy taken from angular/angular.
-- Pinned commit: 6d706a2c4c62f88bb7b65e4106c1103cc39205e3 (commit of 2026-12-04)
+- Pinned commit: 313f1287caa4ea7f44faadbf74f3b4996c2e3682
 - Original path: skills/dev-skills/angular-developer
 - Read in full on 2026-12-05 before import: SKILL.md and the 44 files of references/ (components, inputs, outputs, host, naming, queries, defer, error boundary, signals, linkedSignal, resource, effects, HTTP, three kinds of forms, DI (5 files), pipes, Angular Aria, routing (10 files), styles, animations, Tailwind, tests (4 files), CLI, migrations, MCP, environment configuration). Checked: no script, no hook, no telemetry, no download piped to a shell, no instruction-override text, no invisible Unicode.
 - Execution and network (instructions of the skill, nothing runs on its own):
@@ -20,3 +20,4 @@
 
 Additional modification (2026-12-05, zero emoji rule): green check mark replaced by GOOD, red cross by BAD, rocket by Go, plain check mark by OK in: references/di-fundamentals.md, references/injection-context.md, references/pipes.md, references/signals-overview.md.
 - Distilled on 2026-12-07 (skill `curate`): SKILL.md 12,124 -> 6,676 characters, description unchanged. The 44 'Read X' bullets turned into one topic-to-file table (all 44 references still linked, none orphaned); the three-step ng new protocol compacted; the forms contradiction listed in Warnings resolved inside the skill (the version and project rule wins over signal-forms.md). Kept: version check, CLI scaffolding, mandatory ng build, template-expression, forms and pipes rules. references/ untouched.
+- Updated on 2026-12-24 from 6d706a2c4c62 to 313f1287caa4 (upstream diff read in full): 17 files; taken as is in references/ (new lazy-loading-services.md; router resources in data-resolvers.md; corrections to signal-forms, host binding priority, injector modifiers, guard order, view transitions); in SKILL.md, one row added and one extended in the reference table. SKILL.md 6,829 characters.

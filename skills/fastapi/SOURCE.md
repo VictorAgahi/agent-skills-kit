@@ -1,7 +1,7 @@
 # Source
 
 - Repository: https://github.com/fastapi/fastapi (MIT license, see LICENSE; copyright 2018 Sebastian Ramirez; official skill of the FastAPI team)
-- Pinned commit: 0124309edd2a59c8413716739e267c4f4e6e2d14
+- Pinned commit: 7cc661ea2f63568045e62e654fb1f5dc7beabc71
 - Original path: fastapi/.agents/skills/fastapi
 - Read in full on 2026-12-05 before import: SKILL.md and the 8 files of references/ (dependencies, fastapi-cloud, other-tools, parameter-models, path-operations, pydantic, responses, streaming). Checked: no script, no hook, no telemetry sent by the skill, no download piped to a shell, no instruction-override text, no invisible Unicode. Only possible network calls: links to the fastapi.tiangolo.com documentation, to read as needed; the OpenTelemetry section explains how to export traces and metrics to a collector chosen by the project (configuration, not something the skill sends). Vendor steering found then removed (see Modifications): promotion of FastAPI Cloud (paid service of the FastAPI team) and preferences for Asyncer and SQLModel, two libraries by the same author as FastAPI.
 - Modifications:
@@ -20,3 +20,4 @@
   - The fastapi/fastapi repository has 2 published advisories on the library itself (not read, unrelated to the skill).
 - Size: SKILL.md 12,775 characters after edits (above the 8,000 warning threshold); references/ 15,940 characters (7 files), loaded on demand.
 - Distilled on 2026-12-07 (skill `curate`): SKILL.md 12,775 -> 5,555 characters, description unchanged. Cut: the Quick Reference list (each line repeated a section), most full code examples (kept: Annotated with a dependency alias, SSE), the duplicated Tooling and Other Libraries sections. Moved into the skill: the version check and the async-mixing advice from Warnings. Kept: every rule (CLI and entrypoint, Annotated, no Ellipsis, no RootModel, return types, deprecated responses, router-level parameters, dependencies and max_concurrency, async vs sync, body limits with all their semantics, streaming, frontend, SDK generation, OpenTelemetry, tooling). references/ untouched.
+- Updated on 2026-12-24 from 0124309edd2a to 7cc661ea2f63 (upstream diff read in full): upstream rewrote the skill, shorter. Taken: the shortened references/, the new references/upgrading.md, `scope="lifespan"` and HTTPX2 in SKILL.md. Not taken: the new SKILL.md and description (this copy is already distilled, a new description needs a rerun of measure.py), FastAPI Cloud, Asyncer and SQLModel (vendor steering, as before; the session example of dependencies.md imports SQLAlchemy instead), the preference for a module-level app over a factory (project decision). SKILL.md 5,975 characters.

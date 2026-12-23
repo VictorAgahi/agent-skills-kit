@@ -6,7 +6,7 @@ A skills library for coding agents (`SKILL.md` format, Claude Code and compatibl
 
 ## Why this repository
 
-Installing many skills costs context, adds third-party text to every session and, according to several preprints, degrades the choice of the right skill beyond 20 to 30. This repository takes the opposite approach:
+Installing many skills costs context, adds third-party text to every session and, according to one preprint on GPT-4o models (arXiv 2601.04748), degrades the choice of the right skill beyond 20 to 30. Claude Code also drops skill descriptions once their listing exceeds a budget, 1 % of the context window by default (https://code.claude.com/docs/en/skills, read 2026-12-24). This repository takes the opposite approach:
 
 - **A catalogue, not a bundle.** The library holds more than 50 skills, but a project only receives the base set and what its stack justifies (12 at most, by convention).
 - **Pinned and read imports.** Every third-party skill is copied at a specific commit (40-character SHA), read in full, with its source, license and modifications in `SOURCE.md`.
@@ -30,7 +30,7 @@ No dependencies: standard Python 3. Skills are copied into `<project>/.claude/sk
 
 | Path | Role |
 |---|---|
-| `skills/` | 10 skills written here and more than 40 pinned imports |
+| `skills/` | 11 skills written here and 55 pinned imports |
 | `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
 | `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
 | `hooks/` | context and token measurement scripts, never installed automatically |
@@ -54,7 +54,7 @@ python3 ~/Developer/skills/skills.py remove adr                  # delete an ins
 
 - Base set (`base`): `learn`, `playbook`, `okf-bundle`, `conventions`, `secrets-hygiene`, `repo-upkeep`, `correct`, `principle-build-the-lever`.
 - Detected setups: `frontend`, `backend`, `postgres`, `infra-docker`, `terraform`, `github-actions`, `cloudflare`, `security`, `angular`, `vue`, `svelte`, `nextjs`, `fastapi`, `android-compose`, `swiftui`, `dbt`, `kubernetes`, `prometheus`, `release-please`, `renovate`.
-- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`, `factory` (software factory line: `docs/software-factory-2026-12-07.md`).
+- Setups requested with `--with`: `architecture`, `cloudflare-zero-trust`, `frontend-quality`, `performance`, `api-design`, `ci-efficiency`, `review-and-docs`, `research`, `homelab`, `factory` (software factory line: design rules in `docs/software-factory-2026-12-24.md`, stage table and history in `docs/software-factory-2026-12-07.md`).
 - Each setup in `setups.json` declares `detect` (`files`: file patterns, `supabase/` for a folder; `npm`: exact `package.json` dependency names; `deps`: whole words searched in the other manifests), `skills` and `plugins` (notes displayed, never installed).
 - `detect` reads the root and two folder levels (excluding hidden folders except `.github`, `node_modules` and build folders) and shows the evidence for each detection, so a false positive can be dropped with `--skip`.
 - `setup` installs like `add` without `--force`: a skill already present, or modified locally, is never overwritten. `--only` and `--skip` only filter the proposal.
@@ -87,7 +87,7 @@ Argued refusals. The evidence comes from studies that are often single, on other
 - No skill or hook that deletes or rewrites history mid-session (cheaper in 0 of 42 evaluations with caching, arXiv 2610.35496, preprint read as abstract only, single study).
 - Skills, `AGENTS.md` and `CLAUDE.md` change at the end of a session: they sit in the cached prefix (Anthropic documentation).
 - No external memory layer in place of markdown and grep (arXiv 2507.05257, peer-reviewed: ICLR 2026 poster).
-- No multi-agent orchestration by default for code (-0.3 % on average, arXiv 2512.08296v3, preprint).
+- No multi-agent orchestration by default for code (-0.3 % on average with a very wide spread, arXiv 2512.08296v3, preprint; on Sonnet 5 and Gemini 3.8 Flash a tuned single agent matched or beat every multi-agent system tested, arXiv 2612.28759, preprint). Claude Code now ships the machinery (workflows, subagents that spawn subagents): available is not a reason to use it.
 
 ## Contributing
 
@@ -110,32 +110,32 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 
 | Author | Repository | Commit | License | Skills |
 |---|---|---|---|---|
-| Matt Pocock | `mattpocock/skills` | `58af1d7`, `b2fb441` (`grilling`, `handoff`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr`, `to-spec` (with `to-tickets`) |
-| Cloudflare | `cloudflare/skills` | `47dfc2c` | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
+| Matt Pocock | `mattpocock/skills` | `58af1d7`, `688f28b` (`grilling`, `tdd`), `b2fb441` (`handoff`, `to-spec`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr`, `to-spec` (with `to-tickets`) |
+| Cloudflare | `cloudflare/skills` | `47dfc2c`, `632f781` (`cloudflare-one`, `cloudflare-tunnel`) | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
 | Jake Van Clief | `RinDig` | `8bc2f56` | MIT | `icm-architect` |
 | Anthropic | `anthropics/skills` | `c82f95b` | Apache-2.0 | `frontend-design` |
-| Vercel | `vercel-labs/agent-skills`, `vercel/next.js` | `5a37a63`, `51b0760` | MIT | `web-design-guidelines`, `next-performance` |
-| Docker | `docker/skills` | `ce4693b` | Apache-2.0 | `docker-build-strategies`, `docker-compose-patterns` |
+| Vercel | `vercel-labs/agent-skills`, `vercel/next.js` | `5a37a63`, `f4e2a01` | MIT | `web-design-guidelines`, `next-performance` |
+| Docker | `docker/skills` | `80c327c` (`docker-build-strategies`), `ce4693b` (`docker-compose-patterns`) | Apache-2.0 | `docker-build-strategies`, `docker-compose-patterns` |
 | Supabase | `supabase/agent-skills` | `c9be0e9` | MIT | `supabase-postgres-best-practices` |
 | Sentry | `getsentry/skills` | `a582c51` | Apache-2.0 | `gha-security-review` |
 | HashiCorp | `hashicorp/agent-skills` | `5e30fa5` | MPL-2.0 | `terraform-style-guide` |
-| Addy Osmani | `addyosmani/agent-skills`, `addyosmani/web-quality-skills` | `57d90c8`, `afa8da9` | MIT | `observability-and-instrumentation`, `api-and-interface-design`, `performance-optimization`, `seo` |
-| Jakub Krehel | `jakubkrehel/skills` | `672ae44` | MIT | `better-accessibility`, `better-writing`, `better-colors` |
+| Addy Osmani | `addyosmani/agent-skills`, `addyosmani/web-quality-skills` | `702dac3` (`api-and-interface-design`, `performance-optimization`), `57d90c8` (`observability-and-instrumentation`), `afa8da9` (`seo`) | MIT | `observability-and-instrumentation`, `api-and-interface-design`, `performance-optimization`, `seo` |
+| Jakub Krehel | `jakubkrehel/skills` | `2c72762` | MIT | `better-accessibility`, `better-writing`, `better-colors` |
 | Jesse Vincent | `obra/superpowers` | `22f0b46` | MIT | `receiving-code-review` |
 | riekelt | `riekelt/technical-writer` | `d6c17be` | MIT | `technical-writing`, `reviewing-technical-prose` |
-| GitHub | `github/awesome-copilot` | `43a1165` | MIT | `github-actions-efficiency` |
-| bmad-labs | `bmad-labs/skills` | `16381ec` | MIT | `release-please` |
+| GitHub | `github/awesome-copilot` | `72b50b3` | MIT | `github-actions-efficiency` |
+| bmad-labs | `bmad-labs/skills` | `c8de4cb` | MIT | `release-please` |
 | Grafana | `grafana/skills` | `8fb72a5` | Apache-2.0 | `prometheus` |
 | Lukas Niessen | `LukasNiessen/kubernetes-skill` | `34f93c1` | MIT | `kubernetes-skill` |
-| Chris Banes | `chrisbanes/skills` | `179a4a5` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
+| Chris Banes | `chrisbanes/skills` | `0403f21` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
 | Paul Hudson | `twostraws/SwiftUI-Agent-Skill` | `f2920b6` | MIT | `swiftui-pro` |
-| Lauren Tan | `uw-loci/agent-skills` | `4eec612`, `dc3a188` | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
-| Dan McAteer | `DannyMac180/skills` | `4f66c0a` | MIT | `be-delusional` (with `be-ambitious`), `move-37`; rules taken into `curate` (`earn-your-tokens`) and `reviewing-technical-prose` (`slop-cold-read`) |
-| Lauren Tan | `cursor/plugins` (pstack) | `2f87c85`, `ecaecf2` | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
+| Lauren Tan | `uw-loci/agent-skills` | `4eec612` (`correct`), `7864936` (`create-verification-skill`, `maintain-verification-skill`), `dc3a188` (`interrogate`, `blast-radius`) | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
+| Dan McAteer | `DannyMac180/skills` | `5f9885d` (`be-delusional`), `4f66c0a` (the others) | MIT | `be-delusional` (with `be-ambitious`), `move-37`; rules taken into `curate` (`earn-your-tokens`) and `reviewing-technical-prose` (`slop-cold-read`) |
+| Lauren Tan | `cursor/plugins` (pstack) | `200f831` (`principle-build-the-lever`), `ecaecf2` (`no-prose`) | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
 | dbt Labs | `dbt-labs/dbt-agent-skills` | `b8facde` | Apache-2.0 | `using-dbt-for-analytics-engineering` |
-| FastAPI | `fastapi/fastapi` | `0124309` | MIT | `fastapi` |
+| FastAPI | `fastapi/fastapi` | `7cc661e` | MIT | `fastapi` |
 | Svelte | `sveltejs/ai-tools` | `5c3ad9b` | MIT | `svelte-core-bestpractices` |
-| Angular | `angular/angular` | `6d706a2` | MIT | `angular-developer` |
+| Angular | `angular/angular` | `313f128` | MIT | `angular-developer` |
 | Vue | `vuejs-ai/skills` | `198f0cd` | MIT | `vue-best-practices` |
 
 Points of attention recorded in the `SOURCE.md` files: `terraform-style-guide` is MPL-2.0 (file-level copyleft, its `LICENSE` travels with every copy); `web-design-guidelines` declares MIT in its repository README only (text quoted in `NOTICE`); `docker-compose-patterns` recommends a plaintext `.env`, `secrets-hygiene` takes precedence; several frontend skills contradict each other on minor points, the most detailed one takes precedence.

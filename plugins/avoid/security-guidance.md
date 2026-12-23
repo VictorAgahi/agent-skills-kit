@@ -25,6 +25,8 @@ Switches: SECURITY_GUIDANCE_DISABLE=1, ENABLE_CODE_SECURITY_REVIEW=0, ENABLE_COM
 
 Source read: shallow clone of anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
 
+Upstream since then (commit titles of 2026-12-05 to 2026-12-18 and `ensure_agent_sdk.py` by grep, read 2026-12-24; the entry still describes the pinned commit): the Agent SDK is now installed in the plugin's data folder and only where a review can run, still by bare name without a version. The model call that drives the verdict was not re-read.
+
 ## Unverified
 - Actual cost per review (tokens, dollars): not measured.
 - False positive rate and recall: not verified.

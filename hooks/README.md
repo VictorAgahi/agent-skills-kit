@@ -37,7 +37,7 @@ The command checks `SHA256SUMS`, copies, then **prints** the fragment with absol
 
 1. Pick five replayable tasks with a success criterion.
 2. Run each twice per variant (`SKILLS_HOOKS_VARIANT=base`, then the hook name), one hook at a time.
-3. Read `~/.claude/metrics/*.json` and compute the cached cost (reads at 0.1 times the input price, writes at 1.25 or 2 times). Never conclude on raw tokens.
+3. Read `~/.claude/metrics/*.json` and compute the cached cost (reads at 0.1 times the input price, 0.05 on Opus 5.5 and 5.6 and Sonnet 5.5 and 5.6; writes at 1.25 or 2 times: https://platform.claude.com/docs/en/build-with-claude/prompt-caching, read 2026-12-24). Never conclude on raw tokens.
 4. Ten runs remain noisy: a gap of a few percent is not a result.
 
 ## Security

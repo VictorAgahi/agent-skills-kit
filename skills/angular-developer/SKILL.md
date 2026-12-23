@@ -54,6 +54,7 @@ Latest stable Angular unless the user says otherwise; Signal Forms for forms (st
 | | `InjectionToken`, `useClass`/`useValue`/`useFactory`, scopes | [defining-providers.md](references/defining-providers.md) |
 | | Where `inject()` works, `runInInjectionContext` | [injection-context.md](references/injection-context.md) |
 | | Environment vs element injectors, modifiers, `viewProviders` | [hierarchical-injectors.md](references/hierarchical-injectors.md) |
+| | `injectAsync` lazy services, `onIdle` prefetch (v22+) | [lazy-loading-services.md](references/lazy-loading-services.md) |
 | Pipes | Built-in imports, custom pipes, pure vs impure, TS reuse | [pipes.md](references/pipes.md) |
 | Accessibility | Angular Aria headless components (Accordion, Listbox, Combobox, Menu, Tabs, Toolbar, Tree, Grid) | [angular-aria.md](references/angular-aria.md) |
 | Routing | Paths, dynamic segments, wildcards, redirects | [define-routes.md](references/define-routes.md) |
@@ -61,7 +62,7 @@ Latest stable Angular unless the user says otherwise; Signal Forms for forms (st
 | | `<router-outlet>`, nested and named outlets | [show-routes-with-outlets.md](references/show-routes-with-outlets.md) |
 | | `RouterLink`, programmatic `Router` | [navigate-to-routes.md](references/navigate-to-routes.md) |
 | | Guards (`CanActivate`, `CanMatch`) | [route-guards.md](references/route-guards.md) |
-| | `ResolveFn` resolvers | [data-resolvers.md](references/data-resolvers.md) |
+| | `ResolveFn` resolvers, router resources (v22.2+) | [data-resolvers.md](references/data-resolvers.md) |
 | | Navigation events, debugging | [router-lifecycle.md](references/router-lifecycle.md) |
 | | View Transitions API | [route-animations.md](references/route-animations.md) |
 | Rendering | CSR vs SSG vs SSR | [rendering-strategies.md](references/rendering-strategies.md) |
