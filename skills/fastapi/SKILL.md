@@ -6,7 +6,7 @@ tags: backend
 
 # FastAPI
 
-Official FastAPI conventions. Several features below are recent (`max_body_size`, `app.frontend()`, `Depends(max_concurrency=...)`, `fastapi.sse`, native OpenTelemetry): check the installed FastAPI version before using them.
+Official FastAPI conventions. Several features below are recent (`max_body_size`, `app.frontend()`, `Depends(max_concurrency=...)`, `fastapi.sse`, native OpenTelemetry): check the installed FastAPI version before using them. Upgrading existing code: [upgrade guide](references/upgrading.md), old pattern to new pattern while keeping the behavior clients rely on.
 
 ## CLI
 
@@ -41,7 +41,7 @@ Put `prefix`, `tags` and shared `dependencies=[Depends(...)]` on the `APIRouter`
 
 ## Dependencies
 
-Use a dependency when logic cannot live in Pydantic validation, touches external resources, needs cleanup with `yield`, or is shared. Shared ones go at router level. When concurrent calls could exhaust a shared resource, `Depends(max_concurrency=...)` ([choosing and sharing the limit](references/dependencies.md#limit-dependency-concurrency)). `yield` scopes and class dependencies: [dependencies reference](references/dependencies.md).
+Use a dependency when logic cannot live in Pydantic validation, touches external resources, needs cleanup with `yield`, or is shared. Shared ones go at router level. When concurrent calls could exhaust a shared resource, `Depends(max_concurrency=...)` ([choosing and sharing the limit](references/dependencies.md#limit-dependency-concurrency)). A client or pool shared across requests is a `yield` dependency with `scope="lifespan"` (opened once per worker, closed at shutdown), not `app.state` or a global. Other `yield` scopes and class dependencies: [dependencies reference](references/dependencies.md).
 
 ## Async vs sync
 
@@ -74,4 +74,4 @@ Prefer native support: `fastapi[standard]` (SDK and HTTP/protobuf exporters), `F
 
 ## Tooling
 
-uv, Ruff and ty for packages, lint, types and format; HTTPX over Requests for outgoing HTTP: [other tools](references/other-tools.md).
+uv, Ruff and ty for packages, lint, types and format; HTTPX2 (`httpx2`) for new outgoing HTTP code; it defines types distinct from `httpx`, so migrate clients, exception handlers and test doubles together: [other tools](references/other-tools.md).

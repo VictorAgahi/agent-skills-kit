@@ -1,19 +1,9 @@
 # Other Tools
 
-## uv
+## Project tooling
 
-If uv is available, use it to manage dependencies.
+When available, use uv to manage dependencies, Ruff to lint and format, and ty to check types. Consider enabling Ruff's FastAPI rules.
 
-## Ruff
+## HTTPX2
 
-If Ruff is available, use it to lint and format the code. Consider enabling the FastAPI rules.
-
-## ty
-
-If ty is available, use it to check types.
-
-## HTTPX
-
-Use HTTPX for handling HTTP communication (e.g. with other APIs). It supports sync and async usage.
-
-Prefer it over Requests.
+Prefer HTTPX2 for outbound HTTP requests. Use `httpx2.Client` for synchronous calls and `httpx2.AsyncClient` for asynchronous calls. For existing HTTPX code, see [migrating clients and tests](upgrading.md#migrate-http-clients-and-tests-from-httpx-to-httpx2).
