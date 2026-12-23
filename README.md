@@ -110,32 +110,32 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 
 | Author | Repository | Commit | License | Skills |
 |---|---|---|---|---|
-| Matt Pocock | `mattpocock/skills` | `58af1d7`, `b2fb441` (`grilling`, `handoff`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr`, `to-spec` (with `to-tickets`) |
-| Cloudflare | `cloudflare/skills` | `47dfc2c` | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
+| Matt Pocock | `mattpocock/skills` | `58af1d7`, `688f28b` (`grilling`, `tdd`), `b2fb441` (`handoff`, `to-spec`), `4536c43` (`codebase-design`, `research`, `pr`) | MIT | `writing-for-agents`, `grilling`, `grill-me`, `handoff`, `diagnosing-bugs`, `tdd`, `codebase-design`, `research`, `pr`, `to-spec` (with `to-tickets`) |
+| Cloudflare | `cloudflare/skills` | `47dfc2c`, `632f781` (`cloudflare-one`, `cloudflare-tunnel`) | Apache-2.0 | `cloudflare-one`, `cloudflare-tunnel`, `cloudflare-waf`, `web-perf` |
 | Jake Van Clief | `RinDig` | `8bc2f56` | MIT | `icm-architect` |
 | Anthropic | `anthropics/skills` | `c82f95b` | Apache-2.0 | `frontend-design` |
-| Vercel | `vercel-labs/agent-skills`, `vercel/next.js` | `5a37a63`, `51b0760` | MIT | `web-design-guidelines`, `next-performance` |
-| Docker | `docker/skills` | `ce4693b` | Apache-2.0 | `docker-build-strategies`, `docker-compose-patterns` |
+| Vercel | `vercel-labs/agent-skills`, `vercel/next.js` | `5a37a63`, `f4e2a01` | MIT | `web-design-guidelines`, `next-performance` |
+| Docker | `docker/skills` | `80c327c` (`docker-build-strategies`), `ce4693b` (`docker-compose-patterns`) | Apache-2.0 | `docker-build-strategies`, `docker-compose-patterns` |
 | Supabase | `supabase/agent-skills` | `c9be0e9` | MIT | `supabase-postgres-best-practices` |
 | Sentry | `getsentry/skills` | `a582c51` | Apache-2.0 | `gha-security-review` |
 | HashiCorp | `hashicorp/agent-skills` | `5e30fa5` | MPL-2.0 | `terraform-style-guide` |
-| Addy Osmani | `addyosmani/agent-skills`, `addyosmani/web-quality-skills` | `57d90c8`, `afa8da9` | MIT | `observability-and-instrumentation`, `api-and-interface-design`, `performance-optimization`, `seo` |
-| Jakub Krehel | `jakubkrehel/skills` | `672ae44` | MIT | `better-accessibility`, `better-writing`, `better-colors` |
+| Addy Osmani | `addyosmani/agent-skills`, `addyosmani/web-quality-skills` | `702dac3` (`api-and-interface-design`, `performance-optimization`), `57d90c8` (`observability-and-instrumentation`), `afa8da9` (`seo`) | MIT | `observability-and-instrumentation`, `api-and-interface-design`, `performance-optimization`, `seo` |
+| Jakub Krehel | `jakubkrehel/skills` | `2c72762` | MIT | `better-accessibility`, `better-writing`, `better-colors` |
 | Jesse Vincent | `obra/superpowers` | `22f0b46` | MIT | `receiving-code-review` |
 | riekelt | `riekelt/technical-writer` | `d6c17be` | MIT | `technical-writing`, `reviewing-technical-prose` |
-| GitHub | `github/awesome-copilot` | `43a1165` | MIT | `github-actions-efficiency` |
-| bmad-labs | `bmad-labs/skills` | `16381ec` | MIT | `release-please` |
+| GitHub | `github/awesome-copilot` | `72b50b3` | MIT | `github-actions-efficiency` |
+| bmad-labs | `bmad-labs/skills` | `c8de4cb` | MIT | `release-please` |
 | Grafana | `grafana/skills` | `8fb72a5` | Apache-2.0 | `prometheus` |
 | Lukas Niessen | `LukasNiessen/kubernetes-skill` | `34f93c1` | MIT | `kubernetes-skill` |
-| Chris Banes | `chrisbanes/skills` | `179a4a5` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
+| Chris Banes | `chrisbanes/skills` | `0403f21` | Apache-2.0 | `compose-state-and-effects`, `compose-performance`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow` |
 | Paul Hudson | `twostraws/SwiftUI-Agent-Skill` | `f2920b6` | MIT | `swiftui-pro` |
-| Lauren Tan | `uw-loci/agent-skills` | `4eec612`, `dc3a188` | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
-| Dan McAteer | `DannyMac180/skills` | `4f66c0a` | MIT | `be-delusional` (with `be-ambitious`), `move-37`; rules taken into `curate` (`earn-your-tokens`) and `reviewing-technical-prose` (`slop-cold-read`) |
-| Lauren Tan | `cursor/plugins` (pstack) | `2f87c85`, `ecaecf2` | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
+| Lauren Tan | `uw-loci/agent-skills` | `4eec612` (`correct`), `7864936` (`create-verification-skill`, `maintain-verification-skill`), `dc3a188` (`interrogate`, `blast-radius`) | MIT | `correct`, `create-verification-skill`, `maintain-verification-skill`, `interrogate`, `blast-radius` |
+| Dan McAteer | `DannyMac180/skills` | `5f9885d` (`be-delusional`), `4f66c0a` (the others) | MIT | `be-delusional` (with `be-ambitious`), `move-37`; rules taken into `curate` (`earn-your-tokens`) and `reviewing-technical-prose` (`slop-cold-read`) |
+| Lauren Tan | `cursor/plugins` (pstack) | `200f831` (`principle-build-the-lever`), `ecaecf2` (`no-prose`) | MIT | `principle-build-the-lever`, `no-prose` (merged into `correct`) |
 | dbt Labs | `dbt-labs/dbt-agent-skills` | `b8facde` | Apache-2.0 | `using-dbt-for-analytics-engineering` |
-| FastAPI | `fastapi/fastapi` | `0124309` | MIT | `fastapi` |
+| FastAPI | `fastapi/fastapi` | `7cc661e` | MIT | `fastapi` |
 | Svelte | `sveltejs/ai-tools` | `5c3ad9b` | MIT | `svelte-core-bestpractices` |
-| Angular | `angular/angular` | `6d706a2` | MIT | `angular-developer` |
+| Angular | `angular/angular` | `313f128` | MIT | `angular-developer` |
 | Vue | `vuejs-ai/skills` | `198f0cd` | MIT | `vue-best-practices` |
 
 Points of attention recorded in the `SOURCE.md` files: `terraform-style-guide` is MPL-2.0 (file-level copyleft, its `LICENSE` travels with every copy); `web-design-guidelines` declares MIT in its repository README only (text quoted in `NOTICE`); `docker-compose-patterns` recommends a plaintext `.env`, `secrets-hygiene` takes precedence; several frontend skills contradict each other on minor points, the most detailed one takes precedence.
