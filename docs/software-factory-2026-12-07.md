@@ -1,5 +1,7 @@
 # Software factory with this library: operating manual and gap analysis (2026-12-07)
 
+> Superseded on 2026-12-24 by `software-factory-2026-12-24.md` wherever the two disagree.
+
 Status: research and proposal. Nothing was installed, imported, committed or changed; this file is the only file created. Every proposal is a draft for Victor to review line by line (README, design principles).
 
 ## 0. Method and labels

@@ -51,10 +51,11 @@ Review and fix semantics, keyboard and focus, accessible names, forms, announcem
 
 | Pattern | Fix |
 | --- | --- |
-| `outline: none` / `outline-none` with no `focus-visible` replacement | Restore the ring or add a verified one |
+| `outline: none` / `outline-none` / `outline-hidden` with no `focus-visible` replacement | Restore the ring or add a verified one |
 | `<div onClick` / `<span onClick` | `<button>`, or `<a href>` when it navigates |
 | `role="button"` or `role="tab"` without `onKeyDown` | Native element, or the APG key map |
 | Positive `tabindex` | Fix DOM order, use `0` |
+| `overflow: auto` on a container with no focusable child | `tabindex="0"`, `role="region"` and a name, or the keyboard cannot scroll it (2.1.1) |
 | `disabled={!isValid}` on submit | Keep enabled, validate on submit |
 | `{msg && <div role="status">`, region mounted with its text | Render the empty region first |
 | `aria-live="assertive"` on a success toast | `role="status"` |

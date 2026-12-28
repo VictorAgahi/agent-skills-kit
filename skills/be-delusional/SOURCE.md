@@ -1,7 +1,7 @@
 # Source
 
 - Repository: https://github.com/DannyMac180/skills (MIT license, see LICENSE; copyright (c) 2026 Dan McAteer)
-- Pinned commit: 4f66c0a2bc72346b892dad464bfa994413d683e3
+- Pinned commit: 5f9885d80fb9eb5a9fb4d28565a0dc3181bb3e09
 - Original paths: be-delusional and be-ambitious (last commit on both folders: 2026-12-06)
 - Read in full on 2026-12-08 before import: be-delusional/SKILL.md, be-delusional/README.md, be-ambitious/SKILL.md, be-ambitious/README.md, and be-superintelligent/SKILL.md (not imported). Checked: no script, no hook, no telemetry, no download at run time, no injection text.
 - Modifications:
@@ -11,3 +11,4 @@
   - Distilled on 2026-12-08: 7,974 characters (4,698 + 3,276) to 4,703. Cut: the attribution quotes (Lauren Tan for be-delusional, Felix Rieseberg for be-ambitious, credited here), the duplicated Input and Rewrite sections (merged), Unicode dashes (plain ASCII). Rules kept intact. Import requested by Victor on 2026-12-08 and pushed at his request; line-by-line review still to do.
   - LICENSE from the repository root added.
 - Size: SKILL.md 4,703 characters.
+- Updated on 2026-12-24 from 4f66c0a2bc72 to 5f9885d80fb9 (upstream diff read in full): reviewed, not taken: only a newsletter link added to the upstream README. SKILL.md 4,703 characters.

@@ -29,8 +29,13 @@ Independently verify every reported finding by rerunning its command against the
 
 Adversaries catch different bugs, so keep every verified finding across all reviewers rather than picking one reviewer's list. Clean up all temporary worktrees and scratch directories after verification.
 
+## After the fixes: one resumed pass, then stop
+
+Resume the same reviewer on the delta only: rerun the commands of its findings, then try to break the lines the fixes added. No fresh full review, no new reviewer. Two rounds in total: what is still open after the second goes to the user with its command, not to a third round. A fix that needs a new mechanism larger than the change under review becomes a follow-up ticket, unless the finding is a reachable crash, security hole or data loss.
+
 ## Output
 
 - **Intent:** the restated intent.
 - **Findings:** for each verified finding, the command, observed output, how it breaks the intent, and which reviewers found it. State "no verified findings" when none survive.
+- **Unstated:** behaviour that looks wrong but that the intent never settled. These are questions for the user, not defects.
 - **Dropped:** for each reviewer, the count of dropped findings and why.

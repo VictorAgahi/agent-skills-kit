@@ -2,7 +2,7 @@
 
 This repository is a generic catalogue, not a list to install. Never install the whole library into a project.
 
-Why: model accuracy in choosing a skill degrades when there are too many (above 90 % up to 20 skills, falling beyond 30; a near-duplicate removes 7 to 30 %), and an off-topic skill loads text on every trigger at a cost with no gain (arXiv 2608.23067 and 2610.08875, preprints, take them as orders of magnitude). A local measurement at 51 distinct skills found no loss (`docs/measurement-2026-12-05.md`).
+Why: model accuracy in choosing a skill degrades when there are too many (above 90 % up to 20 skills, falling beyond 30; one near-duplicate per skill removes 7 to 30 %: arXiv 2601.04748, preprint, GPT-4o and GPT-4o-mini only), and a skill that does not fit costs tokens with no gain (arXiv 2608.23067, preprint). Orders of magnitude. A local measurement at 51 distinct skills found no loss (`docs/measurement-2026-12-05.md`).
 
 Procedure:
 1. `python3 ~/Developer/skills/skills.py detect` in the project (read-only): setups found, skills proposed.

@@ -53,6 +53,13 @@ Runbook in `docs/runbooks/<alert>.md`, three lines minimum: **Means** (likely ca
 
 ## 7. Verify the telemetry
 
+In the test suite, so it stays true:
+
+- For each likely failure of the feature (dependency down, timeout, refused input), induce it and assert that one log event or metric names that fault. A line that exists but would read the same for another fault does not count.
+- Pass a marked fake secret through the feature and assert that it appears nowhere in the captured output.
+
+By hand, before shipping:
+
 - Force an error in staging, find it by `requestId`, fields structured (not `[object Object]`).
 - Send test traffic: series appear with the expected labels and sane values.
 - Follow one request across services: no broken spans.
@@ -66,6 +73,7 @@ Runbook in `docs/runbooks/<alert>.md`, three lines minimum: **Means** (likely ca
 - [ ] RED metrics for every new endpoint and dependency, bounded labels, latency as a histogram
 - [ ] One request traceable end to end
 - [ ] Every new alert symptom-based, with a runbook, test-fired once
+- [ ] Each likely failure has a test that asserts its own signal; a marked fake secret never reaches the output
 - [ ] An induced staging failure was located from telemetry alone
 
 Pre-launch gate and at-a-glance list: `references/shared/observability-checklist.md`.
