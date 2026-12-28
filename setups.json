@@ -58,7 +58,7 @@
         "npm": ["jsonwebtoken", "next-auth", "passport"],
         "deps": ["pyjwt"]
       },
-      "skills": ["secrets-hygiene"],
+      "skills": ["secrets-hygiene", "secure-dependencies"],
       "plugins": [
         "security review of a diff: built-in /security-review command, nothing to install",
         "security-guidance plugin (anthropics/claude-plugins-official): avoid, hooks plus an LLM review on every turn that changes code (see plugins/avoid/)"

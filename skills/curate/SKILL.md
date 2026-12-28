@@ -16,13 +16,17 @@ Hard rule: this library forbids a model-written skill without line-by-line human
 1. Search the library for overlap: `grep -ril "<topic>" skills/*/SKILL.md` and read the descriptions of `python3 skills.py list`.
 2. Overlap found: improve that skill (add the missing rule, sharpen its description) or merge into it. A new skill is justified only by a distinct trigger, not by a distinct author.
 3. No overlap: write or import it, then distil (below).
+4. Refuse an import that loads its instructions from a remote address at run time (what was read is not what will run), that runs a command while it loads (an exclamation mark before a backquoted command or a code fence), or whose licence excludes a use or a vendor. Remove `allowed-tools` from the copy unless each entry is needed and narrow.
 
 ## Distil an import
 
 Read the original in full first (the import rule in the README still applies: pinned 40-character SHA, license, `SOURCE.md`, "Read in full").
 
+Measure what the model already knows: ask it for the skill from the topic alone, source unseen. The import is worth what that draft lacks.
+
 Keep in `SKILL.md`:
-- The workflow and the decisions: what to do in which order, when to stop, keep-or-revert rules.
+- The workflow and the decisions: what to do in which order, when to stop, keep-or-revert rules. When space runs out, examples go before steps.
+- Checks the agent can run itself in the project; a check it cannot run is noise.
 - Non-obvious rules and their signature (what to look for in the code), the traps the model gets wrong without the skill.
 - Pointers to references: "open X when you reach Y".
 
@@ -51,9 +55,11 @@ Then:
 
 `python3 skills/curate/scripts/upstream.py [NAME ...]` (read-only, uses `gh api`): lists imported skills whose original folder changed since the pinned commit, with the compare URL.
 
-For each hit: read the diff, keep only the changes that fix an error or add a real rule, apply them to the distilled version (not by re-copying the original), move the pinned SHA, and note the update in `SOURCE.md`. A change that only adds volume is skipped, and the SHA still moves, with "reviewed, not taken" in `SOURCE.md`.
+For each hit: read the diff, keep only the changes that fix an error or add a real rule, apply them to the distilled version (not by re-copying the original), move the pinned SHA, and note the update in `SOURCE.md`. A change that only adds volume is skipped, and the SHA still moves, with "reviewed, not taken" in `SOURCE.md`. The script names a licence file that changed: read the new text before moving the SHA.
 
 ## Prune
+
+Diagnose before rewriting a skill that disappoints: does it load (routing), is it followed (adherence), does its check cover what the task asks (scope)? In the one study that compared the three, only a wider check raised the results (arXiv 2612.26833, preprint). In Claude Code, `/skill-doctor` lists unused skills and their cost, and `claude plugin eval` compares with and without (real, paid model calls).
 
 A skill is a candidate for removal when it never triggers in the projects that install it, when another skill covers it, or when its upstream is abandoned and it has gone stale. Propose the removal with the evidence; delete only after Victor agrees, and remove it from `setups.json`, `README.md` (credits, lists) and `measure.py`.
 

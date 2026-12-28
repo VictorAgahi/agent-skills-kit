@@ -10,6 +10,8 @@ Write a handoff document summarising the current conversation so a fresh agent c
 
 Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 
+Copy the user's standing rules, limits and refusals word for word, under a heading that says they are the user's. Keep them apart from your own conclusions, and mark what you predicted against what you ran.
+
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.

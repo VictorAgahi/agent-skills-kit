@@ -30,11 +30,12 @@ No dependencies: standard Python 3. Skills are copied into `<project>/.claude/sk
 
 | Path | Role |
 |---|---|
-| `skills/` | 11 skills written here and 55 pinned imports |
+| `skills/` | 11 skills written here and 56 pinned imports |
 | `skills.py` | selector: `list`, `add`, `update`, `detect`, `setup`, `hooks` |
 | `setups.json` | per-stack detection (files, npm dependencies, manifests) and associated skills |
 | `hooks/` | context and token measurement scripts, never installed automatically |
 | `plugins/` | catalogue of Claude Code plugins evaluated against written criteria, and the evaluation procedure |
+| `mods/` | changes to Claude Code's own interface: the rules for keeping one, and one small mod |
 | `templates/` | templates (OKF knowledge bundle, playbook) |
 | `docs/` | research and measurements |
 | `AGENTS.md` | short instructions for an agent |
@@ -69,6 +70,10 @@ python3 ~/Developer/skills/skills.py remove adr                  # delete an ins
 
 `hooks/` holds eight scripts (measurement log, repeated-call detector, quiet outputs, compaction instruction, syntax check, three optional ones including a version-pinning check). `skills.py hooks --print` prints the settings fragment without copying anything; without `--print`, the command copies the scripts into `~/.claude/hooks/skills/`. It never writes `settings.json`. The scripts are checked by `SHA256SUMS` and by the tests (no network, no `eval`). No gain is claimed: the log is there to measure it. See `hooks/README.md`.
 
+## Mods
+
+A mod runs inside Claude Code with the account's full rights. `mods/` says when a native setting is enough, what a mod kept here may call, and holds one: `last-check`, a status line that tells the person when code changed after the last check that passed. It calls nothing but `$.ui.status`. Nothing installs it: `claude --plugin-dir ~/Developer/skills/mods/last-check` tries it for one session. See `mods/README.md`.
+
 ## What the measurements say
 
 First measurement (`docs/measurement-2026-12-05.md`, reproducible with `python3 measure.py`, rerun after the translation to English):
@@ -76,15 +81,15 @@ First measurement (`docs/measurement-2026-12-05.md`, reproducible with `python3 
 - At 51 skills with distinct descriptions, choosing the right skill is no worse than with the `detect` list (31/32 in both cases with the French descriptions, 32/32 in both after the translation to English; 16 tasks, one model: local measurement, small).
 - Removing the catalogue from the session cuts input cost by only about 1.4 %: cost comes from context length and the number of requests. `detect` is justified by readability and risk, not by token savings.
 
-Rules for any figure quoted here: a savings percentage states its baseline, the pricing (with or without cache) and whether success is constant; a comparison records the number of turns and the tokens read from cache. Before/after protocol: `docs/research-2026-12-04.md`, section 5. Apply it first to RTK: its "60 to 90 %" fewer tokens is the tool author's estimate, without a third-party benchmark, and is not quoted as a gain until measured under these rules.
+Rules for any figure quoted here: a savings percentage states its baseline, the pricing (with or without cache) and whether success is constant; a comparison records the number of turns and the tokens read from cache. Before/after protocol: `docs/research-2026-12-04.md`, section 5. RTK shows why: its author announces "60 to 90 %" fewer tokens on command outputs, while the first outside measurement found a total cost of -1.1 % (+/- 2.9) on Claude Code with Sonnet 5 and -3.6 % (+/- 3.5) with Opus 4.8, and a higher cost in 12 of 30 pairs of repository and agent (RTK 0.45.0, arXiv 2610.22732, preprint by the authors of a competing tool). No local measurement yet.
 
 ## Design principles
 
 Argued refusals. The evidence comes from studies that are often single, on other repositories: these rules avoid regressions, they do not promise gains.
 
-- No model-generated skill without line-by-line human review (self-generated skills: -8.1 to -11.5 points, arXiv 2602.12670v4, peer-reviewed: NeurIPS 2026 poster, confounded protocol).
+- No model-generated skill without line-by-line human review (self-generated skills: -8.1 to -11.5 points, arXiv 2602.12670v4, peer-reviewed: NeurIPS 2026 poster, confounded protocol; agents that review instruction files find 1.3 to 3.9 % of what human reviewers raise, arXiv 2611.18582, preprint).
 - No generated `AGENTS.md` or `CLAUDE.md`, and no architecture tour in them (cost +20 to 23 % with no significant gain, arXiv 2602.11988v3, workshop: ICLR 2026 workshop poster).
-- No skill or hook that deletes or rewrites history mid-session (cheaper in 0 of 42 evaluations with caching, arXiv 2610.35496, preprint read as abstract only, single study).
+- No skill or hook that deletes or rewrites history mid-session (cheaper in 0 of 42 evaluations with caching, arXiv 2610.35496, preprint; clearing old results at once pays 1.6 to 2.3 times as much for input at equal success, arXiv 2612.28038, preprint; both read as abstracts only).
 - Skills, `AGENTS.md` and `CLAUDE.md` change at the end of a session: they sit in the cached prefix (Anthropic documentation).
 - No external memory layer in place of markdown and grep (arXiv 2507.05257, peer-reviewed: ICLR 2026 poster).
 - No multi-agent orchestration by default for code (-0.3 % on average with a very wide spread, arXiv 2512.08296v3, preprint; on Sonnet 5 and Gemini 3.8 Flash a tuned single agent matched or beat every multi-agent system tested, arXiv 2612.28759, preprint). Claude Code now ships the machinery (workflows, subagents that spawn subagents): available is not a reason to use it.
@@ -102,7 +107,7 @@ Curate before adding: improve or merge an existing skill first, distil an import
 
 Import a third-party skill: read all of its content (SKILL.md, references, scripts), copy it at a specific commit and write `skills/<name>/SOURCE.md` (repository, 40-character SHA, license, the words "Read in full", modifications). Keep its license file.
 
-The tests fail beyond 8 000 characters of `SKILL.md` outside the `LONG_OK` list (skills not yet distilled; the list only shrinks), warn for the listed ones and beyond 20 routable skills (conventions against drift, not measured optima; only 1 024 is a format limit). They fail if an import has no complete `SOURCE.md`, if a description exceeds 1 024 characters or has no usage clause, if a `SKILL.md` exceeds 20 000 characters outside the exception list, if a plugin entry is incomplete or missing from the index, or if a file contains a suspicious pattern (invisible Unicode, instruction-override phrase, download piped to a shell, long base64, credentials path; a reviewed false positive is declared per file in `SUSPECT_OK`). This detector is a tripwire on import updates, not a defense: reading in full remains the real control.
+The tests fail beyond 8 000 characters of `SKILL.md` outside the `LONG_OK` list (skills not yet distilled; the list only shrinks), warn for the listed ones and beyond 20 routable skills (conventions against drift, not measured optima; only 1 024 is a format limit). They fail if an import has no complete `SOURCE.md`, if a description exceeds 1 024 characters or has no usage clause, if a `SKILL.md` exceeds 20 000 characters outside the exception list, if a plugin entry is incomplete or missing from the index, if a skill runs a command while it loads or pre-approves tools outside the reviewed list, if a file is not plain UTF-8, if a mod calls more than its README allows, or if a file contains a suspicious pattern (invisible Unicode, instruction-override phrase, download piped to a shell, long base64, credentials path; a reviewed false positive is declared per file in `SUSPECT_OK`). This detector is a tripwire on import updates, not a defense: reading in full remains the real control.
 
 ## Credits
 
@@ -137,6 +142,7 @@ Pinned imports (short commit here, full SHA in each `SOURCE.md`, with the source
 | Svelte | `sveltejs/ai-tools` | `5c3ad9b` | MIT | `svelte-core-bestpractices` |
 | Angular | `angular/angular` | `313f128` | MIT | `angular-developer` |
 | Vue | `vuejs-ai/skills` | `198f0cd` | MIT | `vue-best-practices` |
+| David A. Wheeler | `david-a-wheeler/secure-dependencies` | `ec00d7a` | MIT | `secure-dependencies` |
 
 Points of attention recorded in the `SOURCE.md` files: `terraform-style-guide` is MPL-2.0 (file-level copyleft, its `LICENSE` travels with every copy); `web-design-guidelines` declares MIT in its repository README only (text quoted in `NOTICE`); `docker-compose-patterns` recommends a plaintext `.env`, `secrets-hygiene` takes precedence; several frontend skills contradict each other on minor points, the most detailed one takes precedence.
 

@@ -27,6 +27,7 @@ Token cost: 0 characters injected at startup by the plugin (local measurement: n
 Maintenance: latest commit 2026-11-06; plugins version 1.0.0.
 Overlap: none with /code-review, /simplify, /security-review; no library skill provides an LSP.
 Install only the plugin for the stack's language (one per project), never the whole family.
+Nearest published evidence (added 2026-12-28): a tool that writes LSP symbol identifiers into the agent's Bash output cut API cost by 10.1 to 21.3 % on SWE-bench Multilingual at equal success (arXiv 2612.29124, peer-reviewed: accepted at ICLR 2027). It is another integration than this plugin, and the paper notes that offering navigation tools does not make an agent use them.
 
 Source read: shallow clone of anthropics/claude-plugins-official, HEAD 0222014ee4c005916dd3662a736fa3d0409b89ab (2026-12-05).
 
