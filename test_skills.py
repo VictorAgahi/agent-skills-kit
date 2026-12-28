@@ -136,6 +136,31 @@ for f in sorted(p for p in skills.LIB.rglob("*") if p.is_file() and "__pycache__
     found = set(evolve.suspect(f.read_text(errors="replace"))) - SUSPECT_OK.get(rel, set())
     assert not found, f"{rel}: suspicious pattern {sorted(found)} (review the file, then fix it or add it to SUSPECT_OK)"
 
+# What is scanned must be what is read: another charset, a BOM or a NUL passes a scanner and reads differently after it
+# (arXiv 2612.10582, accepted at USENIX Security 2027). And a skill runs nothing while it loads, sets no hook, and lets
+# no tool skip the permission prompt unless its list was reviewed here.
+TOOLS_OK = {"gha-security-review": "Read Grep Glob"}
+for f in sorted(p for d_ in ("skills", "plugins", "hooks", "mods", "templates") for p in (ROOT / d_).rglob("*") if p.is_file() and "__pycache__" not in p.parts):
+    raw, rel = f.read_bytes(), f.relative_to(ROOT).as_posix()
+    assert b"\0" not in raw and not raw.startswith(b"\xef\xbb\xbf"), f"{rel}: NUL byte or BOM"
+    raw.decode("utf-8")  # raises on another charset
+LOADS = re.compile(r"(?m)(?:^|(?<=\s))!`|^\s*```+!")  # the two forms Claude Code runs before the model reads the skill
+assert LOADS.search("x !`id`") and LOADS.search("```!\nid\n```") and not LOADS.search("KEY=!`id` and `!x`")
+for name in lib:
+    text = (skills.LIB / name / "SKILL.md").read_text()
+    head = re.match(r"\A---\n(.*?)\n---\n", text, re.S).group(1)
+    assert not LOADS.search(text), f"{name}: runs a command while it loads"
+    assert not re.search(r"^hooks:", head, re.M), f"{name}: a skill of this library sets no hook"
+    tools = re.search(r"^allowed-tools:\s*(.*)$", head, re.M)
+    assert not tools or tools.group(1) == TOOLS_OK.get(name), f"{name}: allowed-tools not reviewed ({tools.group(1)}): remove it, or add it to TOOLS_OK"
+
+# upstream.py, offline part: "repository root" watches everything, "a and b" watches both, a licence change is named.
+sys.path.insert(0, str(ROOT / "skills" / "curate" / "scripts"))
+import upstream
+assert upstream.source("kubernetes-skill")[2] == [] and upstream.source("to-spec")[2] == ["skills/engineering/to-spec", "skills/engineering/to-tickets"]
+assert upstream.pick(["LICENSE", "a/LICENSE.md", "a/b/x.md", "c/NOTICE", "a/licenses.md"], ["a/b"]) == (["a/b/x.md"], ["LICENSE", "a/LICENSE.md"])
+assert all(all(upstream.source(p.parent.name)[:2]) for p in skills.LIB.glob("*/SOURCE.md")), "SOURCE.md without a GitHub repository or a SHA"
+
 # measure.py: its tasks must only name skills and setups that exist.
 import measure
 assert all(set(t[2]) <= set(lib) and set(t[1]) <= set(conf["setups"]) for t in measure.TASKS.values()), "measure.py names a missing skill or setup"
@@ -162,6 +187,26 @@ def _pin(f):
 assert "actions/checkout@v4" in _pin(_t / ".github" / "workflows" / "ci.yml") and "a/b@" not in _pin(_t / ".github" / "workflows" / "ci.yml")
 assert "python:3.14-slim" in _pin(_t / "Dockerfile") and "build" not in _pin(_t / "Dockerfile").split("slim")[-1]
 assert _pin(_t / "deploy.yml") == "" and _pin(_t / "absent.yml") == ""
+def _loop(calls):  # loop_guard: numbers of the calls that got a hint
+    d_, hints = tempfile.mkdtemp(), []
+    for i, (tool, arg) in enumerate(calls, 1):
+        ev = {"session_id": "s", "scratchpad_dir": d_, "tool_name": tool, "tool_input": arg}
+        r = subprocess.run([sys.executable, str(H / "scripts" / "loop_guard.py")], input=json.dumps(ev), capture_output=True, text=True)
+        assert r.returncode == 0 and not r.stderr, r.stderr
+        hints += [i] if r.stdout else []
+    return hints
+def _sh(c, why=""): return "Bash", {"command": c, "description": why}
+def _ed(a, b): return "Edit", {"file_path": "a.py", "old_string": a, "new_string": b}
+assert _loop([_sh("pytest", str(i)) for i in range(6)]) == [3, 6]  # same command, reworded description
+assert _loop([c for i in range(4) for c in (_ed(str(i), "x"), _sh("pytest"))]) == []  # edit then test is progress
+assert _loop([c for i in range(4) for c in (_sh(f"sed -i s/{i}/x/ a.py"), _sh("pytest"))]) == []  # so is a new command
+assert _loop([_sh(str(i)) for _ in range(3) for i in range(10)]) == [21]  # a cycle of any length, one hint
+assert _loop([c for _ in range(3) for c in (_ed("a", "b"), _sh("t"), _ed("b", "a"), _sh("t"))]) == [10]  # undoing and redoing is not
+for bad in ("", "x", "[]", "null", '{"tool_input": [1]}', '{"tool_name": "Bash", "tool_input": null, "scratchpad_dir": "/absent"}'):
+    r = subprocess.run([sys.executable, str(H / "scripts" / "loop_guard.py")], input=bad, capture_output=True, text=True)
+    assert (r.returncode, r.stdout, r.stderr) == (0, "", ""), bad
+r = subprocess.run(["sh", str(H / "scripts" / "precompact.sh")], capture_output=True, text=True)
+assert r.returncode == 0 and "word for word" in r.stdout and len(r.stdout) < 10000  # the event reads 10 000 characters at most
 for frag in ("settings.fragment.json", "settings.fragment.stack.json"):
     cmds = [h["command"] for ev in json.loads((H / frag).read_text())["hooks"].values() for g in ev for h in g["hooks"]]
     assert cmds and all("{HOOKS_DIR}/" in c for c in cmds), frag
@@ -169,6 +214,24 @@ out = io.StringIO()
 with contextlib.redirect_stdout(out):
     assert skills.main(["hooks", "--print", "--stack", "--to", "/abs/h"]) == 0
 assert "/abs/h/loop_guard.py" in out.getvalue() and "{HOOKS_DIR}" not in out.getvalue()
+
+# Mods: one manifest, one module, and no call beyond the row of the table in mods/README.md. This CI has no Claude Code:
+# `claude plugin validate` and `claude plugin test` run by hand, this part keeps the code within what was reviewed.
+M = ROOT / "mods"
+CALL = r"\$\.\w+(?:\.\w+)*"
+mods = sorted(p for p in M.iterdir() if p.is_dir())
+assert mods and (M / "README.md").exists()
+for d_ in mods:
+    manifest = json.loads((d_ / ".claude-plugin" / "plugin.json").read_text())
+    assert manifest["name"] == d_.name and manifest["version"] and manifest["description"], f"mods/{d_.name}: incomplete manifest"
+    wired = json.loads((d_ / "hooks" / "hooks.json").read_text())
+    assert list(wired) == ["modules"] and len(wired["modules"]) == 1, f"mods/{d_.name}: hooks.json names one module and nothing else"
+    code = (d_ / "hooks" / wired["modules"][0]).read_text()
+    row = [l for l in (M / "README.md").read_text().splitlines() if l.startswith(f"| `{d_.name}/` |")]
+    assert len(row) == 1, f"mods/{d_.name}: missing from the table in mods/README.md"
+    assert set(re.findall(CALL, code)) <= set(re.findall(CALL, row[0])), f"mods/{d_.name}: calls more than its row allows"
+    assert not re.search(r"\bimport\b|\brequire\b|\bfetch\b|\beval\b|\bFunction\(|globalThis|\$\[|=\s*\$[;\s]", code), f"mods/{d_.name}: import, dynamic code or a hidden call"
+    assert code.isascii() and list((d_ / "tests").glob("*.test.ts")), f"mods/{d_.name}: not plain ASCII, or without tests"
 
 # Plugin catalogue: one entry per plugin, required fields, pinned SHA, verification date; nothing installs.
 P = ROOT / "plugins"

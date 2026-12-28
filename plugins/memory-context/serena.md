@@ -21,6 +21,7 @@ Files read (gh api, commit of 2026-12-04, not archived, about 32 000 stars): LIC
 
 Overlap: the official LSP plugins (swift-lsp, rust-analyzer-lsp already installed here) provide the built-in Claude Code LSP tool; Serena adds symbol-level editing and project memories. The memories overlap CLAUDE.md.
 Gains claimed by the author (fewer tokens per targeted read): vendor claim, not verified.
+First outside measurement found (added 2026-12-28): on 60 SWE-bench tasks with Claude Code and Opus 4.8, one run each, Serena was the only one of three fixed strategies that raised the pooled cost, from -15.4 to +30.8 % depending on the repository (arXiv 2610.22732, preprint, authors of a competing tool).
 
 ## Unverified
 - Number of MCP tools exposed and size of their definitions in the context of the claude-code context.

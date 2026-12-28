@@ -10,3 +10,4 @@
   - evaluating-impact-of-a-dbt-model-change.md writes a temporary list to /tmp/downstream.txt.
   - SQL compilation with `dbt compile` only catches SQL errors with the dbt Fusion engine (2.0 and later), according to debugging-dbt-errors.md.
 - Size: SKILL.md 7,224 characters; references/ and scripts/ 33,282 characters, loaded on demand.
+- Modified on 2026-12-28: frontmatter line `allowed-tools` removed. It let every dbt command (`dbt run` on the configured warehouse included) and every file edit pass without a question while the skill is active; the bounds described above are advice in the text, not a limit of the field. The user's own permission rules apply again. SKILL.md 7,152 characters.
