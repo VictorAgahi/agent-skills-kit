@@ -1,0 +1,6 @@
+{
+  "name": "last-check",
+  "version": "0.1.0",
+  "description": "One status line that says when code changed after the last test, type check, lint or build that passed, or when that check failed.",
+  "license": "MIT"
+}

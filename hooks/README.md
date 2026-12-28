@@ -13,9 +13,9 @@ Eight small scripts (standard library, no network, no model call). Source: a res
 | File | Event | Default | Role |
 |---|---|---|---|
 | `scripts/metrics_log.py` | `Stop` (async) | on | writes `~/.claude/metrics/<session>.json`: requests, tokens, cache read and written. Nothing is sent to the model. |
-| `scripts/loop_guard.py` | `PreToolUse` Bash, Read, Grep, Glob, WebFetch | on | flags a repeated identical call (3rd and 6th time in the last 8 calls). Never blocks. |
+| `scripts/loop_guard.py` | `PreToolUse` Bash, Read, Grep, Glob, WebFetch, Edit, Write, NotebookEdit | on | flags a call repeated without progress: 3rd and 6th time with no new call and no new edit in between, one hint per stall, whatever the length of the cycle. Never blocks. It sees calls, not results: polling the same command is flagged too. |
 | `scripts/quiet_env.sh` | `SessionStart` | on | quiet-output variables (`NO_COLOR`, no progress bar). Writes nothing to the context. |
-| `scripts/precompact.sh` | `PreCompact` | on | compaction instruction: keep goal, decisions, test commands, errors, modified files. |
+| `scripts/precompact.sh` | `PreCompact` | on | compaction instruction: keep the user's rules word for word, goal, decisions, test commands, errors, modified files. |
 | `scripts/edit_check.py` | `PostToolUse` Edit, Write | per stack | syntax check (py, json, sh, js) after an edit; silent when all is well. The only hook that calls a program (`bash -n`, `node --check`, which execute nothing). |
 | `optional/test_tail.py` | `PreToolUse` Bash | not wired | keeps the tail of test output, preserves the exit code, writes the full output to a file. **Never with RTK** (two Bash command rewriters: undocumented combination). |
 | `optional/read_window.py` | `PreToolUse` Read | off | caps the read of a long file. Active only with `SKILLS_HOOK_READ_WINDOW=1`. Marginal gain, old evidence. |
@@ -46,7 +46,9 @@ The command checks `SHA256SUMS`, copies, then **prints** the fragment with absol
 - The fragment references only absolute paths under `~/.claude/hooks/skills/`: a cloned repository cannot substitute the script.
 - Do not put these hooks in the `.claude/settings.json` of a shared repository without agreement: `claude -p` and the SDK run them as already approved.
 - `skills.py add` never installs a hook. Adding a skill and enabling a hook are two decisions.
-- Unverified: the scripts were run on dummy JSON inputs, not wired into a real session. To be confirmed at installation (array merge, display in `/hooks`).
+- None of these hooks is a guard. A hook that must stop an action needs `"onFailure": "block"` in its settings entry (Claude Code 2.1.295+), exit code 2 and a reason on stderr. Without the field, a crash or a timeout lets the action through (official documentation, read 2026-12-28; also measured on four agents, arXiv 2612.16477, preprint).
+- Before writing a guard, look for the setting that already does it: a `permissions.ask` rule such as `Bash(git push *)` asks a human even in auto and bypassPermissions modes, and refuses when nobody can answer (it matches the text of the command: `git -C . push` escapes it), `permissions.deny` refuses, `"disableSkillShellExecution": true` stops the commands a skill runs while it loads. A `PreToolUse` hook does not see those commands. Text added by a `PreToolUse` hook reaches the model with the result, after the call has run.
+- Unverified: the scripts were run on dummy JSON inputs (`loop_guard.py` also on the 220 recorded calls of one real session, 2026-12-28: no hint), not wired into a real session. To be confirmed at installation (array merge, display in `/hooks`).
 
 ## Do not add
 

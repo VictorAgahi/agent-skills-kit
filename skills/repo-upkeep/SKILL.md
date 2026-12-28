@@ -24,6 +24,7 @@ Sources: lessons from dixneuf19/brassberry-gitops, playground and whats-on-fip (
    - The commands in README / AGENTS.md / CLAUDE.md still run.
    - A new component appears in the "where to find what" index.
    - An "adding a <thing>" checklist is updated when the procedure changes.
+   - AGENTS.md and CLAUDE.md hold rules, not copies: a version, a type name, a count or a module list that the code already states becomes a pointer to the file. Agents follow the stale copy and rarely notice the conflict. A rule about the architecture ("X never imports Y") is checked against the code the day it is written.
 4. **One entry point.** A new command goes into the Makefile (or justfile) that both CI and humans call, not only into a doc or a workflow.
 5. **CI gates what it ships.**
    - Build and deploy `needs:` the tests.

@@ -16,6 +16,6 @@ Maintaining this library (any change to `skills/`): follow `skills/curate/SKILL.
 - `python3 skills/curate/scripts/upstream.py` lists imports changed upstream; take only what fixes or adds a real rule.
 - Every rewrite is a proposal: Victor reviews it line by line before any commit.
 
-Hooks (`hooks/`) and plugins (`plugins/`): never installed by `add` or `setup`; the user enables them. See `hooks/README.md` and `plugins/README.md`. Details: `README.md`, skill `stack-setup`.
+Hooks (`hooks/`), plugins (`plugins/`) and mods (`mods/`): never installed by `add` or `setup`; the user enables them. See the `README.md` of each folder. Details: `README.md`, skill `stack-setup`.
 
 Writing rules for this repository: English, plain ASCII, no emoji; every figure carries its evidence label (peer-reviewed, workshop, preprint, vendor claim, local measurement, unverified).

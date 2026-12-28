@@ -12,6 +12,9 @@ generated: { by: "human:<id>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 
 Do NOT load: <what an overzealous agent would wrongly read: other playbooks, the whole reference folder>.
 
+## Scope
+May change: only <environment>, owned by <who>, part of <component>. Anything else: stop and ask.
+
 ## Before
 - [ ] A missing or empty input: stop and say which one.
 - [ ] <Condition or approval to obtain before acting>
